@@ -30,7 +30,7 @@ L'entreprise souhaite avoir un serveur mail et disposer de trois types d'adresse
 |Exim|oui|SMTP|configuration flexible, performance, documentation|difficile à mettre en place, vulnérable aux attaques de sécurité|Possibilité de configuration de filtres anti-spam, Sécurité faible|
 |Haraka|oui|SMTP/IMAP(plugin)/POP3(plugin)|performance (rapide et léger), Facilité d'utilisation|compatibilitée, pas très populaire|très sécurisé, vérification SPF|
 |Microsoft Exchange Server|non|IMAP/POP3/SMTP|Fonctionnalités avancées, Capacité a gérer un grand nombre de données|cout, complexitée, dépendance aux produits Microsoft|sécurisé, Protection contre le phishing|
-|Dovecot|oui|IMAP/POP3|||
+|Dovecot|oui|IMAP/POP3|performance, évolutivité (adaptation env de messagerie), populaire(doc)|limitations de stockage|sécurisé|
 # Choix, descriptif précis et justification de la solution
 * choix
 # Eléments de configuration
