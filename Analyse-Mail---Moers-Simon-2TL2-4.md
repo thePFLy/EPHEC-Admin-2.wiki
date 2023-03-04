@@ -35,7 +35,14 @@ Dovecot est également considéré comme relativement éco-énergétique car il 
 |Microsoft Exchange Server|non|IMAP/POP3/SMTP|Fonctionnalités avancées, Capacité a gérer un grand nombre de données|cout, complexitée, dépendance aux produits Microsoft|sécurisé, Protection contre le phishing|non|
 |Dovecot|oui|IMAP/POP3|performance, évolutivité (adaptation env de messagerie), populaire(doc)|limitations de stockage|sécurisé|oui|
 # Choix, descriptif précis et justification de la solution
-* choix
+Pour ce qui est du choix du MTA, nous avons décidé d'utiliser Postix pour différents raisons.
+Tout d'abord, le service est répandu et populaire ce qui nous permettra donc de se documenter facilement. Il existe une grande quantitée de documentation en français/anglais ce qui nous aidera notamment lors de notre configuration.
+Par ailleurs, c'est un des services les plus sécurisé et facile a prendre en main. Celui-ci est open source et éco-énergetique, ce qui est un atout pour notre client.
+De plus, Postfix est compatible avec le MDA que nous avons choisit.
+
+Suite à l'analyse, la solution la plus adaptée pour le MDA semble être Dovecot car cette solution propose de nombreux avantages pour un poid de seulement 2,1 Mb. De plus, cette solution est l'une des plus récentes et elle est régulièrement mise à jour. La documentation est en anglais mais elle est très claire et compréhensible. Cette solution fait partie des serveurs IMAP les plus performants tout en conservant les formats standarts mbox et Maildir. Dovecot est optimisé car il possède uniquement le nécessaire pour le client : rien de plus, rien de moins. De plus, cette solution est capable de gérer certaines erreurs par elle même. La maintenance est très facile car les messages d'erreurs ont été adaptés afin d'être le plus admin friendly possible. Dovecot se veut flexible avec une migration des données facile depuis des serveurs IMAP et POP3 existants. De plus, cette solution se vente d'être sécurisée car elle est prête à offrir 1000€ aux personnes qui y trouveront des failles de sécurité. Pour finir de nombreux plugins sont disponibles afin d'améliorer la solution tel qu'un service de backup propre à Dovecot: Doveadm backup.
+
+Ce sont pour ces différentes raisons que nous allons travailler avec ces services qui se veulent fiables, simples, puissants et flexibles.
 # Eléments de configuration
 Comment configurer la solution 
 ### Sources
