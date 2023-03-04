@@ -23,14 +23,14 @@ L'entreprise souhaite avoir un serveur mail et disposer de trois types d'adresse
 1. Dovecot: MDA open source qui prend en charge les protocoles IMAP et POP3. Celui-ci est rapide, évolutif et dispose de fonctionnalités avancées telles que la recherche de texte intégral et la prise en charge de SSL/TLS. Dovecot a été conçu avec pour premier but la sécurité. Il est très populaire et simple d'utilisation/configuration.
 2. Microsoft Exchange Server: MDA non open source avec une configuration complexe. Cependant, celui-ci est populaire et il existe beaucoup de documentation.
 # Comparatif
-|Solution|Open source|Protocole|Avantages|Inconvénients|Sécurité|
-|---|---|---|---|---|---|
-|Postfix|oui|SMTP|Performance, facilité d'utilisation, flexibilité|Documentation limitée, complexité de configuration avancée|très sécurisé, filtres anti-spam, vérification SPF (sert à empêcher la falsification des adresses de l'expéditeur)|
-|Sendmail|oui|SMTP|configuration "personnalisable"|difficulté de configuration, vulnérable aux attaques de sécurité, documentation très limitée|Sécurité faible|
-|Exim|oui|SMTP|configuration flexible, performance, documentation|difficile à mettre en place, vulnérable aux attaques de sécurité|Possibilité de configuration de filtres anti-spam, Sécurité faible|
-|Haraka|oui|SMTP/IMAP(plugin)/POP3(plugin)|performance (rapide et léger), Facilité d'utilisation|compatibilitée, pas très populaire|très sécurisé, vérification SPF|
-|Microsoft Exchange Server|non|IMAP/POP3/SMTP|Fonctionnalités avancées, Capacité a gérer un grand nombre de données|cout, complexitée, dépendance aux produits Microsoft|sécurisé, Protection contre le phishing|
-|Dovecot|oui|IMAP/POP3|performance, évolutivité (adaptation env de messagerie), populaire(doc)|limitations de stockage|sécurisé|
+|Solution|Open source|Protocole|Avantages|Inconvénients|Sécurité|éco-friendly|
+|---|---|---|---|---|---|---|
+|Postfix|oui|SMTP|Performance, facilité d'utilisation, flexibilité|Documentation limitée, complexité de configuration avancée|très sécurisé, filtres anti-spam, vérification SPF (sert à empêcher la falsification des adresses de l'expéditeur)|oui|
+|Sendmail|oui|SMTP|configuration "personnalisable"|difficulté de configuration, vulnérable aux attaques de sécurité, documentation très limitée|Sécurité faible|non|
+|Exim|oui|SMTP|configuration flexible, performance, documentation|difficile à mettre en place, vulnérable aux attaques de sécurité|Possibilité de configuration de filtres anti-spam, Sécurité faible|non|
+|Haraka|oui|SMTP/IMAP(plugin)/POP3(plugin)|performance (rapide et léger), Facilité d'utilisation|compatibilitée, pas très populaire|très sécurisé, vérification SPF|oui|
+|Microsoft Exchange Server|non|IMAP/POP3/SMTP|Fonctionnalités avancées, Capacité a gérer un grand nombre de données|cout, complexitée, dépendance aux produits Microsoft|sécurisé, Protection contre le phishing|non|
+|Dovecot|oui|IMAP/POP3|performance, évolutivité (adaptation env de messagerie), populaire(doc)|limitations de stockage|sécurisé|oui|
 # Choix, descriptif précis et justification de la solution
 * choix
 # Eléments de configuration
