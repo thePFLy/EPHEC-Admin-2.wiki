@@ -26,7 +26,7 @@ L'entreprise souhaite avoir un serveur mail et disposer de trois types d'adresse
 |Solution|Open source|Protocole|Avantages|Inconvénients|Sécurité|
 |---|---|---|---|---|---|
 |Postfix|oui|SMTP|Performance, facilité d'utilisation, flexibilité|Documentation limitée, complexité de configuration avancée|Filtres anti-spam, Vérification SPF (sert à empêcher la falsification des adresses de l'expéditeur)|
-|Sendmail|oui|SMTP|   |   |   |
+|Sendmail|oui|SMTP|configuration "personnalisable"|difficulté de configuration, vulnérable aux attaques de sécurité, documentation très limitée|Sécurité faible|
 |Exim|oui|SMTP|   |   |   |
 |Haraka|oui|SMTP/IMAP(plugin)/POP3(plugin)|   |   |   |
 |Microsoft Exchange Server|non|IMAP/POP3/SMTP|   |   |   |
