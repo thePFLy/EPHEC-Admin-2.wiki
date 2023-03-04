@@ -7,14 +7,14 @@ L'entreprise souhaite avoir un serveur mail et disposer de trois types d'adresse
   * [b2b@wodytoys.be](mailto:b2b@wodytoys.be), redirigé vers les commerciaux.
 
 # Besoins techniques
-L'entreprise désire avoir un serveur mail et disposer de trois types d'adresse mail. Chaque email aura un but précis et sera si besoin redirigé vers le bon service. Ces adresses mail sont :
-* [contact@wodytoys.be](mailto:contact@wodytoys.be), redirigé vers le secrétariat.
-* [b2b@wodytoys.be](mailto:b2b@wodytoys.be), redirigé vers les commerciaux.
-* [nom.prenom@wodytoys.be](mailto:nom.prenom@wodytoys.be), une adresse par employé, accessible depuis n'importe où.
+* Implémenter un serveur POP/IMAP afin de permettre à l'utilisateur d'envoyer/recevoir ses mails.
+* Implémenter un serveur mail SMTP afin de permettre la consultation des mails.
+* Mettre en place la sécurité et l'intégrité des mails à l'aide de logiciels de filtrage ainsi que la sécurisation du transfert avec chiffrement et traçage des mails
+* 
+* Fournir une adresse mail à chaque employé et effectuer les redirections adéquates pour le secrétariat et les commerciaux
+
 # Identification et comparaison des solutions possibles
-    1.  Postfix : transfert de mail via SMTP, un des plus utilisé et est le serveur de messagerie par défaut sur plusiseurs systèmes Unix.
-    2.  Sendmail : Lent, maintenance assez complexe en comparaison à Postfix.
-    3.  Dovecot : Serveur Imap et POP3 conçu pour les système Unix avec pour but premier la sécuité. Simple à utiliser et à configurer
+ 
 # Comparatif
 tmp
 # Choix, descriptif précis et justification de la solution
