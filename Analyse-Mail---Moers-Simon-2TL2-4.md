@@ -1,6 +1,6 @@
 # fonctionnalités 
 L'entreprise souhaite avoir un serveur mail et disposer de trois types d'adresse mail. 
-* L'entreprise fournit une adresse mail a chacun de ses employés. Les employés doivent pouvoir consulter et envoyer leur courrier à l'aide d'un client mail classique en déplacement et à domicile:
+* L'entreprise fournit une adresse mail à chacun de ses employés. Les employés doivent pouvoir consulter et envoyer leur courrier à l'aide d'un client mail classique en déplacement et à domicile:
   * [nom.prenom@wodytoys.be](mailto:nom.prenom@wodytoys.be)
 * L'entreprise possède aussi deux adresses mail génériques:
   * [contact@wodytoys.be](mailto:contact@wodytoys.be), redirigé vers le secrétariat.
@@ -40,9 +40,10 @@ Tout d'abord, le service est répandu et populaire ce qui nous permettra donc de
 Par ailleurs, c'est un des services les plus sécurisé et facile a prendre en main. Celui-ci est open source et éco-énergetique, ce qui est un atout pour notre client.
 De plus, Postfix est compatible avec le MDA que nous avons choisit.
 
-Suite à l'analyse, la solution la plus adaptée pour le MDA semble être Dovecot car cette solution propose de nombreux avantages pour un poid de seulement 2,1 Mb. De plus, cette solution est l'une des plus récentes et elle est régulièrement mise à jour. La documentation est en anglais mais elle est très claire et compréhensible. Cette solution fait partie des serveurs IMAP les plus performants tout en conservant les formats standarts mbox et Maildir. Dovecot est optimisé car il possède uniquement le nécessaire pour le client : rien de plus, rien de moins. De plus, cette solution est capable de gérer certaines erreurs par elle même. La maintenance est très facile car les messages d'erreurs ont été adaptés afin d'être le plus admin friendly possible. Dovecot se veut flexible avec une migration des données facile depuis des serveurs IMAP et POP3 existants. De plus, cette solution se vente d'être sécurisée car elle est prête à offrir 1000€ aux personnes qui y trouveront des failles de sécurité. Pour finir de nombreux plugins sont disponibles afin d'améliorer la solution tel qu'un service de backup propre à Dovecot: Doveadm backup.
+En ce qui concerne la solution pour le MDA, Dovecot apparaît comme la solution la plus adaptée en raison de ses nombreux avantages. Cette solution est continuellement mise à jour et est l'une des plus récentes sur le marché. Bien que la documentation soit la plupart du temps en anglais, de nombreux articles/tutoriel sont disponibles. Dovecot est en plus considéré comme l'un des serveurs IMAP/POP3 le plus performant tout en étant relativement léger. De plus, il a été également conçu avec pour premier but la sécurité ce qui nous garanti une sécuritée élevée, la sécurité est un point important pour notre client qui possède une entreprise. Dovecot est considéré comme relativement éco-énergétique car il a été conçu pour être léger et pour fonctionner avec une faible consommation de ressources.
+La consommation d'énergie est un atout de Dovecot et notre client apprécie cela, c'est aussi pourquoi Dovecot reste pour nous la solution la plus appropriée.
 
-Ce sont pour ces différentes raisons que nous allons travailler avec ces services qui se veulent fiables, simples, puissants et flexibles.
+C'est pourquoi notre choix s'est orienté vers ces 2 services fiables.
 # Eléments de configuration
 Comment configurer la solution 
 ### Sources
