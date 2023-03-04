@@ -7,17 +7,33 @@ L'entreprise souhaite avoir un serveur mail et disposer de trois types d'adresse
   * [b2b@wodytoys.be](mailto:b2b@wodytoys.be), redirigé vers les commerciaux.
 
 # Besoins techniques
-* Implémenter un serveur POP/IMAP afin de permettre à l'utilisateur d'envoyer/recevoir ses mails.
-* Implémenter un serveur mail SMTP afin de permettre la consultation des mails.
-* Mettre en place la sécurité et l'intégrité des mails à l'aide de logiciels de filtrage ainsi que la sécurisation du transfert avec chiffrement et traçage des mails
-* 
-* Fournir une adresse mail à chaque employé et effectuer les redirections adéquates pour le secrétariat et les commerciaux
+* Implémenter un serveur SMTP afin de permettre à l'utilisateur d'envoyer/recevoir ses mails.
+* Implémenter un serveur mail IMAP/POP3 afin de permettre la consultation des mails.
+* La sécurité des e-mails peut être renforcée en utilisant des logiciels de filtrage pour garantir l'intégrité des messages, en plus de la sécurisation du transfert par chiffrement et traçabilité pour assurer leur confidentialité.
+* Il est nécessaire de fournir une adresse mail à chaque employé et de mettre en place les redirections appropriées vers les boîtes de messagerie des secrétariats et des commerciaux.
 
 # Identification et comparaison des solutions possibles
- 
+## SMTP
+1. Postfix: MTA (transfert d'une boite mail à l'autre) open source qui se charge de la livraison de courriers électroniques. Celui-ci serait une alternative plus rapide et facile à administrer que Sendmail et est apprécié pour sa sécurité, sa simplicité, sa fiabilité et sa stabilité. Postfix est utilisé dans presque tout les cas d'utilisation professionnelle (permet notamment d'éviter les spams).
+2. Sendmail: 
+3. Exim:
+4. Dovecot:
+5. Haraka:
+
 # Comparatif
 tmp
 # Choix, descriptif précis et justification de la solution
 * choix
 # Eléments de configuration
 ### Sources
+* [Postfix](https://www.formatux.fr/formatux-services/module-070-postfix/index.html)
+* [Postfix ubuntu doc](https://doc.ubuntu-fr.org/postfix) 
+* [Postfix wiki](https://fr.wikipedia.org/wiki/Postfix)
+* [Sendmail wiki](https://fr.wikipedia.org/wiki/Sendmail)
+* [Sendmail oracle](https://docs.oracle.com/cd/E56338_01/html/E53879/mailrefer-46.html)
+* [Exim wiki](https://fr.wikipedia.org/wiki/Exim)
+* [Exim](https://www.exim.org/index.html)
+* [Dovecot wiki](https://fr.wikipedia.org/wiki/Dovecot)
+* [Dovecot doc](https://doc.dovecot.org/admin_manual/submission_server/)
+* [Dovecot Avantages](https://www.liveagent.fr/integrations/dovecot/)
+* [Haraka](https://fr.wikipedia.org/wiki/Haraka)
