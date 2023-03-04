@@ -23,7 +23,13 @@ L'entreprise souhaite avoir un serveur mail et disposer de trois types d'adresse
 1. Dovecot: MDA open source qui prend en charge les protocoles IMAP et POP3. Celui-ci est rapide, évolutif et dispose de fonctionnalités avancées telles que la recherche de texte intégral et la prise en charge de SSL/TLS. Dovecot a été conçu avec pour premier but la sécurité. Il est très populaire et simple d'utilisation/configuration.
 2. Microsoft Exchange Server: MDA non open source avec une configuration complexe. Cependant, celui-ci est populaire et il existe beaucoup de documentation.
 # Comparatif
-tmp
+|Solution|Open source|Protocole|Avantages|Inconvénients|Sécurité|
+|---|---|---|---|---|---|
+|   |   |   |   |   |   |
+|   |   |   |   |   |   |
+|   |   |   |   |   |   |
+|   |   |   |   |   |   |
+|   |   |   |   |   |   |
 # Choix, descriptif précis et justification de la solution
 * choix
 # Eléments de configuration
