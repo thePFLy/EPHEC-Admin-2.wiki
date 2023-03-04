@@ -15,11 +15,13 @@ L'entreprise souhaite avoir un serveur mail et disposer de trois types d'adresse
 # Identification et comparaison des solutions possibles
 ## SMTP
 1. Postfix: MTA (transfert d'une boite mail à l'autre) open source qui se charge de la livraison de courriers électroniques. Celui-ci serait une alternative plus rapide et facile à administrer que Sendmail et est apprécié pour sa sécurité, sa simplicité, sa fiabilité et sa stabilité. Postfix est utilisé dans presque tout les cas d'utilisation professionnelle (permet notamment d'éviter les spams).
-2. Sendmail: 
-3. Exim:
-4. Dovecot:
-5. Haraka:
-
+2. Sendmail: MTA open source beaucoup utilisé avec des serveurs Linux sur Docker. Celui-ci est très critiquer par sa lenteur, complexitée et sa maintenance difficile mais est connu pour sa capacité à gérer de gros volumes de courrier électronique, ainsi que pour sa sécurité et sa flexibilité. 
+3. Exim: MTA open source facile à utiliser et très flexible qui peut être utilisé avec des serveurs Linux sur Docker. Utilisé par des grosses entreprises traitant efficacement plusieurs milliers de messages à l'heure. Il a été conçu pour délivrer les messages tout de suite, sans les mettre en file d'attente mais pas de gestion de file centralisé (à l'inverse de Postfix).
+4. Haraka: MTA open source léger et rapide, écrit en Node.js. Il prend en charge plusieurs protocoles de messagerie, notamment SMTP, SMTPS et LMTP, et est facilement extensible grâce à des plugins. Celui-ci est malheureusement peut utilisé donc il existe un manque de documentation.
+5. Microsoft Exchange Server: MTA/MRA (Mail Retrieval Agent) propriétaire qui est utilisée par de nombreuses entreprises pour la gestion des e-mails. Il offre une gamme complète de fonctionnalités de messagerie et de collaboration.
+## POP3 et IMAP
+1. Dovecot:
+2. Microsoft Exchange Server: 
 # Comparatif
 tmp
 # Choix, descriptif précis et justification de la solution
@@ -37,3 +39,5 @@ tmp
 * [Dovecot doc](https://doc.dovecot.org/admin_manual/submission_server/)
 * [Dovecot Avantages](https://www.liveagent.fr/integrations/dovecot/)
 * [Haraka](https://fr.wikipedia.org/wiki/Haraka)
+* [Microsoft Exchange Server](https://www.microsoft.com/fr-be/microsoft-365/exchange/email)
+* [Microsoft Exchange Server wiki](https://fr.wikipedia.org/wiki/Microsoft_Exchange_Server)
