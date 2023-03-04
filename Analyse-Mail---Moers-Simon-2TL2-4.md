@@ -25,11 +25,11 @@ L'entreprise souhaite avoir un serveur mail et disposer de trois types d'adresse
 # Comparatif
 |Solution|Open source|Protocole|Avantages|Inconvénients|Sécurité|
 |---|---|---|---|---|---|
-|   |   |   |   |   |   |
-|   |   |   |   |   |   |
-|   |   |   |   |   |   |
-|   |   |   |   |   |   |
-|   |   |   |   |   |   |
+|Postfix|oui|   |   |   |   |
+|Sendmail|oui|   |   |   |   |
+|Exim|oui|   |   |   |   |
+|Haraka|oui|   |   |   |   |
+|Microsoft Exchange Server|non|   |   |   |   |
 # Choix, descriptif précis et justification de la solution
 * choix
 # Eléments de configuration
