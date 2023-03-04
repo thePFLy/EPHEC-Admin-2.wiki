@@ -27,6 +27,7 @@ tmp
 # Choix, descriptif précis et justification de la solution
 * choix
 # Eléments de configuration
+Comment configurer la solution 
 ### Sources
 * [Postfix](https://www.formatux.fr/formatux-services/module-070-postfix/index.html)
 * [Postfix ubuntu doc](https://doc.ubuntu-fr.org/postfix) 
