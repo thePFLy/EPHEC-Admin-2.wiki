@@ -44,8 +44,7 @@ En ce qui concerne la solution pour le MDA, Dovecot apparaît comme la solution 
 La consommation d'énergie est un atout de Dovecot et notre client apprécie cela, c'est aussi pourquoi Dovecot reste pour nous la solution la plus appropriée.
 
 C'est pourquoi notre choix s'est orienté vers ces 2 services fiables.
-# Eléments de configuration
-Comment configurer la solution 
+
 ### Sources
 * [Postfix](https://www.formatux.fr/formatux-services/module-070-postfix/index.html)
 * [Postfix ubuntu doc](https://doc.ubuntu-fr.org/postfix) 
