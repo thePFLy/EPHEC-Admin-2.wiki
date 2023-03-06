@@ -17,8 +17,8 @@
 
 Déployant nos services dans des containers, nous utiliserons le type CaaS (Container as a service) pour le cloud.
 La virtualisation serait une solution plus lourde et moins pratique pour la migration.
-Ce type de service se trouve entre le IaaS (Infrastructure as a service) et le PaaS (Platform as a service), ce qui veut dire que le cloud s’occupera lui-même de la gestion du réseau, espace de stockage, serveur et de la virtualisation.4)
-Le cloud tournera en dessous de l’OS hôte, lui-même tournant en dessous du Container Engine. Les containers seront au-dessus de cet Engine. Il nous faut un container par service. Sachant que nous avons un service mail, un service web, un service dhcp, un service dns public et un service dns interne. Nous devrons aussi avoir un container pour la DB.8)
+Ce type de service se trouve entre le IaaS (Infrastructure as a service) et le PaaS (Platform as a service), ce qui veut dire que le cloud s’occupera lui-même de la gestion du réseau, espace de stockage, serveur et de la virtualisation.(4)
+Le cloud tournera en dessous de l’OS hôte, lui-même tournant en dessous du Container Engine. Les containers seront au-dessus de cet Engine. Il nous faut un container par service. Sachant que nous avons un service mail, un service web, un service dhcp, un service dns public et un service dns interne. Nous devrons aussi avoir un container pour la DB.(8)
 Besoin d’un orchestrateur pour gérer les différents containeurs.
 Un service par container
 
@@ -29,32 +29,32 @@ accès services à distance, mise en œuvre des services, délocalisation des se
 
 Les conteneurs seront hébergés sur un cloud mais doivent aussi être déployés sur un réseau.
 
-Besoin de maintenir les containeurs à jours pour corriger les failles trouvées, certains cloud tels que Microsoft azure, Amazon web services et google cloud permettent de de déployer automatiquement ses mises à jour. L’administrateur devra tout de même se charger de redémarrer les nœuds et et planifier les temps d’arrêts. 20) 21)
+Besoin de maintenir les containeurs à jours pour corriger les failles trouvées, certains cloud tels que Microsoft azure, Amazon web services et google cloud permettent de de déployer automatiquement ses mises à jour. L’administrateur devra tout de même se charger de redémarrer les nœuds et et planifier les temps d’arrêts. (20) (21)
 
 En fonction du cloud, le temps a déplacé le code dans cloud change.
 
-Sans état et immuable : sans état veut dire que les données doivent être stockés en dehors du container. De cette manière, aucune donnée ne sera perdue lors de la suppression du containeur. 20) 21)
+Sans état et immuable : sans état veut dire que les données doivent être stockés en dehors du container. De cette manière, aucune donnée ne sera perdue lors de la suppression du containeur. (20) (21)
 
 Immuable signifie aucune modification au cours de sa vie. Pour mettre à jour un conteneur on modifie l’image et déploie la nouvelle version. Cette méthode permet de déployer la même image dans tous nos environnements.
 
-Eviter les containeurs privilégiés : un containeur ayant accès à tous les périphériques de la machine hôte est un danger et une faille de sécurité importante. 20) 21)
+Eviter les containeurs privilégiés : un containeur ayant accès à tous les périphériques de la machine hôte est un danger et une faille de sécurité importante. (20) (21)
 
-## Acces : 
-serveur VNC, connexion ssh (demande a chaque fois un login ssh et ouvrir le port sur le firewall) alternative portainer sur les containers et les manage grâce a lui. Possibilité d’obtenir adresse ip interne du container via ipconfig ou dig. L’hôte peut toujours communiquer avec lui via son interface.
+## Acces : (19)
+serveur VNC, connexion ssh (demande a chaque fois un login ssh et ouvrir le port sur le firewall) alternative portainer sur les containers et les gérer grâce a lui. Possibilité d’obtenir adresse ip interne du container via ipconfig ou dig. L’hôte peut toujours communiquer avec lui via son interface.
 
-## Mise en œuvre : 
+## Mise en œuvre : (18)
 besoin de construire en couche (une app = 1 container),(plusieurs app) chaque application est un container qui tourne sur une machine virtualisé différente. Docker permet d’exécuter des conteneurs en tant que service avec systemd.
 
-Choisir le Container as a service : avantage : plus simple de déployer des services plus petits.
+## Choisir le Container as a service : (4) (5)
+### avantage : 
+-    Plus simple de déployer des services plus petits.
+-    Possibilité de lier des containers dans un protocole réseau en vue d’un transfert
+-    Des structures de conteneurs prédéterminés peuvent être rapidement installés dans le cloud.
 
-Possibilité de lier des containers dans un protocole réseau en vue d’un transfert
-Des structures de conteneurs prédéterminés peuvent être rapidement installés dans le cloud.
-
-## Désavantages : 
-risquer de récupérer données d’entreprise via le cloud
-Au plus le nombre de containers sont déployés dans le cloud, le risque augmente exponentiellement.
-
-Les conteneurs partagent le même noyau que le système hôte, cela représente un risque.
+###  Désavantages : 
+-    Risquer de récupérer données d’entreprise via le cloud
+-    Au plus le nombre de containers sont déployés dans le cloud, le risque augmente exponentiellement.
+-    Les conteneurs partagent le même noyau que le système hôte, cela représente un risque.
 
 ## Réflexion d'une solution : 
 
@@ -72,35 +72,35 @@ Etant donné que notre client met un point d’honneur sur le développement dur
 ## Développement durable :
 
 ### Amazon Web Service : 
-permet l'utilisation d'un outil empreinte carbone pour ses utilisateurs de cloud. Consulter données géographiques et rapports mensuels sur les émissions. D’ici 2040 la plateforme devrait atteindre les zéros émissions. D’ici 2025, 100 % d’énergie renouvelable utilisé pour leurs services. Le moins transparent sur ses émissions d’hébergement cloud. 6)
+permet l'utilisation d'un outil empreinte carbone pour ses utilisateurs de cloud. Consulter données géographiques et rapports mensuels sur les émissions. D’ici 2040 la plateforme devrait atteindre les zéros émissions. D’ici 2025, 100 % d’énergie renouvelable utilisé pour leurs services. Le moins transparent sur ses émissions d’hébergement cloud. (6)
 
 ### Microsoft Azur et Cloud :
- Tableau de bord sur l’impact de nos émissions. Permet de calculer son impact matériel de l’utilisation du Cloud. Ils fournissent des informations automatisées pour aider à faire les meilleurs choix durables. Aide les responsables informatiques des entreprises en leur offrant la possibilité de créer facilement des rapports sur les émissions et trouver des solutions aux problèmes de trop grande consommation. D’ici 2030, objectif 0 carbone. 6)
+ Tableau de bord sur l’impact de nos émissions. Permet de calculer son impact matériel de l’utilisation du Cloud. Ils fournissent des informations automatisées pour aider à faire les meilleurs choix durables. Aide les responsables informatiques des entreprises en leur offrant la possibilité de créer facilement des rapports sur les émissions et trouver des solutions aux problèmes de trop grande consommation. D’ici 2030, objectif 0 carbone. (6)
 
 ### Google Cloud : 
-nouvel outil pour suivre ses émissions et faire les meilleurs choix pour un avenir durable. Ils fournissent des informations détaillées sur les mesures d’activités et d’émissions de l’infrastructure cloud (centre de données, serveurs et réseaux). Une amélioration d’un outil permet désormais de dénicher les codes inutilisés ou abandonnées mais qui continue de demander des ressources. De cette manière nous sommes sur de ne pas faire du gaspillage de ressources. 6)
+nouvel outil pour suivre ses émissions et faire les meilleurs choix pour un avenir durable. Ils fournissent des informations détaillées sur les mesures d’activités et d’émissions de l’infrastructure cloud (centre de données, serveurs et réseaux). Une amélioration d’un outil permet désormais de dénicher les codes inutilisés ou abandonnées mais qui continue de demander des ressources. De cette manière nous sommes sur de ne pas faire du gaspillage de ressources. (6)
 
 ### Cisco Systems :
- Zéro émissions de gaz à effet de serre d’ici 2040. Objectif et impact environnemental transparent. Aide des clients pour attendre objectifs durables, pense à l’économie circulaire. Pense à l’individu et aux conditions des travailleurs ainsi qu’au cycle de vie d’un produit. Fondation Cisco offre 100 millions de dollars pour stimuler l’innovation des résolutions de problèmes environnementaux.2)
+ Zéro émissions de gaz à effet de serre d’ici 2040. Objectif et impact environnemental transparent. Aide des clients pour attendre objectifs durables, pense à l’économie circulaire. Pense à l’individu et aux conditions des travailleurs ainsi qu’au cycle de vie d’un produit. Fondation Cisco offre 100 millions de dollars pour stimuler l’innovation des résolutions de problèmes environnementaux. (2)
 
 ### Alibaba : 
-Nouvelle distribution pour aider au développement durable. Une IA s’attaque à l’analyse des infrastructures et propose des solutions adaptées.9)
+Nouvelle distribution pour aider au développement durable. Une IA s’attaque à l’analyse des infrastructures et propose des solutions adaptées. (9)
 
 De nombreux serveurs asiatiques comme Alibaba pourrait être une solution mais par le manque de transparence de ces nombreux acteurs, nous préférons nous concentrer sur les acteurs proches de nous. C’est aussi ça l’économie durable, Faire confiance aux acteurs locaux.
 
 ## Performances :
 
 ### IONOS Container Cluster : 
-Cluster as a service, ne prend en charge que les conteneurs Docker. Gestion des clusters via IONOS Cloud Panel. Réseautage basé sur Kubernetes. Les utilisateurs ne paient que pour la mise à disposition des nœuds du cluster et pour les ressources utilisées. Possibilités d’utiliser des conteneurs dans des environnements cloud privés, publics et hybrides. Portabilité élevée grâce à l’utilisation de solutions standards (Docker, Kubernetes). Large gamme de solutions tierces préinstallés. Seul défaut, pas de support logiciel pour Kubectl et Kubernetes.1)
+Cluster as a service, ne prend en charge que les conteneurs Docker. Gestion des clusters via IONOS Cloud Panel. Réseautage basé sur Kubernetes. Les utilisateurs ne paient que pour la mise à disposition des nœuds du cluster et pour les ressources utilisées. Possibilités d’utiliser des conteneurs dans des environnements cloud privés, publics et hybrides. Portabilité élevée grâce à l’utilisation de solutions standards (Docker, Kubernetes). Large gamme de solutions tierces préinstallés. Seul défaut, pas de support logiciel pour Kubectl et Kubernetes. (1)
 
 ### Amazon EC2 Container Services (ECS) :
- Outils d’orchestrations propriétaires. Gestion des conteneurs via ECS-GUI et CLI. Format Docker-Container. La superposition du réseau n’est pas prise en charge. Systèmes de stockage externes avec Docker-Volume-Support. Service gratuit, les utilisateurs paient pour les ressources de la plateforme Cloud. Déploiement limité aux instances AmazonEC2 et outils open source courants comme Kubernetes ne sont pas pris en charge.1)
+ Outils d’orchestrations propriétaires. Gestion des conteneurs via ECS-GUI et CLI. Format Docker-Container. La superposition du réseau n’est pas prise en charge. Systèmes de stockage externes avec Docker-Volume-Support. Service gratuit, les utilisateurs paient pour les ressources de la plateforme Cloud. Déploiement limité aux instances AmazonEC2 et outils open source courants comme Kubernetes ne sont pas pris en charge. (1)
 
 ### Google Container Engine : 
-orchestration pas Kubernetes. Cluster-Management via Google Cloud et Container-Management via Kubernetes UI. Networking sur base de Kubernetes. Format Docker-Container. Plusieurs tarifications en fonction de l’usage, clusters standards jusqu’à 5 nœuds gratuit. Intégration complète avec plusieurs outils Google. Possibilité de déploiement de conteneurs sur Cloud hybride et multi-cloud. Peut devenir chère si on utilise plus de 6 nœuds. 1)
+orchestration pas Kubernetes. Cluster-Management via Google Cloud et Container-Management via Kubernetes UI. Networking sur base de Kubernetes. Format Docker-Container. Plusieurs tarifications en fonction de l’usage, clusters standards jusqu’à 5 nœuds gratuit. Intégration complète avec plusieurs outils Google. Possibilité de déploiement de conteneurs sur Cloud hybride et multi-cloud. Peut devenir chère si on utilise plus de 6 nœuds. (1)
 
 ### Microsoft Azure Container Service (ACS) :
- Pour l’orchestration, on peut utiliser l’open source de notre choix comme Mésosphère DC/OS ou Docker Swarm. Gestion des clusters via Azure Portal er gestion des conteneurs via interface native de l’orchestrateur sélectionné. Format Conteneurs Docker. Réseau superposé via libnetwork et modèle de réseau d conteneurs. Utilisation gratuite, les seuls couts viennent de l’utilisation des ressources. ACS est entièrement intégré à la plateforme de Cloud Computing Azure. ACS compatible avec tous les outils d’orchestration standard. Exploitation des conteneurs sur des environnements Cloud hybrides. 1)
+ Pour l’orchestration, on peut utiliser l’open source de notre choix comme Mésosphère DC/OS ou Docker Swarm. Gestion des clusters via Azure Portal er gestion des conteneurs via interface native de l’orchestrateur sélectionné. Format Conteneurs Docker. Réseau superposé via libnetwork et modèle de réseau d conteneurs. Utilisation gratuite, les seuls couts viennent de l’utilisation des ressources. ACS est entièrement intégré à la plateforme de Cloud Computing Azure. ACS compatible avec tous les outils d’orchestration standard. Exploitation des conteneurs sur des environnements Cloud hybrides. (1)
 
 ![comparaison cloud2](https://user-images.githubusercontent.com/71373002/223097325-f034622c-9532-464b-93b9-38446c639b34.png)
 ![comparaison cloud](https://user-images.githubusercontent.com/71373002/223097498-33595bc1-f1c4-4ae5-980f-8eb5d9840e0f.png)
@@ -127,6 +127,7 @@ Microsoft s’efforçant de s’améliorer vers le développement durable, nous 
 
 
 # Bibliographie : 
+Beaucoup de sources n'ont pas été directement utilisées pour rédiger cette analyse, mais ils ont permis de se familiariser avec les différents aspects à prendre en compte pour la meilleure prise de décision possible.
 
 -1)    https://www.ionos.fr/digitalguide/serveur/know-how/caas-comparaison-des-offres-de-container-as-a-service/
 -2)   https://www.cisco.com/c/en/us/about/csr/environmental-sustainability.html#~impact
