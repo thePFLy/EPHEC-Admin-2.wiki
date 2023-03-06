@@ -86,6 +86,8 @@ De nombreux serveurs asiatiques comme Alibaba pourrait être une solution mais p
 
 ### Microsoft Azure Container Service (ACS) : Pour l’orchestration, on peut utiliser l’open source de notre choix comme Mésosphère DC/OS ou Docker Swarm. Gestion des clusters via Azure Portal er gestion des conteneurs via interface native de l’orchestrateur sélectionné. Format Conteneurs Docker. Réseau superposé via libnetwork et modèle de réseau d conteneurs. Utilisation gratuite, les seuls couts viennent de l’utilisation des ressources. ACS est entièrement intégré à la plateforme de Cloud Computing Azure. ACS compatible avec tous les outils d’orchestration standard. Exploitation des conteneurs sur des environnements Cloud hybrides. 
 
+
+
 # Solution:
 
 Microsoft Azure est la solution optimale dans notre cas. 
@@ -104,6 +106,32 @@ Nous avons choisi Microsoft Azure Container Service comme cloud pour accueillir 
 La conteneurisation est à elle seule une solution de migration et de légèreté. L’entreprise partenaire pourra effectuer une migration facile grâce à elle. De plus, elle permet une optimisation de l’utilisation des ressources hardwares, valeur importante de l’entreprise.
 Les containers pouvant être une faille de sécurité devront être sécurisé et ne contenir pas plus d’un service.
 Microsoft s’efforçant de s’améliorer vers le développement durable, nous respectons les idées de l’entreprise du fait de notre choix.
+
+
+# Bibliographie : 
+
+-    https://www.ionos.fr/digitalguide/serveur/know-how/caas-comparaison-des-offres-de-container-as-a-service/
+-    https://www.cisco.com/c/en/us/about/csr/environmental-sustainability.html#~impact
+-    https://blog.container-solutions.com/the-green-cloud-how-climate-friendly-is-your-cloud-provider
+-    https://www.ionos.com/digitalguide/server/know-how/caas-container-as-a-service-service-comparison/
+-    https://dataconomy.com/2022/08/container-as-a-service-caas/#:~:text=Google%20Container%20Engine,Autopilot%20mode
+-    https://www.simplilearn.com/green-cloud-computing-article
+-    https://www.mordorintelligence.com/fr/industry-reports/container-as-a-service-market
+-    https://www.silversands.co.uk/blog/understanding-containers-azure/
+-    https://eu.alibabacloud.com/
+-    https://www.alibabacloud.com/blog/cloud-future-new-possibilities-green-ubiquitous-trusted-computing_598835
+-    https://devcenter.heroku.com/articles/container-registry-and-runtime
+-    https://docs.docker.com/cloud/aci-integration/
+-    https://blog.inedo.com/12-best-cloud-migration-tools
+-    https://geekflare.com/docker-hosting-platforms/
+-    https://www.techtarget.com/searchsecurity/feature/What-are-cloud-containers-and-how-do-they-work
+-    https://www.apriorit.com/dev-blog/558-microservice-container-security-best-practices
+-    https://www.atlassian.com/microservices/cloud-computing/containers-as-a-service#:~:text=Containers%20as%20a%20service%20(CaaS)%20is%20a%20cloud%2Dbased,by%20using%20container%2Dbased%20virtualization.
+-    https://learn.microsoft.com/fr-fr/dotnet/architecture/microservices/architect-microservice-container-applications/containerize-monolithic-applications
+-    https://www.caliko.net/manager-un-serveur-docker-a-distance/
+-    https://www.secureworks.com/blog/cloud-container-security-best-practices
+-    https://www.csoonline.com/article/3541149/6-common-container-security-mistakes-to-avoid.html
+
 
 
 
