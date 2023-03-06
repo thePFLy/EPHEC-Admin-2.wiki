@@ -26,7 +26,7 @@ Plusieurs serveurs web existent mais seulement 2 sont majoritairement utilisés 
 |Nginx| Architecture asynchrone pour la gestion de charges élevées<br> 2ème serveur web open-source le plus populaire depuis des années ce qui lui confère une documentation importante<br> Facilement compatible avec Docker et Mysql+PhP(LEMP)<br> Les meilleures capacités de gestion de fichiers statiques, d'équilibrage de charge et de proxy inverse<br>  Usage modéré des ressources mais aussi sa capacité à monter facilement en charge| Configuration plus longue car peu de fonctionnalités présentes par défaut |
 
 ## Choix et justification : 
-Nous avons donc choisi le serveur web Nginx.
+Nous avons donc choisi le serveur web Nginx.<br>
 En effet, Nginx répond mieux aux besoins du client en raison de sa capacité à croître et à augmenter le trafic, tout en étant facile à faire évoluer sur un matériel minimal, ce qui le rend durable et plus performant qu’Apache en termes d’évolutivité. De plus, il a été crée pour permettre de traiter de nombreuses requêtes simultanément et le rend donc optimale pour créer des sites web de magasins qui peuvent être visités par de nombreux utilisateurs. Enfin, il est compatible avec les technologies requises, à savoir PhP et MySql, et gère aussi bien des pages statiques que dynamiques.
 
 ## Sources : 
