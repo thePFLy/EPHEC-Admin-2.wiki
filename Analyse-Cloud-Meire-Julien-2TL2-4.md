@@ -1,18 +1,109 @@
-Pour l'analyse du choix d'une infrastructure Cloud, le travail consistera à identifier les besoins techniques nécessaires pour l'hébergement et la gestion des conteneurs du projet, à explorer et comparer les solutions possibles et à proposer une solution argumentée. La démarche d'analyse devra respecter la structure ci-dessous :
+# Besoin fonctionnel :
 
-    Identification des besoins fonctionnels pour l'hébergement des containers
-    Identification des besoins techniques découlant de l'étape précédente
-    Identification des choix architecturaux à poser :
-        Discussion des alternatives possibles
-        Justification du choix posé
-        Traduction du choix d'architecture en schéma réseau
-    Choix des solutions d'hébergement
-        Détermination des critères de choix en regard des besoins
-        Identification des solutions possibles
-        Classification des solutions identifiées en regard des critères, sur base d'éléments factuels référencés
-        Présentation du choix et justification de la solution sélectionnée
-    Synthèse de la solution finale et de son architecture : Description de l'ensemble et identification des éléments importants de l'infrastructure.
+-	Un service mail et web à conteneuriser.
+-	Basé sur des containeurs pour stocker dans le cloud les services.
+-	Migration facile en cas de changement de fournisseur.
+-	Basé sur le développement durable.
 
-Les sources seront bien entendu reprises dans une bibliographie adéquatement présentée et référencées dans le texte aux endroits où elles sont exploitées.
+# Besoin technique : 
 
-Les aspects Green IT et développement durable ont été mentionnés par le client dans le cahier des charges. C'est un questionnement qu'il est important d'intégrer à vos futures pratiques professionnelles (que ce soit pour des raisons écologiques, éthiques, ou plus prosaïquement économique). Nous vous proposons donc dans le cadre de ces analyses d'intégrer ces critères dans votre argumentation. Vous pouvez ainsi réfléchir en terme de modèle de développement (open source ou propriétaire), en terme de sobriété numérique (choisir la solution nécessaire sans superflu), ou encore en terme de source d'énergie (ex : comment est géré l'alimentation / le refroidissement des datacenters utilisés). 
+-	Accès à un repesitory docker pour gérer les images et containeurs des services.
+-       Les containeurs permettent une migration facile puisqu’il suffit de les utiliser sur un autre serveur compatible.
+-	Connexion a distance avec connexion ssh. La connexion est sécurisée car impose un échange de clés de chiffrement et pas après tous les segments TCP sont chiffrés et authentifiés. Le VPN peut être utilisé pour chiffrer toutes nos connections réseaux.
+-	Le développement durable vise à améliorer les conditions de vie des générations actuelles sans le faire au détriment des générations futures. Notre solution doit tenir sur la durée. Choix d’un cloud qui permet de visualiser son impact carbone pour fixer ses objectifs d’émissions en fonction de l’utilisation du matériel. 
+
+
+# Choix architecturaux :
+
+Déployant nos services dans des containers, nous utiliserons le type CaaS (Container as a service) pour le cloud.
+La virtualisation serait une solution plus lourde et moins pratique pour la migration.
+Ce type de service se trouve entre le IaaS (Infrastructure as a service) et le PaaS (Platform as a service), ce qui veut dire que le cloud s’occupera lui-même de la gestion du réseau, espace de stockage, serveur et de la virtualisation.
+Le cloud tournera en dessous de l’OS hôte, lui-même tournant en dessous du Container Engine. Les containers seront au-dessus de cet Engine. Il nous faut un container par service. Sachant que nous avons un service mail, un service web, un service dhcp, un service dns public et un service dns interne. Nous devrons aussi avoir un container pour la DB.
+Besoin d’un orchestrateur pour gérer les différents containeurs.
+Un service par container
+
+# Choix solutions hébergement :
+ 
+## Critères : accès services à distance, mise en œuvre des services, délocalisation des services dans le cloud (rapidité du transfert et facilité de migration), développement durable.
+
+Besoin de maintenir les containeurs à jours pour corriger les failles trouvées, certains cloud tels que Microsoft azure, Amazon web services et google cloud permettent de de déployer automatiquement ses mises à jour. L’administrateur devra tout de même se charger de redémarrer les nœuds et et planifier les temps d’arrêts.
+
+En fonction du cloud, le temps a déplacé le code dans cloud change.
+
+Sans état et immuable : sans état veut dire que les données doivent être stockés en dehors du container. De cette manière, aucune donnée ne sera perdue lors de la suppression du containeur.
+
+Immuable signifie aucune modification au cours de sa vie. Pour mettre à jour un conteneur on modifie l’image et déploie la nouvelle version. Cette méthode permet de déployer la même image dans tous nos environnements.
+
+Eviter les containeurs privilégiés : un containeur ayant accès à tous les périphériques de la machine hôte est un danger et une faille de sécurité importante.
+
+## Acces : serveur VNC, connexion ssh (demande a chaque fois un login ssh et ouvrir le port sur le firewall) alternative portainer sur les containers et les manage grâce a lui. Possibilité d’obtenir adresse ip interne du container via ipconfig ou dig. L’hôte peut toujours communiquer avec lui via son interface.
+
+## Mise en œuvre : besoin de construire en couche (une app = 1 container),(plusieurs app) chaque application est un container qui tourne sur une machine virtualisé différente. Docker permet d’exécuter des conteneurs en tant que service avec systemd.
+Choisir le Container as a service : avantage : plus simple de déployer des services plus petits.
+
+Possibilité de lier des containers dans un protocole réseau en vue d’un transfert
+Des structures de conteneurs prédéterminés peuvent être rapidement installés dans le cloud.
+
+## Désavantages : risquer de récupérer données d’entreprise via le cloud
+Au plus le nombre de containers sont déployés dans le cloud, le risque augmente exponentiellement.
+
+Les conteneurs partagent le même noyau que le système hôte, cela représente un risque.
+
+## Réflexion d'une solution : 
+
+Pour notre entreprise, cette structure cloud (Container as a service) est la meilleure car nous permet aisément d’assurer le transfert vers le cloud. Comme nous prévoyons de faire fonctionner nos services dans des containers, c'est le plus adéquat. Aussi, Comme le nombre de conteneurs ne sera pas important, le risque avec le cloud diminue.
+
+Pour choisir optimalement notre service Caas, il faut se poser quelques question. Quels outils d’orchestration sont disponibles? quels formats de fichier sont pris en charge pour les applications de conteneur? quelles fonctions réseau et stockage sont pris en charge?
+
+Notre cas ne requiert pas de fonctionnalité spécifiques, presque tous les différents services de cloud peuvent répondre à nos besoins. Les critères importants seront le prix, la facilité de migration dans le cloud et la facilité de migration vers un autre service, le développement durable.
+
+Etant donné que notre client met un point d’honneur sur le développement durable, nous décidons de nous tourner vers de grands groupes qui ont les moyens de se consacrer à cette pratique.
+
+
+# Comparatif :
+
+## Développement durable :
+
+### Amazon Web Service : permet l'utilisation d'un outil empreinte carbone pour ses utilisateurs de cloud. Consulter données géographiques et rapports mensuels sur les émissions. D’ici 2040 la plateforme devrait atteindre les zéros émissions. D’ici 2025, 100 % d’énergie renouvelable utilisé pour leurs services. Le moins transparent sur ses émissions d’hébergement cloud.
+
+### Microsoft Azur et Cloud : Tableau de bord sur l’impact de nos émissions. Permet de calculer son impact matériel de l’utilisation du Cloud. Ils fournissent des informations automatisées pour aider à faire les meilleurs choix durables. Aide les responsables informatiques des entreprises en leur offrant la possibilité de créer facilement des rapports sur les émissions et trouver des solutions aux problèmes de trop grande consommation. D’ici 2030, objectif 0 carbone.
+
+### Google Cloud : nouvel outil pour suivre ses émissions et faire les meilleurs choix pour un avenir durable. Ils fournissent des informations détaillées sur les mesures d’activités et d’émissions de l’infrastructure cloud (centre de données, serveurs et réseaux). Une amélioration d’un outil permet désormais de dénicher les codes inutilisés ou abandonnées mais qui continue de demander des ressources. De cette manière nous sommes sur de ne pas faire du gaspillage de ressources.
+
+### Cisco Systems : Zéro émissions de gaz à effet de serre d’ici 2040. Objectif et impact environnemental transparent. Aide des clients pour attendre objectifs durables, pense à l’économie circulaire. Pense à l’individu et aux conditions des travailleurs ainsi qu’au cycle de vie d’un produit. Fondation Cisco offre 100 millions de dollars pour stimuler l’innovation des résolutions de problèmes environnementaux.
+
+### Alibaba : Nouvelle distribution pour aider au développement durable. Une IA s’attaque à l’analyse des infrastructures et propose des solutions adaptées.
+
+De nombreux serveurs asiatiques comme Alibaba pourrait être une solution mais par le manque de transparence de ces nombreux acteurs, nous préférons nous concentrer sur les acteurs proches de nous. C’est aussi ça l’économie durable, Faire confiance aux acteurs locaux.
+
+## Performances :
+
+### IONOS Container Cluster : Cluster as a service, ne prend en charge que les conteneurs Docker. Gestion des clusters via IONOS Cloud Panel. Réseautage basé sur Kubernetes. Les utilisateurs ne paient que pour la mise à disposition des nœuds du cluster et pour les ressources utilisées. Possibilités d’utiliser des conteneurs dans des environnements cloud privés, publics et hybrides. Portabilité élevée grâce à l’utilisation de solutions standards (Docker, Kubernetes). Large gamme de solutions tierces préinstallés. Seul défaut, pas de support logiciel pour Kubectl et Kubernetes.
+
+### Amazon EC2 Container Services (ECS) : Outils d’orchestrations propriétaires. Gestion des conteneurs via ECS-GUI et CLI. Format Docker-Container. La superposition du réseau n’est pas prise en charge. Systèmes de stockage externes avec Docker-Volume-Support. Service gratuit, les utilisateurs paient pour les ressources de la plateforme Cloud. Déploiement limité aux instances AmazonEC2 et outils open source courants comme Kubernetes ne sont pas pris en charge.
+
+### Google Container Engine : orchestration pas Kubernetes. Cluster-Management via Google Cloud et Container-Management via Kubernetes UI. Networking sur base de Kubernetes. Format Docker-Container. Plusieurs tarifications en fonction de l’usage, clusters standards jusqu’à 5 nœuds gratuit. Intégration complète avec plusieurs outils Google. Possibilité de déploiement de conteneurs sur Cloud hybride et multi-cloud. Peut devenir chère si on utilise plus de 6 nœuds. 
+
+### Microsoft Azure Container Service (ACS) : Pour l’orchestration, on peut utiliser l’open source de notre choix comme Mésosphère DC/OS ou Docker Swarm. Gestion des clusters via Azure Portal er gestion des conteneurs via interface native de l’orchestrateur sélectionné. Format Conteneurs Docker. Réseau superposé via libnetwork et modèle de réseau d conteneurs. Utilisation gratuite, les seuls couts viennent de l’utilisation des ressources. ACS est entièrement intégré à la plateforme de Cloud Computing Azure. ACS compatible avec tous les outils d’orchestration standard. Exploitation des conteneurs sur des environnements Cloud hybrides. 
+
+# Solution:
+
+Microsoft Azure est la solution optimale dans notre cas. 
+Son code source est disponible et permet d’assimiler les bases de ce moteur de conteneur. 
+De plus les ressources utilisées peuvent être aisément gérés grâce à une API avec un outil d’orchestration come Docker Swarm ou Kubernetes.
+Le gestionnaire de cluster DC/OS en adéquation avec la plateforme d’orchestration Marathon permet aux utilisateurs d’administrer aisément clusters de conteneurs, l’assurance d’avoir toujours un nœud passif qui prend le relais si un nœud actif est défaillant, s’assurer de la santé des application, surveiller les performances . 
+L’orchestration est facilement prenable en main grâce à Docker Compose, le contrôle via la ligne de commande ou le Service-Discovery.
+Microsoft Azur peut aussi être intégré dans le Cloud Azure. Cela permet d’utiliser l’Azure Container Registry ce qui octroie la possibilité d’utiliser un repository privé pour déployer ses images Docker. De plus pouvoir utiliser Azure Stack pour faire des opérations sur nos conteneurs dans des environnements Cloud hybrides est fort utile pour tester diverses changement de codes pour nos services. 
+L’utilisation d’ACS est gratuite et on ne paye que pour les ressources utilisées. Dans notre cas, comme l’entreprise est de petite taille, les couts resteront réduits.
+L’aspect le plus important du choix est la pensée verte d’ACS. La surveillance des émissions est quelque chose de très important pour Microsoft. En fournissant aux entreprises le moyen de calculer leur impact matériel de l’utilisation du cloud, l’extraction de matériaux, la fabrication et le transport, elle permet de contrôler leur empreinte carbone et de fixer leur  objectif de durabilité en fonction de leurs besoins.
+
+
+# Synthèse :
+
+Nous avons choisi Microsoft Azure Container Service comme cloud pour accueillir nos containers. Ce cloud permet de construire un réseau Container as a Service, ce qui est parfait pour accueillir tous nos services. 
+La conteneurisation est à elle seule une solution de migration et de légèreté. L’entreprise partenaire pourra effectuer une migration facile grâce à elle. De plus, elle permet une optimisation de l’utilisation des ressources hardwares, valeur importante de l’entreprise.
+Les containers pouvant être une faille de sécurité devront être sécurisé et ne contenir pas plus d’un service.
+Microsoft s’efforçant de s’améliorer vers le développement durable, nous respectons les idées de l’entreprise du fait de notre choix.
+
+
+
