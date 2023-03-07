@@ -9,6 +9,9 @@ Les utilisateurs de l'entreprise sont placés dans une partie à part.
 Le switch L3 est placé juste devant cette partie pour rediriger ce trafic vers la DMZ et non vers la trusted zone. Même les utilisateurs internes ne peuvent pas accéder aux informations sensibles.
 La DB, dns interne sont à l'écart et protégés du reste du trafic pour éviter toutes modifications extérieurs.
 
+-
+-
+
 Nous avons répartis dans un réseau différent chaque section du réseau Woodytoys et ce évidemment pour des raisons de sécurité.
 La présence d'un firewall est nécessaire mais un peu légère pour réellement défendre correctement le réseau.
 Nous hésitons à en mettre un deuxième mais ce ne sera pas tache aisée et la première question est de savoir où le positionner. 
