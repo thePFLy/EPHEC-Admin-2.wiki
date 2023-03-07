@@ -6,7 +6,7 @@ Le web, mail et dns publique doivent être accessibles pour les utilisateurs ext
 Le proxy simplifie les communications dans l'entreprise en transmettant les requêtes clients au service web. De plus, il accroit les performances et la fiabilité.
 Le firewall est placé au centre des communications pour empêcher le trafic indésirable d'accéder à d'autres parties du réseau.
 Les utilisateurs de l'entreprise sont placés dans une partie à part.
-Le switch L3 est placé juste devant cette partie pour rediriger ce trafic vers la DMZ et non vers la trusted zone. Même les utilisateurs internes ne peuvent pas accéder aux informations sensibles.
+//Le switch L3 est placé juste devant cette partie pour rediriger ce trafic vers la DMZ et non vers la trusted zone. Même les utilisateurs internes ne peuvent pas accéder aux informations sensibles.//
 La DB, dns interne sont à l'écart et protégés du reste du trafic pour éviter toutes modifications extérieurs.
 
 -
