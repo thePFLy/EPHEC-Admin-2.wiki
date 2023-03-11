@@ -161,15 +161,15 @@ Microsoft s’efforçant de s’améliorer vers le développement durable, nous 
 # Bibliographie : 
 Beaucoup de sources n'ont pas été directement utilisées pour rédiger cette analyse, mais ils ont permis de se familiariser avec les différents aspects à prendre en compte pour la meilleure prise de décision possible.
 
--1)    https://www.ionos.fr/digitalguide/serveur/know-how/caas-comparaison-des-offres-de-container-as-a-service/
--2)   https://www.cisco.com/c/en/us/about/csr/environmental-sustainability.html#~impact
--3)    https://blog.container-solutions.com/the-green-cloud-how-climate-friendly-is-your-cloud-provider
--4)    https://www.ionos.com/digitalguide/server/know-how/caas-container-as-a-service-service-comparison/
--5)    https://dataconomy.com/2022/08/container-as-a-service-caas/#:~:text=Google%20Container%20Engine,Autopilot%20mode
--6)    https://www.simplilearn.com/green-cloud-computing-article
--7)    https://www.mordorintelligence.com/fr/industry-reports/container-as-a-service-market
--8)    https://www.silversands.co.uk/blog/understanding-containers-azure/
--9)    https://eu.alibabacloud.com/
+-1)     Container-as-a-Service : comparaison des offres CaaS, par Know-how le 24/06/2019 et consulté le 2 mars à 9h. https://www.ionos.fr/digitalguide/serveur/know-how/caas-comparaison-des-offres-de-container-as-a-service/
+-2)     Environmental Sustainability, pas d'auteur il s'agit du site même de cisco. consulté le 3 mars à 16h44. https://www.cisco.com/c/en/us/about/csr/environmental-sustainability.html#~impact
+-3)     The Green Cloud: How Climate-Friendly Is Your Cloud Provider?, par Anne Currie le 26/02/2020, consulté le 4 mars à 10h12 https://blog.container-solutions.com/the-green-cloud-how-climate-friendly-is-your-cloud-provider
+-4)     Container-as-a-Service (CaaS), par Know-how le 20/02/2023, consulté le 2 mars à 9h13. https://www.ionos.com/digitalguide/server/know-how/caas-container-as-a-service-service-comparison/
+-5)     Every dark cloud has a silver lining with the container as a service (CaaS), par Eray Eliaçik le 15/08/2022, consulté le 4 mars à 11h05.  https://dataconomy.com/2022/08/container-as-a-service-caas/#:~:text=Google%20Container%20Engine,Autopilot%20mode
+-6)     A Green Cloud is a Good Cloud – How Top Vendors are Developing a Green Cloud Computing Strategy, par Stuart Rauch le 23/03/2022, consulté le 4 mars à 10h23. https://www.simplilearn.com/green-cloud-computing-article
+-7)     MARCHÉ DES CONTENEURS EN TANT QUE SERVICE – CROISSANCE, TENDANCES, IMPACT DU COVID-19 ET PRÉVISIONS (2023-2028), pas d'auteur cité mais Mordor Intelligence indiqué comme source par l'article. https://www.mordorintelligence.com/fr/industry-reports/container-as-a-service-market
+-8)     Understanding Containers in Azure, par Ben Briggs le 5/08/2019, consulté le 3 mars à 17h02. https://www.silversands.co.uk/blog/understanding-containers-azure/
+-9)     https://eu.alibabacloud.com/
 -10)    https://www.alibabacloud.com/blog/cloud-future-new-possibilities-green-ubiquitous-trusted-computing_598835
 -11)    https://devcenter.heroku.com/articles/container-registry-and-runtime
 -12)    https://docs.docker.com/cloud/aci-integration/
