@@ -23,6 +23,12 @@ Ce type de service se trouve entre le IaaS (Infrastructure as a service) et le P
 Le cloud tournera en dessous de l’OS hôte, lui-même tournant en dessous du Container Engine. Les containers seront au-dessus de cet Engine. Il nous faut un container par service. Sachant que nous avons un service mail, un service web, un service dhcp, un service dns public et un service dns interne. Nous devrons aussi avoir un container pour la DB.(8)
 Besoin d’un orchestrateur pour gérer les différents containeurs.
 Chaque service doit tourné sur un container différent.
+L'adressage IP est défini selon le schéma d'infrastructure réseau de l'entreprise.
+Pour rendre nos services disponibles en dehors de Docker, nous devons publier leur port. La publication de port se fait avec les services communiquant avec les utilisateurs externes à l'entreprise (web externe, mail et dns externe).
+Les ports de l'hôte sont connectés avec ces services et nous avons choisi d'utiliser les ports correspondants aux protocoles utilisés par les services (exemple : on publie les ports 80 et 443 pour le web).
+Le port 22 de chaque container est exposé pour utiliser la connexion ssh.
+Le trafic menant à nos réseaux comportant nos services sera soumis à un firewall. Un pour atteindre la DMZ et deux pour communiquer avec les ressources internes de l'entreprise.
+Tous nos services peuvent être accueillis sur l'hébergeur ainsi que notre volume. 
 
 # Choix solutions hébergement :
  
