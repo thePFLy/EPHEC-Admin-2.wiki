@@ -133,9 +133,10 @@ orchestration pas Kubernetes. Cluster-Management via Google Cloud et Container-M
 ### Microsoft Azure Container Service (ACS) :
  Pour l’orchestration, on peut utiliser l’open source de notre choix comme Mésosphère DC/OS ou Docker Swarm. Gestion des clusters via Azure Portal er gestion des conteneurs via interface native de l’orchestrateur sélectionné. Format Conteneurs Docker. Réseau superposé via libnetwork et modèle de réseau d conteneurs. Utilisation gratuite, les seuls couts viennent de l’utilisation des ressources. ACS est entièrement intégré à la plateforme de Cloud Computing Azure. ACS compatible avec tous les outils d’orchestration standard. Exploitation des conteneurs sur des environnements Cloud hybrides. (1)
 
+## Résumé comparatif des fournisseurs : 
 ![comparaison cloud2](https://user-images.githubusercontent.com/71373002/223097325-f034622c-9532-464b-93b9-38446c639b34.png)
 ![comparaison cloud](https://user-images.githubusercontent.com/71373002/223097498-33595bc1-f1c4-4ae5-980f-8eb5d9840e0f.png)
-
+(1)
 
 # Solution:
 
