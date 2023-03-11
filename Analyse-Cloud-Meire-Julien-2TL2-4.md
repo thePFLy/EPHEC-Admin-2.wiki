@@ -133,10 +133,10 @@ orchestration pas Kubernetes. Cluster-Management via Google Cloud et Container-M
 ### Microsoft Azure Container Service (ACS) :
  Pour l’orchestration, on peut utiliser l’open source de notre choix comme Mésosphère DC/OS ou Docker Swarm. Gestion des clusters via Azure Portal er gestion des conteneurs via interface native de l’orchestrateur sélectionné. Format Conteneurs Docker. Réseau superposé via libnetwork et modèle de réseau d conteneurs. Utilisation gratuite, les seuls couts viennent de l’utilisation des ressources. ACS est entièrement intégré à la plateforme de Cloud Computing Azure. ACS compatible avec tous les outils d’orchestration standard. Exploitation des conteneurs sur des environnements Cloud hybrides. (1)
 
-## Résumé comparatif des fournisseurs : 
+## Résumé comparatif des fournisseurs : (1)
 ![comparaison cloud2](https://user-images.githubusercontent.com/71373002/223097325-f034622c-9532-464b-93b9-38446c639b34.png)
 ![comparaison cloud](https://user-images.githubusercontent.com/71373002/223097498-33595bc1-f1c4-4ae5-980f-8eb5d9840e0f.png)
-(1)
+
 
 # Solution:
 
@@ -161,8 +161,8 @@ Microsoft s’efforçant de s’améliorer vers le développement durable, nous 
 # Bibliographie : 
 Beaucoup de sources n'ont pas été directement utilisées pour rédiger cette analyse, mais ils ont permis de se familiariser avec les différents aspects à prendre en compte pour la meilleure prise de décision possible.
 
--1)     Container-as-a-Service : comparaison des offres CaaS, par Know-how le 24/06/2019 et consulté le 2 mars à 9h. https://www.ionos.fr/digitalguide/serveur/know-how/caas-comparaison-des-offres-de-container-as-a-service/
--2)     Environmental Sustainability, pas d'auteur il s'agit du site même de cisco. consulté le 3 mars à 16h44. https://www.cisco.com/c/en/us/about/csr/environmental-sustainability.html#~impact
+- 1)     Container-as-a-Service : comparaison des offres CaaS, par Know-how le 24/06/2019 et consulté le 2 mars à 9h. https://www.ionos.fr/digitalguide/serveur/know-how/caas-comparaison-des-offres-de-container-as-a-service/
+- 2)     Environmental Sustainability, pas d'auteur il s'agit du site même de cisco. consulté le 3 mars à 16h44. https://www.cisco.com/c/en/us/about/csr/environmental-sustainability.html#~impact
 -3)     The Green Cloud: How Climate-Friendly Is Your Cloud Provider?, par Anne Currie le 26/02/2020, consulté le 4 mars à 10h12 https://blog.container-solutions.com/the-green-cloud-how-climate-friendly-is-your-cloud-provider
 -4)     Container-as-a-Service (CaaS), par Know-how le 20/02/2023, consulté le 2 mars à 9h13. https://www.ionos.com/digitalguide/server/know-how/caas-container-as-a-service-service-comparison/
 -5)     Every dark cloud has a silver lining with the container as a service (CaaS), par Eray Eliaçik le 15/08/2022, consulté le 4 mars à 11h05.  https://dataconomy.com/2022/08/container-as-a-service-caas/#:~:text=Google%20Container%20Engine,Autopilot%20mode
