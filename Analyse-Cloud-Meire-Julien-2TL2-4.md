@@ -11,6 +11,8 @@
 -       Les containeurs permettent une migration facile puisqu’il suffit de les utiliser sur un autre serveur compatible.
 -	Connexion a distance avec connexion ssh. La connexion est sécurisée car impose un échange de clés de chiffrement et pas après tous les segments TCP sont chiffrés et authentifiés. Le VPN peut être utilisé pour chiffrer toutes nos connections réseaux.
 -	Le développement durable vise à améliorer les conditions de vie des générations actuelles sans le faire au détriment des générations futures. Notre solution doit tenir sur la durée. Choix d’un cloud qui permet de visualiser son impact carbone pour fixer ses objectifs d’émissions en fonction de l’utilisation du matériel. 
+-       L'hébergeur fournit il des possibilités de faire communiquer les containers.
+-       Besoin d'un moyen de stocker les données.
 
 
 # Choix architecturaux :
