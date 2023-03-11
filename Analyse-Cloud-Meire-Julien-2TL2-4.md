@@ -20,12 +20,12 @@
 Déployant nos services dans des containers, nous utiliserons le type CaaS (Container as a service) pour le cloud.
 La virtualisation serait une solution plus lourde et moins pratique pour la migration.
 Ce type de service se trouve entre le IaaS (Infrastructure as a service) et le PaaS (Platform as a service), ce qui veut dire que le cloud s’occupera lui-même de la gestion du réseau, espace de stockage, serveur et de la virtualisation.(4)
-Le cloud tournera en dessous de l’OS hôte, lui-même tournant en dessous du Container Engine. Les containers seront au-dessus de cet Engine. Il nous faut un container par service. Sachant que nous avons un service mail, un service web, un service dhcp, un service dns public et un service dns interne. Nous devrons aussi avoir un container pour la DB.(8)
+Le cloud tournera en dessous de l’OS hôte, lui-même tournant en dessous du Container Engine. Les containers seront au-dessus de cet Engine. Il nous faut un container par service. Sachant que nous avons un service mail, un service web interne, un service web externe, un service dns public et un service dns interne. Nous devrons aussi avoir un container pour la DB.(8)
 Besoin d’un orchestrateur pour gérer les différents containeurs.
 Chaque service doit tourné sur un container différent.
 L'adressage IP est défini selon le schéma d'infrastructure réseau de l'entreprise.
 Pour rendre nos services disponibles en dehors de Docker, nous devons publier leur port. La publication de port se fait avec les services communiquant avec les utilisateurs externes à l'entreprise (web externe, mail et dns externe).
-Les ports de l'hôte sont connectés avec ces services et nous avons choisi d'utiliser les ports correspondants aux protocoles utilisés par les services (exemple : on publie les ports 80 et 443 pour le web).
+Les ports exposé par le cloud sont les ports correspondants aux protocoles utilisés par les services (exemple : on publie les ports 80 et 443 pour le web).
 Le port 22 de chaque container est exposé pour utiliser la connexion ssh.
 Le trafic menant à nos réseaux comportant nos services sera soumis à un firewall. Un pour atteindre la DMZ et deux pour communiquer avec les ressources internes de l'entreprise.
 Tous nos services peuvent être accueillis sur l'hébergeur ainsi que notre volume. 
@@ -44,15 +44,18 @@ La facilité et rapidité de migration du code et des services.
 
 Les candidats doivent aussi respecter les valeurs du développement durable.
 
+## Critères additionnels : 
+
 Besoin de maintenir les containeurs à jours pour corriger les failles trouvées, certains cloud tels que Microsoft azure, Amazon web services et google cloud permettent de de déployer automatiquement ses mises à jour. L’administrateur devra tout de même se charger de redémarrer les nœuds et et planifier les temps d’arrêts. (20) (21)
 
 En fonction du cloud, le temps a déplacé le code varie fortement(temps de transfert des données).
 
-Sans état et immuable : sans état veut dire que les données doivent être stockés en dehors du container. De cette manière, aucune donnée ne sera perdue lors de la suppression du containeur. (20) (21)
+Sans état : sans état veut dire que les données doivent être stockés en dehors du container. De cette manière, aucune donnée ne sera perdue lors de la suppression du containeur. (20) (21)
 
-Immuable signifie aucune modification au cours de sa vie. Pour mettre à jour un conteneur on modifie l’image et déploie la nouvelle version. Cette méthode permet de déployer la même image dans tous nos environnements.
+Il nous faut la possibilité de pouvoir stocker les informations de la base de données. Nous avons la possibilité de créer des volumes si les containers sont de type Docker, sinon le cloud devra proposer une possibilité de stockage pour ces dernières.
 
-Eviter les containeurs privilégiés : un containeur ayant accès à tous les périphériques de la machine hôte est un danger et une faille de sécurité importante. (20) (21)
+La protection des containers et la sécurité de l'environnement d'orchestration est importante. Il nous faudra avoir recours à des firewalls. Les firewalls de base ne sont pas efficace lorsque l'on parle de containers. En effet, ces derniers sont trop rapide dans leur déploiement et arrêt pour être efficacement surveillés par des firewalls basiques. Il faudra compter sur des firewalls de containers qui analysent dès le lancement son lancement si un container est dangereux. Plusieurs fournisseurs proposent de tels firewalls dans leurs services.
+
 
 ## Acces : (19)
 On peut se connecter aux conteneurs via un serveur VNC ou une connexion ssh (demande a chaque fois un login ssh et ouvrir le port sur le firewall). Une autre alternative serait d'utiliser portainer sur un serveur Docker (interface utilisateur qui permet de gérer notre hôte Docker ou notre cluster Swarm). Possibilité d’obtenir adresse ip interne du container via ipconfig ou dig. L’hôte peut toujours communiquer avec lui via son interface.
