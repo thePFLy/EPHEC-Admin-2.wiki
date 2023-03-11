@@ -54,7 +54,7 @@ Sans état : sans état veut dire que les données doivent être stockés en deh
 
 Il nous faut la possibilité de pouvoir stocker les informations de la base de données. Nous avons la possibilité de créer des volumes si les containers sont de type Docker, sinon le cloud devra proposer une possibilité de stockage pour ces dernières.
 
-La protection des containers et la sécurité de l'environnement d'orchestration est importante. Il nous faudra avoir recours à des firewalls. Les firewalls de base ne sont pas efficace lorsque l'on parle de containers. En effet, ces derniers sont trop rapide dans leur déploiement et arrêt pour être efficacement surveillés par des firewalls basiques. Il faudra compter sur des firewalls de containers qui analysent dès le lancement son lancement si un container est dangereux. Plusieurs fournisseurs proposent de tels firewalls dans leurs services.
+La protection des containers et la sécurité de l'environnement d'orchestration est importante. Il nous faudra avoir recours à des firewalls. Les firewalls de base ne sont pas efficace lorsque l'on parle de containers. En effet, ces derniers sont trop rapide dans leur déploiement et arrêt pour être efficacement surveillés par des firewalls basiques. Il faudra compter sur des firewalls de containers qui analysent dès le lancement son lancement si un container est dangereux. Plusieurs fournisseurs proposent de tels firewalls dans leurs services. (22)
 
 
 ## Acces : (19)
@@ -75,6 +75,17 @@ Docker permet d’exécuter des conteneurs en tant que service avec systemd.
 -    Risquer de récupérer données d’entreprise via le cloud
 -    Au plus le nombre de containers sont déployés dans le cloud, le risque augmente exponentiellement.
 -    Les conteneurs partagent le même noyau que le système hôte, cela représente un risque.
+
+## Alternative Platform as a service : (23)
+C'est un cloud computing de par lequel un fournisseur fournit des outils logiciels et matériels aux utilisateurs via Internet. Ces outils sont hébergés chez le fournisseur. Le client n'a pas besoin d'installer le matériel ou logiciel nécessaires pour développer ou exécuter une application.
+
+## Différence Caas et Paas : (24)
+- Un CaaS est un moyen de déployer des conteneurs Docker, ce qui vous oblige à développer les applications séparément. Un PaaS est une solution intégrée de développement et de déploiement d'applications.
+- Dans le cas de CaaS, les développeurs doivent définir structurellement l'espace pour le packaging et l'exécution du point de vue du système d'exploitation. PaaS cependant, est un mécanisme dans lequel le fournisseur de services déploie, héberge et exécute l'application pour les développeurs.
+- CaaS offre aux développeurs la possibilité de s'adapter et de changer en fonction de leurs besoins. PaaS a cependant une limite sur la flexibilité de fonctionnement car il dépend des offres du fournisseur.
+
+## Pourquoi pas Paas : (25)
+Paas peut être une plateforme compliqué à prendre en main sans les connaissances appropriées. Il y a aussi des préoccupations concernant l'isolation des données et la sécurité des données.
 
 ## Réflexion d'une solution : 
 
@@ -170,6 +181,10 @@ Beaucoup de sources n'ont pas été directement utilisées pour rédiger cette a
 -19)    https://www.caliko.net/manager-un-serveur-docker-a-distance/
 -20)    https://www.secureworks.com/blog/cloud-container-security-best-practices
 -21)    https://www.csoonline.com/article/3541149/6-common-container-security-mistakes-to-avoid.html
+-22)    https://www.enterprisestorageforum.com/networking/types-of-firewalls/#:~:text=Traditional%20firewalls%20are%20not%20able,detect%20suspicious%20behavior%20in%20one
+-23)    https://fr.wikipedia.org/wiki/Platform_as_a_service
+-24)    https://www.peerspot.com/questions/what-is-the-difference-between-caas-and-paas
+-25)    https://www.thepsi.com/developer-and-operational-point-of-view-on-using-paas-service-vs-using-containers-to-host-an-application-on-cloud/
 
 
 
