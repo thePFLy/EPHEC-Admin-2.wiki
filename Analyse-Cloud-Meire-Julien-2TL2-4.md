@@ -20,18 +20,25 @@ La virtualisation serait une solution plus lourde et moins pratique pour la migr
 Ce type de service se trouve entre le IaaS (Infrastructure as a service) et le PaaS (Platform as a service), ce qui veut dire que le cloud s’occupera lui-même de la gestion du réseau, espace de stockage, serveur et de la virtualisation.(4)
 Le cloud tournera en dessous de l’OS hôte, lui-même tournant en dessous du Container Engine. Les containers seront au-dessus de cet Engine. Il nous faut un container par service. Sachant que nous avons un service mail, un service web, un service dhcp, un service dns public et un service dns interne. Nous devrons aussi avoir un container pour la DB.(8)
 Besoin d’un orchestrateur pour gérer les différents containeurs.
-Un service par container
+Chaque service doit tourné sur un container différent.
 
 # Choix solutions hébergement :
  
 ## Critères : 
-accès services à distance, mise en œuvre des services, délocalisation des services dans le cloud (rapidité du transfert et facilité de migration), développement durable, réseau.
+Comment se connecter à distance aux conteneurs.
 
+Comment mettre en place les services.
+
+Comment faire tourner ses conteneurs et les intégrer dans le réseau de l'entreprise. 
 Les conteneurs seront hébergés sur un cloud mais doivent aussi être déployés sur un réseau.
+
+La facilité et rapidité de migration du code et des services. 
+
+Les candidats doivent aussi respecter les valeurs du développement durable.
 
 Besoin de maintenir les containeurs à jours pour corriger les failles trouvées, certains cloud tels que Microsoft azure, Amazon web services et google cloud permettent de de déployer automatiquement ses mises à jour. L’administrateur devra tout de même se charger de redémarrer les nœuds et et planifier les temps d’arrêts. (20) (21)
 
-En fonction du cloud, le temps a déplacé le code dans cloud change.
+En fonction du cloud, le temps a déplacé le code varie fortement(temps de transfert des données).
 
 Sans état et immuable : sans état veut dire que les données doivent être stockés en dehors du container. De cette manière, aucune donnée ne sera perdue lors de la suppression du containeur. (20) (21)
 
@@ -40,10 +47,12 @@ Immuable signifie aucune modification au cours de sa vie. Pour mettre à jour un
 Eviter les containeurs privilégiés : un containeur ayant accès à tous les périphériques de la machine hôte est un danger et une faille de sécurité importante. (20) (21)
 
 ## Acces : (19)
-serveur VNC, connexion ssh (demande a chaque fois un login ssh et ouvrir le port sur le firewall) alternative portainer sur les containers et les gérer grâce a lui. Possibilité d’obtenir adresse ip interne du container via ipconfig ou dig. L’hôte peut toujours communiquer avec lui via son interface.
+On peut se connecter aux conteneurs via un serveur VNC ou une connexion ssh (demande a chaque fois un login ssh et ouvrir le port sur le firewall). Une autre alternative serait d'utiliser portainer sur un serveur Docker (interface utilisateur qui permet de gérer notre hôte Docker ou notre cluster Swarm). Possibilité d’obtenir adresse ip interne du container via ipconfig ou dig. L’hôte peut toujours communiquer avec lui via son interface.
 
 ## Mise en œuvre : (18)
-besoin de construire en couche (une app = 1 container),(plusieurs app) chaque application est un container qui tourne sur une machine virtualisé différente. Docker permet d’exécuter des conteneurs en tant que service avec systemd.
+Utilisation de Dockerfile pour construire nos services en allant chercher des images dans la bibliothèque Docker.
+Ce faisant, on aura la capacité de migrer les services sur n'importe quel machine compatible.
+Docker permet d’exécuter des conteneurs en tant que service avec systemd.
 
 ## Choisir le Container as a service : (4) (5)
 ### avantage : 
