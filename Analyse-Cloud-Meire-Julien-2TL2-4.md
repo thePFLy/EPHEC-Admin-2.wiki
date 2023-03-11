@@ -172,12 +172,12 @@ Beaucoup de sources n'ont pas été directement utilisées pour rédiger cette a
 - pas d'auteur ni de titre, il s'agit de la page explicative du cloud alibaba sur la page de l'entreprise, consulté le 3 mars à 17h48. https://eu.alibabacloud.com/
 - Cloud Future, New Possibilities – Green, Ubiquitous, Trusted Computing, par Alibaba Cloud Native Community le 18/04/2022, consulté le 4 mars à 11h15. https://www.alibabacloud.com/blog/cloud-future-new-possibilities-green-ubiquitous-trusted-computing_598835
 - Container Registry & Runtime (Docker Deploys), pas d'auteur cité, rédigé le 02/11/2022, consulté le 4 mars à 11h40. https://devcenter.heroku.com/articles/container-registry-and-runtime
--12)    https://docs.docker.com/cloud/aci-integration/
--13)    https://blog.inedo.com/12-best-cloud-migration-tools
--14)    https://geekflare.com/docker-hosting-platforms/
--15)    https://www.techtarget.com/searchsecurity/feature/What-are-cloud-containers-and-how-do-they-work
--16)    https://www.apriorit.com/dev-blog/558-microservice-container-security-best-practices
--17)    https://www.atlassian.com/microservices/cloud-computing/containers-as-a-service#:~:text=Containers%20as%20a%20service%20(CaaS)%20is%20a%20cloud%2Dbased,by%20using%20container%2Dbased%20virtualization.
+- Deploying Docker containers on Azure, pas d'auteur ni de date, il s'agit du guide d'utilisation des containers docker sur Azure, consulté le 4 mars à 14h07. https://docs.docker.com/cloud/aci-integration/
+- 12 Best Cloud Migration Tools, par Nikki Gannon le 5/12/2019, consulté le 2 mars à 13h39. https://blog.inedo.com/12-best-cloud-migration-tools
+- 8 Best Docker Hosting Platforms for your Containers, par Avi le 25/02/2023, consulté le 5 mars à 18h11. https://geekflare.com/docker-hosting-platforms/
+- What are cloud containers and how do they work?, par Rob Shapaland, Ben Cole et Kyle Johnson, pas de date pour l'article, consulté le 5 mars à 19h07. https://www.techtarget.com/searchsecurity/feature/What-are-cloud-containers-and-how-do-they-work
+- Microservices and Container Security: 11 Best Practices, écit par Elena et Anna, le 16/06/2022, consulté le 4 mars à 14h. https://www.apriorit.com/dev-blog/558-microservice-container-security-best-practices
+- What is containers as a service?, par Ian Buchanan, pas de date, consulté le 4 mars à 14h08. https://www.atlassian.com/microservices/cloud-computing/containers-as-a-service#:~:text=Containers%20as%20a%20service%20(CaaS)%20is%20a%20cloud%2Dbased,by%20using%20container%2Dbased%20virtualization.
 -18)    https://learn.microsoft.com/fr-fr/dotnet/architecture/microservices/architect-microservice-container-applications/containerize-monolithic-applications
 -19)    https://www.caliko.net/manager-un-serveur-docker-a-distance/
 -20)    https://www.secureworks.com/blog/cloud-container-security-best-practices
