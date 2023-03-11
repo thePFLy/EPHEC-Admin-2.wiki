@@ -161,31 +161,31 @@ Microsoft s’efforçant de s’améliorer vers le développement durable, nous 
 # Bibliographie : 
 Beaucoup de sources n'ont pas été directement utilisées pour rédiger cette analyse, mais ils ont permis de se familiariser avec les différents aspects à prendre en compte pour la meilleure prise de décision possible.
 
-- Container-as-a-Service : comparaison des offres CaaS, par Know-how le 24/06/2019 et consulté le 2 mars à 9h. https://www.ionos.fr/digitalguide/serveur/know-how/caas-comparaison-des-offres-de-container-as-a-service/
-- Environmental Sustainability, pas d'auteur il s'agit du site même de cisco. consulté le 3 mars à 16h44. https://www.cisco.com/c/en/us/about/csr/environmental-sustainability.html#~impact
-- The Green Cloud: How Climate-Friendly Is Your Cloud Provider?, par Anne Currie le 26/02/2020, consulté le 4 mars à 10h12 https://blog.container-solutions.com/the-green-cloud-how-climate-friendly-is-your-cloud-provider
-- Container-as-a-Service (CaaS), par Know-how le 20/02/2023, consulté le 2 mars à 9h13. https://www.ionos.com/digitalguide/server/know-how/caas-container-as-a-service-service-comparison/
-- Every dark cloud has a silver lining with the container as a service (CaaS), par Eray Eliaçik le 15/08/2022, consulté le 4 mars à 11h05.  https://dataconomy.com/2022/08/container-as-a-service-caas/#:~:text=Google%20Container%20Engine,Autopilot%20mode
-- A Green Cloud is a Good Cloud – How Top Vendors are Developing a Green Cloud Computing Strategy, par Stuart Rauch le 23/03/2022, consulté le 4 mars à 10h23. https://www.simplilearn.com/green-cloud-computing-article
-- MARCHÉ DES CONTENEURS EN TANT QUE SERVICE – CROISSANCE, TENDANCES, IMPACT DU COVID-19 ET PRÉVISIONS (2023-2028), pas d'auteur cité mais Mordor Intelligence indiqué comme source par l'article, consulté le 4 mars à 17h32 https://www.mordorintelligence.com/fr/industry-reports/container-as-a-service-market
-- Understanding Containers in Azure, par Ben Briggs le 5/08/2019, consulté le 3 mars à 17h02. https://www.silversands.co.uk/blog/understanding-containers-azure/
-- pas d'auteur ni de titre, il s'agit de la page explicative du cloud alibaba sur la page de l'entreprise, consulté le 3 mars à 17h48. https://eu.alibabacloud.com/
-- Cloud Future, New Possibilities – Green, Ubiquitous, Trusted Computing, par Alibaba Cloud Native Community le 18/04/2022, consulté le 4 mars à 11h15. https://www.alibabacloud.com/blog/cloud-future-new-possibilities-green-ubiquitous-trusted-computing_598835
-- Container Registry & Runtime (Docker Deploys), pas d'auteur cité, rédigé le 02/11/2022, consulté le 4 mars à 11h40. https://devcenter.heroku.com/articles/container-registry-and-runtime
-- Deploying Docker containers on Azure, pas d'auteur ni de date, il s'agit du guide d'utilisation des containers docker sur Azure, consulté le 4 mars à 14h07. https://docs.docker.com/cloud/aci-integration/
-- 12 Best Cloud Migration Tools, par Nikki Gannon le 5/12/2019, consulté le 2 mars à 13h39. https://blog.inedo.com/12-best-cloud-migration-tools
-- 8 Best Docker Hosting Platforms for your Containers, par Avi le 25/02/2023, consulté le 5 mars à 18h11. https://geekflare.com/docker-hosting-platforms/
-- What are cloud containers and how do they work?, par Rob Shapaland, Ben Cole et Kyle Johnson, pas de date pour l'article, consulté le 5 mars à 19h07. https://www.techtarget.com/searchsecurity/feature/What-are-cloud-containers-and-how-do-they-work
-- Microservices and Container Security: 11 Best Practices, écit par Elena et Anna, le 16/06/2022, consulté le 4 mars à 14h. https://www.apriorit.com/dev-blog/558-microservice-container-security-best-practices
-- What is containers as a service?, par Ian Buchanan, pas de date, consulté le 4 mars à 14h08. https://www.atlassian.com/microservices/cloud-computing/containers-as-a-service#:~:text=Containers%20as%20a%20service%20(CaaS)%20is%20a%20cloud%2Dbased,by%20using%20container%2Dbased%20virtualization.
--18)    https://learn.microsoft.com/fr-fr/dotnet/architecture/microservices/architect-microservice-container-applications/containerize-monolithic-applications
--19)    https://www.caliko.net/manager-un-serveur-docker-a-distance/
--20)    https://www.secureworks.com/blog/cloud-container-security-best-practices
--21)    https://www.csoonline.com/article/3541149/6-common-container-security-mistakes-to-avoid.html
--22)    https://www.enterprisestorageforum.com/networking/types-of-firewalls/#:~:text=Traditional%20firewalls%20are%20not%20able,detect%20suspicious%20behavior%20in%20one
--23)    https://fr.wikipedia.org/wiki/Platform_as_a_service
--24)    https://www.peerspot.com/questions/what-is-the-difference-between-caas-and-paas
--25)    https://www.thepsi.com/developer-and-operational-point-of-view-on-using-paas-service-vs-using-containers-to-host-an-application-on-cloud/
+- Container-as-a-Service : comparaison des offres CaaS, par Know-how le 24/06/2019 et consulté le 2 mars à 9h. https://www.ionos.fr/digitalguide/serveur/know-how/caas-comparaison-des-offres-de-container-as-a-service/    (1)
+- Environmental Sustainability, pas d'auteur il s'agit du site même de cisco. consulté le 3 mars à 16h44. https://www.cisco.com/c/en/us/about/csr/environmental-sustainability.html#~impact    (2)
+- The Green Cloud: How Climate-Friendly Is Your Cloud Provider?, par Anne Currie le 26/02/2020, consulté le 4 mars à 10h12 https://blog.container-solutions.com/the-green-cloud-how-climate-friendly-is-your-cloud-provider    (3)
+- Container-as-a-Service (CaaS), par Know-how le 20/02/2023, consulté le 2 mars à 9h13. https://www.ionos.com/digitalguide/server/know-how/caas-container-as-a-service-service-comparison/    (4)
+- Every dark cloud has a silver lining with the container as a service (CaaS), par Eray Eliaçik le 15/08/2022, consulté le 4 mars à 11h05.  https://dataconomy.com/2022/08/container-as-a-service-caas/#:~:text=Google%20Container%20Engine,Autopilot%20mode    (5)
+- A Green Cloud is a Good Cloud – How Top Vendors are Developing a Green Cloud Computing Strategy, par Stuart Rauch le 23/03/2022, consulté le 4 mars à 10h23. https://www.simplilearn.com/green-cloud-computing-article    (6)
+- MARCHÉ DES CONTENEURS EN TANT QUE SERVICE – CROISSANCE, TENDANCES, IMPACT DU COVID-19 ET PRÉVISIONS (2023-2028), pas d'auteur cité mais Mordor Intelligence indiqué comme source par l'article, consulté le 4 mars à 17h32. https://www.mordorintelligence.com/fr/industry-reports/container-as-a-service-market    (7)
+- Understanding Containers in Azure, par Ben Briggs le 5/08/2019, consulté le 3 mars à 17h02. https://www.silversands.co.uk/blog/understanding-containers-azure/    (8)
+- pas d'auteur ni de titre, il s'agit de la page explicative du cloud alibaba sur la page de l'entreprise, consulté le 3 mars à 17h48. https://eu.alibabacloud.com/ (9)
+- Cloud Future, New Possibilities – Green, Ubiquitous, Trusted Computing, par Alibaba Cloud Native Community le 18/04/2022, consulté le 4 mars à 11h15.  https://www.alibabacloud.com/blog/cloud-future-new-possibilities-green-ubiquitous-trusted-computing_598835    (10)
+- Container Registry & Runtime (Docker Deploys), pas d'auteur cité, rédigé le 02/11/2022, consulté le 4 mars à 11h40. https://devcenter.heroku.com/articles/container-registry-and-runtime    (11)
+- Deploying Docker containers on Azure, pas d'auteur ni de date, il s'agit du guide d'utilisation des containers docker sur Azure, consulté le 4 mars à 14h07. https://docs.docker.com/cloud/aci-integration/    (12)
+- 12 Best Cloud Migration Tools, par Nikki Gannon le 5/12/2019, consulté le 2 mars à 13h39. https://blog.inedo.com/12-best-cloud-migration-tools    (13)
+- 8 Best Docker Hosting Platforms for your Containers, par Avi le 25/02/2023, consulté le 5 mars à 18h11. https://geekflare.com/docker-hosting-platforms/    (14)
+- What are cloud containers and how do they work?, par Rob Shapaland, Ben Cole et Kyle Johnson, pas de date pour l'article, consulté le 5 mars à 19h07. https://www.techtarget.com/searchsecurity/feature/What-are-cloud-containers-and-how-do-they-work    (15)
+- Microservices and Container Security: 11 Best Practices, écit par Elena et Anna, le 16/06/2022, consulté le 4 mars à 14h. https://www.apriorit.com/dev-blog/558-microservice-container-security-best-practices     (16)
+- What is containers as a service?, par Ian Buchanan, pas de date, consulté le 4 mars à 14h08. https://www.atlassian.com/microservices/cloud-computing/containers-as-a-service#:~:text=Containers%20as%20a%20service%20(CaaS)%20is%20a%20cloud%2Dbased,by%20using%20container%2Dbased%20virtualization.     (17)
+- Mise en conteneur d’applications monolithiques, par nishanil et erjain, le 05/10/2022, consulté le 3 mars à 16h24. https://learn.microsoft.com/fr-fr/dotnet/architecture/microservices/architect-microservice-container-applications/containerize-monolithic-applications    (18)
+- Comment manager un serveur docker à distance, par infra, le 14/05/2019, consulté le 3 mars à 17h58. https://www.caliko.net/manager-un-serveur-docker-a-distance/    (19)
+- Cloud Container Security Best Practices, par COUNTER THREAT UNIT RESEARCH TEAM, le 6/12/2018, consulté le 3 mars à 18h04. https://www.secureworks.com/blog/cloud-container-security-best-practices    (20)
+- 6 common container security mistakes to avoid, par Bob Violina, le 7/05/2020, consulté le 4 mars à 11h35. https://www.csoonline.com/article/3541149/6-common-container-security-mistakes-to-avoid.html    (21)
+- 7 Different Types of Firewalls & Deployment Options Explained, par Jenna Phipps, le 20/12/2022, consulté le 5 mars à 13h12.  https://www.enterprisestorageforum.com/networking/types-of-firewalls/#:~:text=Traditional%20firewalls%20are%20not%20able,detect%20suspicious%20behavior%20in%20one    (22)
+- Platform as a service, page wikipédia non datée, consulté le 11 mars à 10h12. https://fr.wikipedia.org/wiki/Platform_as_a_service     (23)
+- What is the difference between CaaS and PaaS?, par Janet Staver, le 14/06/2022, consulté le 11 mars à 15h06. https://www.peerspot.com/questions/what-is-the-difference-between-caas-and-paas    (24)
+- Developer and Operational point-of-view on using PaaS service vs using containers to host an application on Cloud, par Anurag Setia, pas de date communiquée, consulté le 11 mars à 16h14. https://www.thepsi.com/developer-and-operational-point-of-view-on-using-paas-service-vs-using-containers-to-host-an-application-on-cloud/     (25)
 
 
 
