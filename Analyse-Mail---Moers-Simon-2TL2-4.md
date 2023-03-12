@@ -55,12 +55,11 @@ Pour Woodytoys, une administration facile et intuitive permet de réduire les co
 
 |Critères de sélection|Haraka|Microsoft Exchange Server|Dovecot|
 |---|---|---|---|
-|Fiabilité et rapidité de transmission|Haraka est conçu pour être rapide, fiable et évolutif mais possède peu de documentation|
-
-|Sécurité des données|validation SPF, DKIM et DMARC, ainsi que la protection contre les attaques de force brute.|
-|Cout|open-source et gratuit, mais peut nécessiter des coûts supplémentaires pour la mise en place et la configuration.|
-|Développement durable|Faible consommation de ressources mais pas spécialement impliqué dans le développement durable.|
-|Facilité d'administration|Facilement configurable et personnalisable via des fichiers de configuration.|
+|Fiabilité et rapidité de transmission|Haraka est conçu pour être rapide, fiable et évolutif mais possède peu de documentation| Microsoft Exchange Server est connu pour être très fiable et offrir une disponibilité élevée. Il utilise une technologie de clustering pour la haute disponibilité.| Faible taux de pannes et une haute disponibilité grâce à la réplication des données.|
+|Sécurité des données|validation SPF, DKIM et DMARC, ainsi que la protection contre les attaques de force brute.|Protection contre les virus, les spams et les attaques de phishing, ainsi que la protection des données avec le chiffrement et les droits d'accès.|Dispose de l'authentification et la vérification des mots de passe, la protection contre les attaques de force brute et la surveillance des journaux d'erreurs pour détecter les activités suspectes.|
+|Cout|open-source et gratuit, mais peut nécessiter des coûts supplémentaires pour la mise en place et la configuration.|Produit commercial et nécessite une licence payante. Le coût peut varier en fonction de la version choisie et du nombre d'utilisateurs.|Open-source et gratuit|
+|Développement durable|Faible consommation de ressources mais pas spécialement impliqué dans le développement durable.|Microsoft s'est engagé à réduire son empreinte carbone et utilise des sources d'énergie renouvelables pour alimenter ses centres de données. Cependant, la consommation d'énergie de Microsoft Exchange Server dépendra de la configuration de l'infrastructure.|Dovecot est optimisé pour la faible consommation de ressources et est conçu pour être performant sur des machines à faible puissance ce qui en fait une option respectueuse de l'environnement.|
+|Facilité d'administration|Facilement configurable et personnalisable via des fichiers de configuration.|Mise en place assez complexe mais disposition d'outils d'administrations documentés|Dovecot est facile à configurer et une grande quantité de documentation est disponible|
 
 # Choix, descriptif précis et justification de la solution
 Pour ce qui est du choix du MTA, nous avons décidé d'utiliser Postix pour différents raisons.
