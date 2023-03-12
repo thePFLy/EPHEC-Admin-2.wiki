@@ -112,4 +112,4 @@ C'est pourquoi notre choix s'est orienté vers ces 2 services fiables.
    * [Dovecot avantages/désavantages](https://www.liveagent.fr/integrations/dovecot/)
    * [Dovecot avantages/désavantages](https://stackshare.io/dovecot)
    * [Dovecot avantages/désavantages](https://www.liveagent.com/integrations/dovecot/)
-8. * Chatgtp a été utile 
+8. * Chatgtp a été utile pour les services peu documentés tel que Haraka. Aussi utile pour les informations liés au développement durable de chaques services.
