@@ -45,13 +45,21 @@ Le service doit offrir un niveau de sécurité élevé pour protéger les donné
 5. Facilité d'administration: Permettrait de gagner du temps et de l'efficacité dans la gestion du service.
 Pour Woodytoys, une administration facile et intuitive permet de réduire les coûts liés à la formation et à l'emploi de personnel qualifié pour gérer le service de messagerie. Cela permet également d'optimiser le temps des administrateurs, qui peuvent ainsi se concentrer sur d'autres tâches importantes pour l'entreprise.
 
-|Critères de sélection|Postfix|Sendmail|Exim|Haraka|Microsoft Exchange Server|Dovecot|
-|---|---|---|---|---|---|---|
-|Fiabilité et rapidité de transmission|Connu pour être très fiable et utilisé par de nombreuses grandes entreprises et organisations. Sa configuration par défaut est conçue pour minimiser les risques d'interruption de service. Postfix possède aussi une gestion de la file d'attente de messagerie et son support intégré de la compression de messages ce qui lui permet d'être rapide et efficace.|Utilisé depuis longtemps, connu pour être robuste et fiable, offrant une grande stabilité et une gestion efficace des erreurs|
-|Sécurité des données|Offre des fonctionnalités de sécurité solides, telles que la prise en charge des protocoles SSL/TLS et la possibilité de configurer des restrictions d'accès en fonction de l'IP ou du user.|possède des mécanismes de sécurité intégrés pour protéger contre les attaques de sécurité.|
-|Cout|Solution open-source gratuite, ce qui la rend très abordable pour les petites et moyennes entreprises.|tout comme postfix, open source gratuit|
-|Développement durable|Postfix est fait pour utiliser moins de ressources matérielles et énergétiques que d'autres solutions de messagerie électronique, ce qui contribue à réduire l'impact environnemental de l'entreprise.|Sendmail ne se concentre pas spécifiquement sur le développement durable. |
-|Facilité d'administration|Documentation complète et configuration par défaut raisonnable/assez simple, ce qui facilite la gestion et la configuration.|Difficile à administrer et à configurer. Cependant, avec une configuration appropriée, il peut être configuré pour fonctionner de manière efficace et fiable. Nécessite des connaissances approfondies|
+|Critères de sélection|Postfix|Sendmail|Exim|
+|---|---|---|---|
+|Fiabilité et rapidité de transmission|Connu pour être très fiable et utilisé par de nombreuses grandes entreprises et organisations. Sa configuration par défaut est conçue pour minimiser les risques d'interruption de service. Postfix possède aussi une gestion de la file d'attente de messagerie et son support intégré de la compression de messages ce qui lui permet d'être rapide et efficace.|Utilisé depuis longtemps, connu pour être robuste et fiable, offrant une grande stabilité et une gestion efficace des erreurs|Réputé pour être très fiable et stable, avec des mécanismes de récupération automatique en cas de panne ou d'erreur. Possède des performance élevée en termes de vitesse de traitement et de délivrance des messages.|
+|Sécurité des données|Offre des fonctionnalités de sécurité solides, telles que la prise en charge des protocoles SSL/TLS et la possibilité de configurer des restrictions d'accès en fonction de l'IP ou du user.|possède des mécanismes de sécurité intégrés pour protéger contre les attaques de sécurité.|Possibilité de configuration de filtres anti-spam mais sécurité tout de même assez faible
+|Cout|Solution open-source gratuite, ce qui la rend très abordable pour les petites et moyennes entreprises.|tout comme postfix, open source gratuit|Logiciel libre et gratuit, pas de coûts de licence|
+|Développement durable|Postfix est fait pour utiliser moins de ressources matérielles et énergétiques que d'autres solutions de messagerie électronique, ce qui contribue à réduire l'impact environnemental de l'entreprise.|Sendmail ne se concentre pas spécifiquement sur le développement durable. |Conçu pour être un serveur de messagerie efficace en termes d'utilisation des ressources,utilise peu de ressources système et énergétiques pour fonctionner. Il est développé par une communauté de contributeurs qui partagent des valeurs durables.|
+|Facilité d'administration|Documentation complète et configuration par défaut raisonnable/assez simple, ce qui facilite la gestion et la configuration.|Difficile à administrer et à configurer. Cependant, avec une configuration appropriée, il peut être configuré pour fonctionner de manière efficace et fiable. Nécessite des connaissances approfondies|Documentation complète et beaucoups d'outils d'administration.configuration peut être complexe pour les personnes peu expérimentées.|
+
+|Critères de sélection|Haraka|Microsoft Exchange Server|Dovecot|
+|---|---|---|---|
+|Fiabilité et rapidité de transmission|
+|Sécurité des données|
+|Cout|
+|Développement durable|
+|Facilité d'administration|
 
 # Choix, descriptif précis et justification de la solution
 Pour ce qui est du choix du MTA, nous avons décidé d'utiliser Postix pour différents raisons.
