@@ -3,16 +3,12 @@
 
 ## Justification
 Le web, mail et dns publique doivent être accessibles pour les utilisateurs externes à l'entreprise donc nous les avons placer dans la DMZ.
-Le proxy simplifie les communications dans l'entreprise en transmettant les requêtes clients au service web. De plus, il accroit les performances et la fiabilité.
-Le firewall est placé au centre des communications pour empêcher le trafic indésirable d'accéder à d'autres parties du réseau.
+Le premier firewall est placé au centre des communications pour proteger les services contre les attaques malveillantes provenant d'Internet filtrant le trafic entrant et sortant et en n'autorisant que le trafic autorisé vers les serveurs hébergeant les services.
+
+Un deuxieme firewall est installé afin de protégé la base de donnée qui contient des informations sensibles, telles que des informations d'identification, des données financières et des données personnelles, ce qui en fait une cible attrayante pour les cybercriminels. Il est en fait une couche de protection supplémentaire pour les données stockés dans la base de donnée. 
 Les utilisateurs de l'entreprise sont placés dans une partie à part.
-//Le switch L3 est placé juste devant cette partie pour rediriger ce trafic vers la DMZ et non vers la trusted zone. Même les utilisateurs internes ne peuvent pas accéder aux informations sensibles.//
-La DB, dns interne sont à l'écart et protégés du reste du trafic pour éviter toutes modifications extérieurs.
 
--
--
+Une trusted zone avec les dispositifs de confiance tels que un service web et mail interne sont connectés et peuvent communiquer librement entre eux 
+Cela est utile pour une communication transparente et fiable, sans être bloquées ou filtrées par le firewall.
 
-Nous avons répartis dans un réseau différent chaque section du réseau Woodytoys et ce évidemment pour des raisons de sécurité.
-La présence d'un firewall est nécessaire mais un peu légère pour réellement défendre correctement le réseau.
-Nous hésitons à en mettre un deuxième mais ce ne sera pas tache aisée et la première question est de savoir où le positionner. 
-Le nombre d'adresse IP disponible pour la section LAN devrait être augmenté pour s'assurer qu'en cas de rajout d'appareil, ce dernier puisse obtenir une adresse.
+Un switch est installé vers le LAN afin de former un réseau local et de gérer facilement l'accès réseau. Le LAN est constitué de 6 sous-réseaux avec chacuns 30 adresses IP disponible dans le cas ou de nouveaux employés s'installeraient.
