@@ -12,6 +12,11 @@ L'entreprise souhaite avoir un serveur mail et disposer de trois types d'adresse
 * La sécurité des e-mails peut être renforcée en utilisant des logiciels de filtrage pour garantir l'intégrité des messages, en plus de la sécurisation du transfert par chiffrement et traçabilité pour assurer leur confidentialité.
 * Il est nécessaire de fournir une adresse mail à chaque employé et de mettre en place les redirections appropriées vers les boîtes de messagerie des secrétariats et des commerciaux.
 
+# Agencement du service mail dans l'infrastructure
+Le service mail de Woodytoys sera agencé de manière a ce que en plus des employés, les utilisateurs externes aient accès à celui-ci. C'est pourquoi il sera dans la DMZ au côté du DNS et service web.
+La DMZ sera quant à elle protégée par un firewall pour empêcher le trafic/mail indésirable d'accéder à d'autres parties du réseau ainsi que la gestion de spams et protection contre les attaques bruteforce. 
+Les ports utilisés par le service mail sont les ports 25 et 587 pour SMTP, le port 143 pour IMAP et finalement l'utilisation du port 465 SSL qui permet d'assurer que les informations sensibles telles que les noms d'utilisateur, les mots de passe et les messages électroniques sont chiffrées et protégées contre les interceptions malveillantes
+
 # Identification et comparaison des solutions possibles
 ## SMTP¹
 1. Postfix²: MTA (transfert d'une boite mail à l'autre) open source qui se charge de la livraison de courriers électroniques. Celui-ci serait une alternative plus rapide et facile à administrer que Sendmail et est apprécié pour sa sécurité, sa simplicité, sa fiabilité et sa stabilité. Postfix est utilisé dans presque tout les cas d'utilisation professionnelle (permet notamment d'éviter les spams).
