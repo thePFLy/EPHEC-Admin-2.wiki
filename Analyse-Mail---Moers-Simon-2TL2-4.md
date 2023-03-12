@@ -35,12 +35,23 @@ Dovecot est également considéré comme relativement éco-énergétique car il 
 |Microsoft Exchange Server|non|IMAP/POP3/SMTP|Fonctionnalités avancées, Capacité a gérer un grand nombre de données|cout, complexitée, dépendance aux produits Microsoft|sécurisé, Protection contre le phishing|non|
 |Dovecot|oui|IMAP/POP3|performance, évolutivité (adaptation env de messagerie), populaire(doc)|limitations de stockage|sécurisé|oui|
 # Comparatif (dans le cadre de Woodytoys)
+Afin de définir le service le plus approprié pour Woodytoys nous avons pris plusieurs critères en compte:
+1. Fiabilité et rapidité de la transmission:
+Le service doit être fiable et garantir une disponibilité élevée pour éviter toute interruption de service.
+2. Sécurité des données Fonctionnalités additionnelles (filtrage anti-spam, etc.):
+Le service doit offrir un niveau de sécurité élevé pour protéger les données confidentielles de l'entreprise et de ses clients.
+3. Coûts: impact significatif sur le budget de l'entreprise. Si le coût du service est élevé, cela peut réduire la marge bénéficiaire de l'entreprise et affecter sa rentabilité.
+4. Développement durable: Le service doit être conforme aux critères de développement durable de l'entreprise, tels que l'utilisation d'énergie verte et les pratiques de recyclage pour réduire l'impact environnemental.
+5. Facilité d'administration: Permettrait de gagner du temps et de l'efficacité dans la gestion du service.
+Pour Woodytoys, une administration facile et intuitive permet de réduire les coûts liés à la formation et à l'emploi de personnel qualifié pour gérer le service de messagerie. Cela permet également d'optimiser le temps des administrateurs, qui peuvent ainsi se concentrer sur d'autres tâches importantes pour l'entreprise.
+
 |Critères de sélection|Postfix|Sendmail|Exim|Haraka|Microsoft Exchange Server|Dovecot|
 |---|---|---|---|---|---|---|
 |Fiabilité et rapidité de transmission||
 |Sécurité des données||
 |Cout||
 |Développement durable||
+|Facilité d'administration|
 
 # Choix, descriptif précis et justification de la solution
 Pour ce qui est du choix du MTA, nous avons décidé d'utiliser Postix pour différents raisons.
