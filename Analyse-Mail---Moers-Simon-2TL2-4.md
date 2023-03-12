@@ -22,7 +22,7 @@ Il est éco-énergétique car utilise une faible consommation de ressources et c
 Haraka possède une architecture modulaire qui permet d'économiser des ressources système, telles que la RAM et le processeur, tout en offrant des performances élevées. De plus, celui-ci a été programmé avec Node.js, qui est connu pour sa faible consommation d'énergie par rapport à d'autres langages de programmation.
 5. Microsoft Exchange Server¹⁰*¹¹: MTA/MRA (Mail Retrieval Agent) propriétaire qui est utilisée par de nombreuses entreprises pour la gestion des e-mails. Il offre une gamme complète de fonctionnalités de messagerie et de collaboration.
 ## POP3 et IMAP
-1. Dovecot¹²*¹³: MDA open source qui prend en charge les protocoles IMAP et POP3. Celui-ci est rapide, évolutif et dispose de fonctionnalités avancées telles que la recherche de texte intégral et la prise en charge de SSL/TLS. Dovecot a été conçu avec pour premier but la sécurité. Il est très populaire et simple d'utilisation/configuration.
+1. Dovecot¹²*¹³*¹⁴: MDA open source qui prend en charge les protocoles IMAP et POP3. Celui-ci est rapide, évolutif et dispose de fonctionnalités avancées telles que la recherche de texte intégral et la prise en charge de SSL/TLS. Dovecot a été conçu avec pour premier but la sécurité. Il est très populaire et simple d'utilisation/configuration.
 Dovecot est également considéré comme relativement éco-énergétique car il a été conçu pour être léger et pour fonctionner avec une faible consommation de ressources.
 2. Microsoft Exchange Server⁸: MDA non open source avec une configuration complexe. Cependant, celui-ci est populaire et il existe beaucoup de documentation.
 # Comparatif
