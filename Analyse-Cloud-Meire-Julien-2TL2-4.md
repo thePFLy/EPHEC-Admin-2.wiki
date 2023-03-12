@@ -87,8 +87,8 @@ Docker permet d’exécuter des conteneurs en tant que service avec systemd.
 -    Les conteneurs partagent le même noyau que le système hôte, cela représente un risque.
 -    Le prix peut vite monter si les ressources sont trop importantes.
 
-## Alternative VPS : 
-Un VPS est un serveur privé virtuel qui agit comme un environnement virtuel isolé sur un serveur physique détenu et géré par un fournisseur de services cloud ou d'hébergement web. L'hébergement VPS utilise une technologie de virtualisation pour scinder une unique machine physique en plusieurs environnements de serveur privé partageant ses ressources. Moins bon que les containers à plus grande échelle, vitesse d'hébergement plus lente que les containers, tarification moindre (tarif fixe au mois et non variable comme Paas ou Caas). Meilleur performance pour la gestion du trafic web grâce à l'allocation des ressources. En terme de sécurité des données, les solutions se valent mais certains experts trouvent les containers plus sécurisés dans les environnements multi-locataire en raison des différences entre les hyperviseurs et les moteurs d'exécution dans la virtualisation.
+## Alternative VPS : (28)
+Un VPS est un serveur privé virtuel qui agit comme un environnement virtuel isolé sur un serveur physique détenu et géré par un fournisseur de services cloud ou d'hébergement web. L'hébergement VPS utilise une technologie de virtualisation pour scinder une unique machine physique en plusieurs environnements de serveur privé partageant ses ressources. Moins bon que les containers à plus grande échelle (nombre d'utilisateurs), vitesse d'hébergement plus lente que les containers, tarification moindre (tarif fixe au mois et non variable comme Paas ou Caas). Meilleur performance pour la gestion du trafic web grâce à l'allocation des ressources. En terme de sécurité des données, les solutions se valent mais certains experts trouvent les containers plus sécurisés dans les environnements multi-locataire en raison des différences entre les hyperviseurs et les moteurs d'exécution dans la virtualisation.
 Les containers sont plus léger et scriptables que l'alternative VPS.
 
 ## Alternative Platform as a service : (23)
@@ -202,7 +202,8 @@ Beaucoup de sources n'ont pas été directement utilisées pour rédiger cette a
 - What is the difference between CaaS and PaaS?, par Janet Staver, le 14/06/2022, consulté le 11 mars à 15h06. https://www.peerspot.com/questions/what-is-the-difference-between-caas-and-paas    (24)
 - Developer and Operational point-of-view on using PaaS service vs using containers to host an application on Cloud, par Anurag Setia, pas de date communiquée, consulté le 11 mars à 16h14. https://www.thepsi.com/developer-and-operational-point-of-view-on-using-paas-service-vs-using-containers-to-host-an-application-on-cloud/     (25)
 - UN GUIDE DE DÉMARRAGE RAPIDE SUR LA MISE EN RÉSEAU CLOUD : AUTOUR DU RÉSEAU EN 8 ÉTAPES, Ni auteur ni date spécifiée, consulté le 12 mars à 11h48. https://www.comptia.org/content/guides/cloud-network-setup-guide    (26)
-- Qu'est-ce que l'hébergement cloud ?, par Suj Perepa, pas de date communiquée, consulté le 12 mars à 12h07. https://www.ibm.com/cloud/learn/what-is-cloud-hosting#:~:text=Cloud%20hosting%20makes%20applications%20and,ensuring%20greater%20flexibility%20and%20scalability.
+- Qu'est-ce que l'hébergement cloud ?, par Suj Perepa, pas de date communiquée, consulté le 12 mars à 12h07. https://www.ibm.com/cloud/learn/what-is-cloud-hosting#:~:text=Cloud%20hosting%20makes%20applications%20and,ensuring%20greater%20flexibility%20and%20scalability.   (27)
+- Conteneurs vs hébergement VPS, par Max Ostryzhko le 21/12/2021, consulté le 12 mars à 12h34. https://hostadvice.com/hosting-guides/containers-vs-vps-hosting/    (28)
 
 
 
