@@ -67,5 +67,7 @@ C'est pourquoi notre choix s'est orienté vers ces 2 services fiables.
    * [Microsoft Exchange Server avantages/désavantages](https://exchange-server-guide.blogspot.com/2016/05/advantages-and-disadvantages-of-exchange-server.html)
 7. * [Dovecot wiki](https://fr.wikipedia.org/wiki/Dovecot)
    * [Dovecot doc](https://doc.dovecot.org/admin_manual/submission_server/)
-   * [Dovecot Avantages](https://www.liveagent.fr/integrations/dovecot/)
+   * [Dovecot avantages/désavantages](https://www.liveagent.fr/integrations/dovecot/)
+   * [Dovecot avantages/désavantages](https://stackshare.io/dovecot)
+   *  [Dovecot avantages/désavantages](https://www.liveagent.com/integrations/dovecot/)
 8. * [ChatGpt](https://openai.com/blog/chatgpt) -> Cette source a été utilisée afin de générer une liste de différents services mail et de savoir si ce sont des solutions éco-énergétiques.
