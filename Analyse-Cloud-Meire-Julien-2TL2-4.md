@@ -78,11 +78,18 @@ Docker permet d’exécuter des conteneurs en tant que service avec systemd.
 -    Plus simple de déployer des services plus petits.
 -    Possibilité de lier des containers dans un protocole réseau en vue d’un transfert
 -    Des structures de conteneurs prédéterminés peuvent être rapidement installés dans le cloud.
+-    Les petites entreprises peuvent bénéficier du même matériel que les grands groupes.
+-    Fonctionnalités de sécurité de serveur Web intégrées.
 
 ###  Désavantages : 
 -    Risquer de récupérer données d’entreprise via le cloud
 -    Au plus le nombre de containers sont déployés dans le cloud, le risque augmente exponentiellement.
 -    Les conteneurs partagent le même noyau que le système hôte, cela représente un risque.
+-    Le prix peut vite monter si les ressources sont trop importantes.
+
+## Alternative VPS : 
+Un VPS est un serveur privé virtuel qui agit comme un environnement virtuel isolé sur un serveur physique détenu et géré par un fournisseur de services cloud ou d'hébergement web. L'hébergement VPS utilise une technologie de virtualisation pour scinder une unique machine physique en plusieurs environnements de serveur privé partageant ses ressources. Moins bon que les containers à plus grande échelle, vitesse d'hébergement plus lente que les containers, tarification moindre (tarif fixe au mois et non variable comme Paas ou Caas). Meilleur performance pour la gestion du trafic web grâce à l'allocation des ressources. En terme de sécurité des données, les solutions se valent mais certains experts trouvent les containers plus sécurisés dans les environnements multi-locataire en raison des différences entre les hyperviseurs et les moteurs d'exécution dans la virtualisation.
+Les containers sont plus léger et scriptables que l'alternative VPS.
 
 ## Alternative Platform as a service : (23)
 C'est un cloud computing de par lequel un fournisseur fournit des outils logiciels et matériels aux utilisateurs via Internet. Ces outils sont hébergés chez le fournisseur. Le client n'a pas besoin d'installer le matériel ou logiciel nécessaires pour développer ou exécuter une application.
