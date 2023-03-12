@@ -14,7 +14,7 @@ L'entreprise souhaite avoir un serveur mail et disposer de trois types d'adresse
 
 # Identification et comparaison des solutions possibles
 ## SMTP¹
-1. Postfix²: MTA (transfert d'une boite mail à l'autre) open source² qui se charge de la livraison de courriers électroniques. Celui-ci serait une alternative plus rapide et facile à administrer que Sendmail² et est apprécié pour sa sécurité, sa simplicité, sa fiabilité et sa stabilité.² Postfix est utilisé dans presque tout les cas d'utilisation professionnelle (permet notamment d'éviter les spams)².
+1. Postfix²: MTA (transfert d'une boite mail à l'autre) open source qui se charge de la livraison de courriers électroniques. Celui-ci serait une alternative plus rapide et facile à administrer que Sendmail et est apprécié pour sa sécurité, sa simplicité, sa fiabilité et sa stabilité. Postfix est utilisé dans presque tout les cas d'utilisation professionnelle (permet notamment d'éviter les spams).
 Il est éco-énergétique car utilise une faible consommation de ressources et conception légère.
 2. Sendmail³: MTA open source beaucoup utilisé avec des serveurs Linux sur Docker. Celui-ci est très critiquer par sa lenteur, complexitée et sa maintenance difficile mais est connu pour sa capacité à gérer de gros volumes de courrier électronique, ainsi que pour sa sécurité et sa flexibilité. 
 3. Exim⁴: MTA open source facile à utiliser et très flexible qui peut être utilisé avec des serveurs Linux sur Docker. Utilisé par des grosses entreprises traitant efficacement plusieurs milliers de messages à l'heure. Il a été conçu pour délivrer les messages tout de suite, sans les mettre en file d'attente mais pas de gestion de file centralisé (à l'inverse de Postfix).
