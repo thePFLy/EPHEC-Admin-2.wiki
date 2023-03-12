@@ -64,6 +64,7 @@ C'est pourquoi notre choix s'est orienté vers ces 2 services fiables.
 5. * [Haraka](https://fr.wikipedia.org/wiki/Haraka)
 6. * [Microsoft Exchange Server](https://www.microsoft.com/fr-be/microsoft-365/exchange/email)
    * [Microsoft Exchange Server wiki](https://fr.wikipedia.org/wiki/Microsoft_Exchange_Server)
+   * [Microsoft Exchange Server avantages/désavantages](https://exchange-server-guide.blogspot.com/2016/05/advantages-and-disadvantages-of-exchange-server.html)
 7. * [Dovecot wiki](https://fr.wikipedia.org/wiki/Dovecot)
    * [Dovecot doc](https://doc.dovecot.org/admin_manual/submission_server/)
    * [Dovecot Avantages](https://www.liveagent.fr/integrations/dovecot/)
