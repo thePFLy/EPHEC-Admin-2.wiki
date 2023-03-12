@@ -89,4 +89,3 @@ C'est pourquoi notre choix s'est orienté vers ces 2 services fiables.
    * [Dovecot avantages/désavantages](https://www.liveagent.fr/integrations/dovecot/)
    * [Dovecot avantages/désavantages](https://stackshare.io/dovecot)
    *  [Dovecot avantages/désavantages](https://www.liveagent.com/integrations/dovecot/)
-8. * [ChatGpt](https://openai.com/blog/chatgpt) -> Cette source a été utilisée afin de générer une liste de différents services mail et de savoir si ce sont des solutions éco-énergétiques.
