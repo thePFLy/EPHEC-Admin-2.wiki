@@ -50,8 +50,10 @@ C'est pourquoi notre choix s'est orienté vers ces 2 services fiables.
 2. * [Postfix](https://www.formatux.fr/formatux-services/module-070-postfix/index.html)
    * [Postfix ubuntu doc](https://doc.ubuntu-fr.org/postfix) 
    * [Postfix wiki](https://fr.wikipedia.org/wiki/Postfix)
+   * [postfix avantages/désavantages](https://ciksiti.com/fr/chapters/3976-postfix-vs-sendmail--linux-hint)
 3. * [Sendmail wiki](https://fr.wikipedia.org/wiki/Sendmail)
-   * [Sendmail oracle](https://docs.oracle.com/cd/E56338_01/html/E53879/mailrefer-46.html)
+   * [Sendmail oracle](https://docs.oracle.com/cd/E56338_01/html/E53879/mailrefer-46.html).
+   * [sendmail avantages/désavantages](https://ciksiti.com/fr/chapters/3976-postfix-vs-sendmail--linux-hint)
 4. * [Exim wiki](https://fr.wikipedia.org/wiki/Exim)
    * [Exim](https://www.exim.org/index.html)
 5. * [Haraka](https://fr.wikipedia.org/wiki/Haraka)
