@@ -1,5 +1,5 @@
 
-![infra reseau](https://user-images.githubusercontent.com/71373002/223385898-5d7664bf-7b31-4f41-92bf-e7b063c4a21c.png)
+![infra reseau](https://discord.com/channels/@me/1080149970805592135/1084408382569594921)
 
 
 Le web, mail et dns publique doivent être accessibles pour les utilisateurs externes à l'entreprise donc nous les avons placer dans la DMZ.
