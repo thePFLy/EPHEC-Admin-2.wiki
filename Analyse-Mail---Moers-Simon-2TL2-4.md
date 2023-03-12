@@ -13,14 +13,14 @@ L'entreprise souhaite avoir un serveur mail et disposer de trois types d'adresse
 * Il est nécessaire de fournir une adresse mail à chaque employé et de mettre en place les redirections appropriées vers les boîtes de messagerie des secrétariats et des commerciaux.
 
 # Identification et comparaison des solutions possibles
-## SMTP
-1. Postfix: MTA (transfert d'une boite mail à l'autre) open source qui se charge de la livraison de courriers électroniques. Celui-ci serait une alternative plus rapide et facile à administrer que Sendmail et est apprécié pour sa sécurité, sa simplicité, sa fiabilité et sa stabilité. Postfix est utilisé dans presque tout les cas d'utilisation professionnelle (permet notamment d'éviter les spams).
+## SMTP¹
+1. ²Postfix: MTA (transfert d'une boite mail à l'autre) open source qui se charge de la livraison de courriers électroniques. Celui-ci serait une alternative plus rapide et facile à administrer que Sendmail et est apprécié pour sa sécurité, sa simplicité, sa fiabilité et sa stabilité. Postfix est utilisé dans presque tout les cas d'utilisation professionnelle (permet notamment d'éviter les spams).
 Il est éco-énergétique car utilise une faible consommation de ressources et conception légère.
-2. Sendmail: MTA open source beaucoup utilisé avec des serveurs Linux sur Docker. Celui-ci est très critiquer par sa lenteur, complexitée et sa maintenance difficile mais est connu pour sa capacité à gérer de gros volumes de courrier électronique, ainsi que pour sa sécurité et sa flexibilité. 
-3. Exim: MTA open source facile à utiliser et très flexible qui peut être utilisé avec des serveurs Linux sur Docker. Utilisé par des grosses entreprises traitant efficacement plusieurs milliers de messages à l'heure. Il a été conçu pour délivrer les messages tout de suite, sans les mettre en file d'attente mais pas de gestion de file centralisé (à l'inverse de Postfix).
-4. Haraka: MTA open source léger et rapide, écrit en Node.js. Il prend en charge plusieurs protocoles de messagerie, notamment SMTP, SMTPS et LMTP, et est facilement extensible grâce à des plugins. Celui-ci est malheureusement peut utilisé donc il existe un manque de documentation.
+2. ³Sendmail: MTA open source beaucoup utilisé avec des serveurs Linux sur Docker. Celui-ci est très critiquer par sa lenteur, complexitée et sa maintenance difficile mais est connu pour sa capacité à gérer de gros volumes de courrier électronique, ainsi que pour sa sécurité et sa flexibilité. 
+3. ⁴Exim: MTA open source facile à utiliser et très flexible qui peut être utilisé avec des serveurs Linux sur Docker. Utilisé par des grosses entreprises traitant efficacement plusieurs milliers de messages à l'heure. Il a été conçu pour délivrer les messages tout de suite, sans les mettre en file d'attente mais pas de gestion de file centralisé (à l'inverse de Postfix).
+4. ⁵Haraka: MTA open source léger et rapide, écrit en Node.js. Il prend en charge plusieurs protocoles de messagerie, notamment SMTP, SMTPS et LMTP, et est facilement extensible grâce à des plugins. Celui-ci est malheureusement peut utilisé donc il existe un manque de documentation.
 Haraka possède une architecture modulaire qui permet d'économiser des ressources système, telles que la RAM et le processeur, tout en offrant des performances élevées. De plus, celui-ci a été programmé avec Node.js, qui est connu pour sa faible consommation d'énergie par rapport à d'autres langages de programmation.
-5. Microsoft Exchange Server: MTA/MRA (Mail Retrieval Agent) propriétaire qui est utilisée par de nombreuses entreprises pour la gestion des e-mails. Il offre une gamme complète de fonctionnalités de messagerie et de collaboration.
+5. ⁶Microsoft Exchange Server: MTA/MRA (Mail Retrieval Agent) propriétaire qui est utilisée par de nombreuses entreprises pour la gestion des e-mails. Il offre une gamme complète de fonctionnalités de messagerie et de collaboration.
 ## POP3 et IMAP
 1. Dovecot: MDA open source qui prend en charge les protocoles IMAP et POP3. Celui-ci est rapide, évolutif et dispose de fonctionnalités avancées telles que la recherche de texte intégral et la prise en charge de SSL/TLS. Dovecot a été conçu avec pour premier but la sécurité. Il est très populaire et simple d'utilisation/configuration.
 Dovecot est également considéré comme relativement éco-énergétique car il a été conçu pour être léger et pour fonctionner avec une faible consommation de ressources.
@@ -46,17 +46,19 @@ La consommation d'énergie est un atout de Dovecot et notre client apprécie cel
 C'est pourquoi notre choix s'est orienté vers ces 2 services fiables.
 
 ### Sources
-* [Postfix](https://www.formatux.fr/formatux-services/module-070-postfix/index.html)
-* [Postfix ubuntu doc](https://doc.ubuntu-fr.org/postfix) 
-* [Postfix wiki](https://fr.wikipedia.org/wiki/Postfix)
-* [Sendmail wiki](https://fr.wikipedia.org/wiki/Sendmail)
-* [Sendmail oracle](https://docs.oracle.com/cd/E56338_01/html/E53879/mailrefer-46.html)
-* [Exim wiki](https://fr.wikipedia.org/wiki/Exim)
-* [Exim](https://www.exim.org/index.html)
+1. https://en.wikipedia.org/wiki/List_of_mail_server_software
+2. [Postfix](https://www.formatux.fr/formatux-services/module-070-postfix/index.html)
+2. [Postfix](https://www.formatux.fr/formatux-services/module-070-postfix/index.html)
+2. [Postfix ubuntu doc](https://doc.ubuntu-fr.org/postfix) 
+2. [Postfix wiki](https://fr.wikipedia.org/wiki/Postfix)
+3. [Sendmail wiki](https://fr.wikipedia.org/wiki/Sendmail)
+3. [Sendmail oracle](https://docs.oracle.com/cd/E56338_01/html/E53879/mailrefer-46.html)
+4. [Exim wiki](https://fr.wikipedia.org/wiki/Exim)
+4. [Exim](https://www.exim.org/index.html)
+5. [Haraka](https://fr.wikipedia.org/wiki/Haraka)
+6. [Microsoft Exchange Server](https://www.microsoft.com/fr-be/microsoft-365/exchange/email)
+6. [Microsoft Exchange Server wiki](https://fr.wikipedia.org/wiki/Microsoft_Exchange_Server)
 * [Dovecot wiki](https://fr.wikipedia.org/wiki/Dovecot)
 * [Dovecot doc](https://doc.dovecot.org/admin_manual/submission_server/)
 * [Dovecot Avantages](https://www.liveagent.fr/integrations/dovecot/)
-* [Haraka](https://fr.wikipedia.org/wiki/Haraka)
-* [Microsoft Exchange Server](https://www.microsoft.com/fr-be/microsoft-365/exchange/email)
-* [Microsoft Exchange Server wiki](https://fr.wikipedia.org/wiki/Microsoft_Exchange_Server)
 * [ChatGpt](https://openai.com/blog/chatgpt) -> Cette source a été utilisée afin de générer une liste de différents services mail et de savoir si ce sont des solutions éco-énergétiques.
