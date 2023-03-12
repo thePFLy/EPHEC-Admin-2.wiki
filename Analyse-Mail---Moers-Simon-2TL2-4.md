@@ -47,11 +47,11 @@ Pour Woodytoys, une administration facile et intuitive permet de réduire les co
 
 |Critères de sélection|Postfix|Sendmail|Exim|Haraka|Microsoft Exchange Server|Dovecot|
 |---|---|---|---|---|---|---|
-|Fiabilité et rapidité de transmission|Connu pour être très fiable et utilisé par de nombreuses grandes entreprises et organisations. Sa configuration par défaut est conçue pour minimiser les risques d'interruption de service. Postfix possède aussi une gestion de la file d'attente de messagerie et son support intégré de la compression de messages ce qui lui permet d'être rapide et efficace.|
-|Sécurité des données|Offre des fonctionnalités de sécurité solides, telles que la prise en charge des protocoles SSL/TLS et la possibilité de configurer des restrictions d'accès en fonction de l'IP ou du user.|
-|Cout|Solution open-source gratuite, ce qui la rend très abordable pour les petites et moyennes entreprises.|
-|Développement durable|Postfix est fait pour utiliser moins de ressources matérielles et énergétiques que d'autres solutions de messagerie électronique, ce qui contribue à réduire l'impact environnemental de l'entreprise.|
-|Facilité d'administration|Documentation complète et configuration par défaut raisonnable/assez simple, ce qui facilite la gestion et la configuration.
+|Fiabilité et rapidité de transmission|Connu pour être très fiable et utilisé par de nombreuses grandes entreprises et organisations. Sa configuration par défaut est conçue pour minimiser les risques d'interruption de service. Postfix possède aussi une gestion de la file d'attente de messagerie et son support intégré de la compression de messages ce qui lui permet d'être rapide et efficace.|Utilisé depuis longtemps, connu pour être robuste et fiable, offrant une grande stabilité et une gestion efficace des erreurs|
+|Sécurité des données|Offre des fonctionnalités de sécurité solides, telles que la prise en charge des protocoles SSL/TLS et la possibilité de configurer des restrictions d'accès en fonction de l'IP ou du user.|possède des mécanismes de sécurité intégrés pour protéger contre les attaques de sécurité.|
+|Cout|Solution open-source gratuite, ce qui la rend très abordable pour les petites et moyennes entreprises.|tout comme postfix, open source gratuit|
+|Développement durable|Postfix est fait pour utiliser moins de ressources matérielles et énergétiques que d'autres solutions de messagerie électronique, ce qui contribue à réduire l'impact environnemental de l'entreprise.|Sendmail ne se concentre pas spécifiquement sur le développement durable. |
+|Facilité d'administration|Documentation complète et configuration par défaut raisonnable/assez simple, ce qui facilite la gestion et la configuration.|Difficile à administrer et à configurer. Cependant, avec une configuration appropriée, il peut être configuré pour fonctionner de manière efficace et fiable. Nécessite des connaissances approfondies|
 
 # Choix, descriptif précis et justification de la solution
 Pour ce qui est du choix du MTA, nous avons décidé d'utiliser Postix pour différents raisons.
