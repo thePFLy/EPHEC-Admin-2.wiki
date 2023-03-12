@@ -13,7 +13,7 @@ L'entreprise souhaite avoir un serveur mail et disposer de trois types d'adresse
 * Il est nécessaire de fournir une adresse mail à chaque employé et de mettre en place les redirections appropriées vers les boîtes de messagerie des secrétariats et des commerciaux.
 
 # Identification et comparaison des solutions possibles
-## SMTP([1](Sources))
+## SMTP([¹](### Sources))
 1. Postfix(2): MTA (transfert d'une boite mail à l'autre) open source qui se charge de la livraison de courriers électroniques. Celui-ci serait une alternative plus rapide et facile à administrer que Sendmail et est apprécié pour sa sécurité, sa simplicité, sa fiabilité et sa stabilité. Postfix est utilisé dans presque tout les cas d'utilisation professionnelle (permet notamment d'éviter les spams).
 Il est éco-énergétique car utilise une faible consommation de ressources et conception légère.
 2. Sendmail(3): MTA open source beaucoup utilisé avec des serveurs Linux sur Docker. Celui-ci est très critiquer par sa lenteur, complexitée et sa maintenance difficile mais est connu pour sa capacité à gérer de gros volumes de courrier électronique, ainsi que pour sa sécurité et sa flexibilité. 
