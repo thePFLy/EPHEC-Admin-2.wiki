@@ -47,11 +47,11 @@ Pour Woodytoys, une administration facile et intuitive permet de réduire les co
 
 |Critères de sélection|Postfix|Sendmail|Exim|Haraka|Microsoft Exchange Server|Dovecot|
 |---|---|---|---|---|---|---|
-|Fiabilité et rapidité de transmission||
-|Sécurité des données||
-|Cout||
-|Développement durable||
-|Facilité d'administration|
+|Fiabilité et rapidité de transmission|Connu pour être très fiable et utilisé par de nombreuses grandes entreprises et organisations. Sa configuration par défaut est conçue pour minimiser les risques d'interruption de service. Postfix possède aussi une gestion de la file d'attente de messagerie et son support intégré de la compression de messages ce qui lui permet d'être rapide et efficace.|
+|Sécurité des données|Offre des fonctionnalités de sécurité solides, telles que la prise en charge des protocoles SSL/TLS et la possibilité de configurer des restrictions d'accès en fonction de l'IP ou du user.|
+|Cout|Solution open-source gratuite, ce qui la rend très abordable pour les petites et moyennes entreprises.|
+|Développement durable|Postfix est fait pour utiliser moins de ressources matérielles et énergétiques que d'autres solutions de messagerie électronique, ce qui contribue à réduire l'impact environnemental de l'entreprise.|
+|Facilité d'administration|Documentation complète et configuration par défaut raisonnable/assez simple, ce qui facilite la gestion et la configuration.
 
 # Choix, descriptif précis et justification de la solution
 Pour ce qui est du choix du MTA, nous avons décidé d'utiliser Postix pour différents raisons.
