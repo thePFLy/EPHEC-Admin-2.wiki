@@ -34,6 +34,14 @@ Dovecot est également considéré comme relativement éco-énergétique car il 
 |Haraka|oui|SMTP/IMAP(plugin)/POP3(plugin)|performance (rapide et léger), Facilité d'utilisation|compatibilitée, pas très populaire|très sécurisé, vérification SPF|oui|
 |Microsoft Exchange Server|non|IMAP/POP3/SMTP|Fonctionnalités avancées, Capacité a gérer un grand nombre de données|cout, complexitée, dépendance aux produits Microsoft|sécurisé, Protection contre le phishing|non|
 |Dovecot|oui|IMAP/POP3|performance, évolutivité (adaptation env de messagerie), populaire(doc)|limitations de stockage|sécurisé|oui|
+# Comparatif (dans le cadre de Woodytoys)
+|Critères de sélection|Postfix|Sendmail|Exim|Haraka|Microsoft Exchange Server|Dovecot|
+|---|---|---|---|---|---|---|
+|Fiabilité et rapidité de transmission||
+|Sécurité des données||
+|Cout||
+|Développement durable||
+
 # Choix, descriptif précis et justification de la solution
 Pour ce qui est du choix du MTA, nous avons décidé d'utiliser Postix pour différents raisons.
 Tout d'abord, le service est répandu et populaire ce qui nous permettra donc de se documenter facilement. Il existe une grande quantitée de documentation en français/anglais ce qui nous aidera notamment lors de notre configuration.
