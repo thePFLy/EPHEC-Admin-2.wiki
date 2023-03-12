@@ -46,7 +46,7 @@ La consommation d'énergie est un atout de Dovecot et notre client apprécie cel
 C'est pourquoi notre choix s'est orienté vers ces 2 services fiables.
 
 ### Sources
-1. https://en.wikipedia.org/wiki/List_of_mail_server_software
+1. [listes des services mails](https://en.wikipedia.org/wiki/List_of_mail_server_software)
 2. [Postfix](https://www.formatux.fr/formatux-services/module-070-postfix/index.html)
 2. [Postfix](https://www.formatux.fr/formatux-services/module-070-postfix/index.html)
 2. [Postfix ubuntu doc](https://doc.ubuntu-fr.org/postfix) 
