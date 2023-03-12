@@ -1,7 +1,7 @@
 
 ![infra reseau](https://cdn.discordapp.com/attachments/1080149970805592135/1084408382200500285/image.png)
 
-
+## Justification
 Le web, mail et dns publique doivent être accessibles pour les utilisateurs externes à l'entreprise donc nous les avons placer dans la DMZ.
 Le proxy simplifie les communications dans l'entreprise en transmettant les requêtes clients au service web. De plus, il accroit les performances et la fiabilité.
 Le firewall est placé au centre des communications pour empêcher le trafic indésirable d'accéder à d'autres parties du réseau.
