@@ -56,6 +56,13 @@ Il nous faut la possibilité de pouvoir stocker les informations de la base de d
 
 La protection des containers et la sécurité de l'environnement d'orchestration est importante. Il nous faudra avoir recours à des firewalls. Les firewalls de base ne sont pas efficace lorsque l'on parle de containers. En effet, ces derniers sont trop rapide dans leur déploiement et arrêt pour être efficacement surveillés par des firewalls basiques. Il faudra compter sur des firewalls de containers qui analysent dès le lancement son lancement si un container est dangereux. Plusieurs fournisseurs proposent de tels firewalls dans leurs services. (22)
 
+## Hébergement du réseau : (26)
+Héberger les ressources chez un fournisseur et y accéder par des connections. La qualité d'hébergement dépendra des services fournis par le fournisseur mais ce dernier doit posséder ces points capitales. 
+- Un commutateur virtuel qui permet de créer des segments sur le réseau pour connecter les différents composants ensemble.
+- Un pont virtuel qui à connecter des machines virtuels au LAN utilisé par la machine hôte. Ce pont connecte l'adaptateur réseau de la machine virtuelle à la carte réseau physique de l'ordinateur hôte.
+- Un adaptateur d'hôte virtuel qui permet aux machines virtuelles de communiquer avec l'hôte.
+Pour la sécurité du réseau et savoir qui doit y accéder, il faudra préparez les ports et le protocole du réseau cloud.
+Il faut pouvoir installer des firewalls sur le réseau pour sécuriser ses différentes parties.
 
 ## Acces : (19)
 On peut se connecter aux conteneurs via un serveur VNC ou une connexion ssh (demande a chaque fois un login ssh et ouvrir le port sur le firewall). Une autre alternative serait d'utiliser portainer sur un serveur Docker (interface utilisateur qui permet de gérer notre hôte Docker ou notre cluster Swarm). Possibilité d’obtenir adresse ip interne du container via ipconfig ou dig. L’hôte peut toujours communiquer avec lui via son interface.
@@ -186,6 +193,7 @@ Beaucoup de sources n'ont pas été directement utilisées pour rédiger cette a
 - Platform as a service, page wikipédia non datée, consulté le 11 mars à 10h12. https://fr.wikipedia.org/wiki/Platform_as_a_service     (23)
 - What is the difference between CaaS and PaaS?, par Janet Staver, le 14/06/2022, consulté le 11 mars à 15h06. https://www.peerspot.com/questions/what-is-the-difference-between-caas-and-paas    (24)
 - Developer and Operational point-of-view on using PaaS service vs using containers to host an application on Cloud, par Anurag Setia, pas de date communiquée, consulté le 11 mars à 16h14. https://www.thepsi.com/developer-and-operational-point-of-view-on-using-paas-service-vs-using-containers-to-host-an-application-on-cloud/     (25)
+- UN GUIDE DE DÉMARRAGE RAPIDE SUR LA MISE EN RÉSEAU CLOUD : AUTOUR DU RÉSEAU EN 8 ÉTAPES, Ni auteur ni date spécifiée, consulté le 12 mars à 11h48. https://www.comptia.org/content/guides/cloud-network-setup-guide    (26)
 
 
 
