@@ -25,17 +25,17 @@ Haraka possède une architecture modulaire qui permet d'économiser des ressourc
 1. Dovecot⁷: MDA open source qui prend en charge les protocoles IMAP et POP3. Celui-ci est rapide, évolutif et dispose de fonctionnalités avancées telles que la recherche de texte intégral et la prise en charge de SSL/TLS. Dovecot a été conçu avec pour premier but la sécurité. Il est très populaire et simple d'utilisation/configuration.
 Dovecot est également considéré comme relativement éco-énergétique car il a été conçu pour être léger et pour fonctionner avec une faible consommation de ressources.
 2. Microsoft Exchange Server⁸: MDA non open source avec une configuration complexe. Cependant, celui-ci est populaire et il existe beaucoup de documentation.
-# Liste des solutions pas protocole
+# Liste des solutions par protocole
 |Solution|Open source|Protocole|
 |---|---|---|
-|Postfix|oui|SMTP|
+|Postfix|non|SMTP|
 |Sendmail|oui|SMTP|
 |Exim|oui|SMTP|
 |Haraka|oui|SMTP/IMAP(plugin)/POP3(plugin)|
 |Microsoft Exchange Server|non|IMAP/POP3/SMTP|
 |Dovecot|oui|IMAP/POP3|
 
-#Comparatif
+# Comparatif
 Afin de définir le service le plus approprié pour Woodytoys nous avons pris plusieurs critères en compte:
 1. Fiabilité et rapidité de la transmission:
 Le service doit être fiable et garantir une disponibilité élevée pour éviter toute interruption de service.
