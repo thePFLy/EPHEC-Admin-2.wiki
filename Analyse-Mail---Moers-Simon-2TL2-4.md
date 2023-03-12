@@ -55,11 +55,12 @@ Pour Woodytoys, une administration facile et intuitive permet de réduire les co
 
 |Critères de sélection|Haraka|Microsoft Exchange Server|Dovecot|
 |---|---|---|---|
-|Fiabilité et rapidité de transmission|
-|Sécurité des données|
-|Cout|
-|Développement durable|
-|Facilité d'administration|
+|Fiabilité et rapidité de transmission|Haraka est conçu pour être rapide, fiable et évolutif mais possède peu de documentation|
+
+|Sécurité des données|validation SPF, DKIM et DMARC, ainsi que la protection contre les attaques de force brute.|
+|Cout|open-source et gratuit, mais peut nécessiter des coûts supplémentaires pour la mise en place et la configuration.|
+|Développement durable|Faible consommation de ressources mais pas spécialement impliqué dans le développement durable.|
+|Facilité d'administration|Facilement configurable et personnalisable via des fichiers de configuration.|
 
 # Choix, descriptif précis et justification de la solution
 Pour ce qui est du choix du MTA, nous avons décidé d'utiliser Postix pour différents raisons.
