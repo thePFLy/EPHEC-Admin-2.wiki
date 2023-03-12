@@ -25,16 +25,17 @@ Haraka possède une architecture modulaire qui permet d'économiser des ressourc
 1. Dovecot⁷: MDA open source qui prend en charge les protocoles IMAP et POP3. Celui-ci est rapide, évolutif et dispose de fonctionnalités avancées telles que la recherche de texte intégral et la prise en charge de SSL/TLS. Dovecot a été conçu avec pour premier but la sécurité. Il est très populaire et simple d'utilisation/configuration.
 Dovecot est également considéré comme relativement éco-énergétique car il a été conçu pour être léger et pour fonctionner avec une faible consommation de ressources.
 2. Microsoft Exchange Server⁸: MDA non open source avec une configuration complexe. Cependant, celui-ci est populaire et il existe beaucoup de documentation.
-# Comparatif
-|Solution|Open source|Protocole|Avantages|Inconvénients|Sécurité|éco-friendly|
-|---|---|---|---|---|---|---|
-|Postfix|oui|SMTP|Performance, facilité d'utilisation, flexibilité|Documentation limitée, complexité de configuration avancée|très sécurisé, filtres anti-spam, vérification SPF (sert à empêcher la falsification des adresses de l'expéditeur)|oui|
-|Sendmail|oui|SMTP|configuration "personnalisable"|difficulté de configuration, vulnérable aux attaques de sécurité, documentation très limitée|Sécurité faible|non|
-|Exim|oui|SMTP|configuration flexible, performance, documentation|difficile à mettre en place, vulnérable aux attaques de sécurité|Possibilité de configuration de filtres anti-spam, Sécurité faible|non|
-|Haraka|oui|SMTP/IMAP(plugin)/POP3(plugin)|performance (rapide et léger), Facilité d'utilisation|compatibilitée, pas très populaire|très sécurisé, vérification SPF|oui|
-|Microsoft Exchange Server|non|IMAP/POP3/SMTP|Fonctionnalités avancées, Capacité a gérer un grand nombre de données|cout, complexitée, dépendance aux produits Microsoft|sécurisé, Protection contre le phishing|non|
-|Dovecot|oui|IMAP/POP3|performance, évolutivité (adaptation env de messagerie), populaire(doc)|limitations de stockage|sécurisé|oui|
-# Comparatif (dans le cadre de Woodytoys)
+# Liste des solutions pas protocole
+|Solution|Open source|Protocole|
+|---|---|---|
+|Postfix|oui|SMTP|
+|Sendmail|oui|SMTP|
+|Exim|oui|SMTP|
+|Haraka|oui|SMTP/IMAP(plugin)/POP3(plugin)|
+|Microsoft Exchange Server|non|IMAP/POP3/SMTP|
+|Dovecot|oui|IMAP/POP3|
+
+#Comparatif
 Afin de définir le service le plus approprié pour Woodytoys nous avons pris plusieurs critères en compte:
 1. Fiabilité et rapidité de la transmission:
 Le service doit être fiable et garantir une disponibilité élevée pour éviter toute interruption de service.
