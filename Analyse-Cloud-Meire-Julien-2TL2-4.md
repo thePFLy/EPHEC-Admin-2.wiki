@@ -114,6 +114,12 @@ Etant donné que notre client met un point d’honneur sur le développement dur
 
 
 # Comparatif :
+## Couts : (28) (29) (30)
+Il est difficile de calculer précisément des couts tant nous ignorons la densité du trafic et le nombre de requêtes que nous recevrons mais voila des estimations faites chez plusieurs fournisseurs. Le montant peut varier très vite en fonction de la quantité de ressources à utiliser.
+- Microsoft Azure: pour des firewalls, stockage des données, les services du cloud et les ressources utilisés nous arrivons à 1357.25€ par mois. Inenvisageable, mais grâce au GitHub Student Developer pack, nous pourrions bénéficier des services cloud d'azure à prix réduit. Ce calcul est fait avec des données de grandes entreprises. Les besoins de Woodytoys étant moindres, le cout total est en réalité inférieur à l'estimation mais ne sachant pas quelles données utilisés pour les calculs, les valeurs par défaut ont été gradées.
+- Amazone web service possède un calculateur de prix plus compliqué mais pour les estimations faites, les couts seraient bien moindre qu'Azure. Environ 20€ par mois.
+- Google cloud possède également un outil de calcul tarifaire assez compliqué, les couts ne sont pas trop élevés et ne dépasserait pas les 15 dollars par mois pour le cloud et stockage des données, firewalls indisponible dans les options tarifaires.
+- VPS est une solution au tarif fixe sans mauvaise surprise si la densité du trafic ou si la quantité des ressources venaient à changer brutalement. En fonction des fournisseurs, nous pouvons en trouver pour 5€ comme 120€. Tout dépend des ressources que nous souhaitons utiliser.
 
 ## Développement durable :
 
@@ -204,6 +210,9 @@ Beaucoup de sources n'ont pas été directement utilisées pour rédiger cette a
 - UN GUIDE DE DÉMARRAGE RAPIDE SUR LA MISE EN RÉSEAU CLOUD : AUTOUR DU RÉSEAU EN 8 ÉTAPES, Ni auteur ni date spécifiée, consulté le 12 mars à 11h48. https://www.comptia.org/content/guides/cloud-network-setup-guide    (26)
 - Qu'est-ce que l'hébergement cloud ?, par Suj Perepa, pas de date communiquée, consulté le 12 mars à 12h07. https://www.ibm.com/cloud/learn/what-is-cloud-hosting#:~:text=Cloud%20hosting%20makes%20applications%20and,ensuring%20greater%20flexibility%20and%20scalability.   (27)
 - Conteneurs vs hébergement VPS, par Max Ostryzhko le 21/12/2021, consulté le 12 mars à 12h34. https://hostadvice.com/hosting-guides/containers-vs-vps-hosting/    (28)
+- Calculateur de tarification AWS, consulté le 12 mars à 14h08. https://calculator.aws/#/?ch=cta&cta=lower-pricing-calc    (28)
+- Pricing calculator, consulté le 12 mars à 13h54. https://azure.microsoft.com/en-us/pricing/calculator/?&ef_id=Cj0KCQiAjbagBhD3ARIsANRrqEuyTJHkWFJ79JHtEJjoylNJYTahH4PEmEwVc2wIQt6CMQcCjci-NisaAniWEALw_wcB:G:s&OCID=AIDcmmbnk3rt9z_SEM_Cj0KCQiAjbagBhD3ARIsANRrqEuyTJHkWFJ79JHtEJjoylNJYTahH4PEmEwVc2wIQt6CMQcCjci-NisaAniWEALw_wcB:G:s&gclid=Cj0KCQiAjbagBhD3ARIsANRrqEuyTJHkWFJ79JHtEJjoylNJYTahH4PEmEwVc2wIQt6CMQcCjci-NisaAniWEALw_wcB    (29)
+- Google Cloud Pricing Calculator, consulté le 12 mars à 14h16. https://cloud.google.com/products/calculator#id=e56ab721-9c7d-4f38-a856-2402b5893865 (30)
 
 
 
