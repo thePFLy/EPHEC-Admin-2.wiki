@@ -48,7 +48,7 @@ Pour Woodytoys, une administration facile et intuitive permet de réduire les co
 
 |Critères de sélection|Postfix|Sendmail|Exim|
 |---|---|---|---|
-|Fiabilité et rapidité de transmission|Connu pour être très fiable et utilisé par de nombreuses grandes entreprises et organisations. Sa configuration par défaut est conçue pour minimiser les risques d'interruption de service. Postfix possède aussi une gestion de la file d'attente de messagerie et son support intégré de la compression de messages ce qui lui permet d'être rapide et efficace.|Utilisé depuis longtemps, connu pour être robuste et fiable, offrant une grande stabilité et une gestion efficace des erreurs|Réputé pour être très fiable et stable, avec des mécanismes de récupération automatique en cas de panne ou d'erreur. Possède des performance élevée en termes de vitesse de traitement et de délivrance des messages.|
+|Fiabilité et rapidité de transmission|Connu pour être très fiable et utilisé par de nombreuses grandes entreprises² et organisations. Sa configuration par défaut est conçue pour minimiser les risques d'interruption de service. Postfix possède aussi une gestion de la file d'attente² de messagerie et son support intégré de la compression de messages ce qui lui permet d'être rapide et efficace.|Utilisé depuis longtemps, connu pour être robuste et fiable, offrant une grande stabilité et une gestion efficace des erreurs|Réputé pour être très fiable et stable, avec des mécanismes de récupération automatique en cas de panne ou d'erreur². Possède des performance élevée en termes de vitesse de traitement et de délivrance des messages².|
 |Sécurité des données|Offre des fonctionnalités de sécurité solides, telles que la prise en charge des protocoles SSL/TLS et la possibilité de configurer des restrictions d'accès en fonction de l'IP ou du user.|possède des mécanismes de sécurité intégrés pour protéger contre les attaques de sécurité.|Possibilité de configuration de filtres anti-spam mais sécurité tout de même assez faible
 |Cout|Solution open-source gratuite, ce qui la rend très abordable pour les petites et moyennes entreprises.|tout comme postfix, open source gratuit|Logiciel libre et gratuit, pas de coûts de licence|
 |Développement durable|Postfix est fait pour utiliser moins de ressources matérielles et énergétiques que d'autres solutions de messagerie électronique, ce qui contribue à réduire l'impact environnemental de l'entreprise.|Sendmail ne se concentre pas spécifiquement sur le développement durable. |Conçu pour être un serveur de messagerie efficace en termes d'utilisation des ressources,utilise peu de ressources système et énergétiques pour fonctionner. Il est développé par une communauté de contributeurs qui partagent des valeurs durables.|
@@ -63,7 +63,15 @@ Pour Woodytoys, une administration facile et intuitive permet de réduire les co
 |Facilité d'administration|Facilement configurable et personnalisable via des fichiers de configuration.|Mise en place assez complexe mais disposition d'outils d'administrations documentés|Dovecot est facile à configurer et une grande quantité de documentation est disponible|
 
 # Choix, descriptif précis et justification de la solution
-Pour ce qui est du choix du MTA, nous avons décidé d'utiliser Postix pour différents raisons.
+## Choix pour l'entreprise
+Après avoir analysé les différents critères de sélection pour le service mail de l'entreprise WoodyToys, il semble que Postfix et Dovecot soient les options les plus adaptées.
+
+En termes de fiabilité et de rapidité de transmission, les deux solutions sont performantes et répondent aux besoins de l'entreprise. En ce qui concerne le coût du service, Postfix est une solution open source qui ne nécessite pas de frais de licence, tandis que Dovecot est également une solution open source, mais qui nécessite une configuration plus avancée. Cependant, étant donné que WoodyToys possède déjà une infrastructure informatique pour le support de la production et des services comptables et commerciaux, l'équipe informatique de l'entreprise peut facilement gérer cette configuration.
+
+En termes de facilité d'administration, Dovecot offre une interface d'administration plus conviviale, ce qui pourrait être un avantage pour l'équipe informatique. Enfin, en termes de développement durable, les deux solutions sont respectueuses de l'environnement, avec une empreinte carbone réduite et une consommation d'énergie optimisée.
+
+## Choix technique
+Pour ce qui est du choix du MTA, nous avons donc décidé d'utiliser Postix pour différents raisons.
 Tout d'abord, le service est répandu et populaire ce qui nous permettra donc de se documenter facilement. Il existe une grande quantitée de documentation en français/anglais ce qui nous aidera notamment lors de notre configuration.
 Par ailleurs, c'est un des services les plus sécurisé et facile a prendre en main. Celui-ci est open source et éco-énergetique, ce qui est un atout pour notre client.
 De plus, Postfix est compatible avec le MDA que nous avons choisit.
@@ -81,6 +89,11 @@ C'est pourquoi notre choix s'est orienté vers ces 2 services fiables.
    * [Postfix avantages/désavantages (1)](https://ciksiti.com/fr/chapters/3976-postfix-vs-sendmail--linux-hint)
    * [Postfix avantages/désavantages (2)](https://www.liquidweb.com/kb/exim-vs-postfix/)
    * [Postfix avantages/désavantages (3)](https://www.plesk.com/blog/various/postfix-vs-sendmail-vs-exim/)
+   * [Entreprise utilisant Postfix](https://stackshare.io/postfix)
+   * [Postfix gestion file d'attente](https://www.unixmail.fr/informatique/postfix-demon-gestion-file-attente/)
+   * [Postfix performance](https://postfix.traduc.org/index.php/TUNING_README.html)
+   * [Récuperation en cas d'erreurs](https://www.postfix.org/postconf.5.html)
+   * [Postfix sécuritée](https://stackoverflow.com/questions/67027627/why-postfix-more-secure-than-sendmail)
 3. * [Sendmail wiki](https://fr.wikipedia.org/wiki/Sendmail)
    * [Sendmail oracle](https://docs.oracle.com/cd/E56338_01/html/E53879/mailrefer-46.html).
    * [Sendmail avantages/désavantages (1)](https://ciksiti.com/fr/chapters/3976-postfix-vs-sendmail--linux-hint)
@@ -97,4 +110,4 @@ C'est pourquoi notre choix s'est orienté vers ces 2 services fiables.
    * [Dovecot doc](https://doc.dovecot.org/admin_manual/submission_server/)
    * [Dovecot avantages/désavantages](https://www.liveagent.fr/integrations/dovecot/)
    * [Dovecot avantages/désavantages](https://stackshare.io/dovecot)
-   *  [Dovecot avantages/désavantages](https://www.liveagent.com/integrations/dovecot/)
+   * [Dovecot avantages/désavantages](https://www.liveagent.com/integrations/dovecot/)
