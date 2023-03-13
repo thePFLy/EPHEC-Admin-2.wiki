@@ -119,10 +119,9 @@ Etant donné que notre client met un point d’honneur sur le développement dur
 
 # Comparatif :
 ## Couts : (28) (29) (30)
-Il est difficile de calculer précisément des couts tant nous ignorons la densité du trafic et le nombre de requêtes que nous recevrons mais voila des estimations faites chez plusieurs fournisseurs. Le montant peut varier très vite en fonction de la quantité de ressources à utiliser.
-- Microsoft Azure: pour des firewalls, stockage des données, les services du cloud et les ressources utilisés nous arrivons à 1357.25€ par mois. Inenvisageable, mais grâce au GitHub Student Developer pack, nous pourrions bénéficier des services cloud d'azure à prix réduit. Ce calcul est fait avec des données de grandes entreprises. Les besoins de Woodytoys étant moindres, le cout total est en réalité inférieur à l'estimation mais ne sachant pas quelles données utilisés pour les calculs, les valeurs par défaut ont été gradées.
-- Amazone web service possède un calculateur de prix plus compliqué mais pour les estimations faites, les couts seraient bien moindre qu'Azure. Environ 20€ par mois.
-- Google cloud possède également un outil de calcul tarifaire assez compliqué, les couts ne sont pas trop élevés et ne dépasserait pas les 15 dollars par mois pour le cloud et stockage des données, firewalls indisponible dans les options tarifaires.
+- Microsoft Azure: Les instances de conteneurisation commencent à 0.0504$ de l'heure mais ce cout peut varier en fonction de la taille des instances de conteneurs, les types de ressources nécessaires, les régions d'hébergement et la fréquence d'utilisation des services. Le stockage des données est de 0,002 $ par Go et par mois. L'offre Azure Database for MySQL Basic Tier est à partir de 4,99 $ par mois pour 50 Go de stockage. Ce sont des prix très avantageux par rapport à ses concurrents. Sur 2 mois, nous devrions payer environ 80 euros pour bénéficier de tous ces services.
+- Amazone web service : Les instances de conteneurisation commencent à 0.0106$ par heure. 9$ par mois pour la gestion des données avec EBS. Le prix pour le service SQL server est difficile à calculer mais dépasse les 50€ le mois. Pour les deux mois il faudrait compter plus de 100€.
+- Google cloud :  Stockage à 0.360$ par G0 par mois. 0.0747$ de l'heure pour les instances de conteneurisation. Pour l'utilisation de SQL il faut compter 0.170 $ par Go par mois. Pour deux mois il faudrait compter une centaines d'euros.
 - VPS est une solution au tarif fixe sans mauvaise surprise si la densité du trafic ou si la quantité des ressources venaient à changer brutalement. En fonction des fournisseurs, nous pouvons en trouver pour 5€ comme 120€. Tout dépend des ressources que nous souhaitons utiliser.
 
 ## Développement durable :
