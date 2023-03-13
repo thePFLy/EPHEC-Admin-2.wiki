@@ -20,6 +20,20 @@
 Déployant nos services dans des containers, nous utiliserons le type CaaS (Container as a service) pour le cloud.
 Ce type de service se trouve entre le IaaS (Infrastructure as a service) et le PaaS (Platform as a service), ce qui veut dire que le cloud s’occupera lui-même de la gestion du réseau, espace de stockage, serveur et de la virtualisation.(4)
 Le cloud tournera en dessous de l’OS hôte, lui-même tournant en dessous du Container Engine. Les containers seront au-dessus de cet Engine. Il nous faut un container par service. Sachant que nous avons un service mail, un service web interne, un service web externe, un service dns public et un service dns interne. Nous devrons aussi avoir un container pour la DB.(8)
+
+## Caas meilleur que vps ? : 
+Un VPS est une solution d'hébergement qui permet de créer une instance isolée d'un serveur virtuel. On possède un contrôle total sur l'environnement du serveur, y compris l'installation de logiciels, la configuration de la sécurité, et l'accès root. C'est une solution idéale si on a besoin de personnaliser notre environnement de serveur et que l'on possède une expertise technique pour gérer notre serveur.
+
+Caas est une solution d'hébergement qui vous permet de créer et de gérer des conteneurs d'application dans un environnement cloud. Les conteneurs sont isolés les uns des autres, et on n'a pas besoin de se soucier de la gestion de l'infrastructure sous-jacente. Cette solution est idéale si on a besoin d'une grande évolutivité et que l'on souhaite se concentrer sur le développement de nos applications plutôt que sur la gestion des serveurs.
+
+En résumé, woodytoys ne comptant pas d'expert réseau, il serait difficile de les laisser avec des VPS à gérer. Le caas serait une solution plus confortable pour eux.
+De plus, toutes les fonctionnalités de Docker sont présentes sur Azure, cela nous laisse en terrain connu et nous permet d'utiliser des conteneurs firewalls.
+Un firewall est un élément clé de la sécurité de tout système informatique et peut être installé dans un conteneur pour protéger les applications et les services qui s'y trouvent. Il est important de choisir le bon conteneur firewall et de le configurer correctement pour assurer une protection adéquate des applications et services.
+
+
+
+
+
 ## Besoins architecturales
 Chaque service doit tourné sur un container différent.
 L'adressage IP est défini selon le schéma d'infrastructure réseau de l'entreprise.
