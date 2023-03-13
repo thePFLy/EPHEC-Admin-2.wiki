@@ -16,6 +16,15 @@
 
 
 # Choix architecturaux :
+
+## Besoins architecturales
+Chaque service doit tourné sur un container différent.
+L'adressage IP est défini selon le schéma d'infrastructure réseau de l'entreprise.
+Pour rendre nos services disponibles en dehors de Docker, nous devons publier leur port. La publication de port se fait avec les services communiquant avec les utilisateurs externes à l'entreprise (web externe, mail et dns externe).
+Les ports exposé par le cloud sont les ports correspondants aux protocoles utilisés par les services (exemple : on publie les ports 80 et 443 pour le web).
+Le trafic menant à nos réseaux comportant nos services sera soumis à un firewall. Un pour atteindre la DMZ et deux pour communiquer avec les ressources internes de l'entreprise.
+Tous nos services peuvent être accueillis sur l'hébergeur ainsi que notre volume. 
+
 ## Architecture Caas : 
 Déployant nos services dans des containers, nous utiliserons le type CaaS (Container as a service) pour le cloud.
 Ce type de service se trouve entre le IaaS (Infrastructure as a service) et le PaaS (Platform as a service), ce qui veut dire que le cloud s’occupera lui-même de la gestion du réseau, espace de stockage, serveur et de la virtualisation.(4)
@@ -29,18 +38,6 @@ Caas est une solution d'hébergement qui vous permet de créer et de gérer des 
 En résumé, woodytoys ne comptant pas d'expert réseau, il serait difficile de les laisser avec des VPS à gérer. Le caas serait une solution plus confortable pour eux.
 De plus, toutes les fonctionnalités de Docker sont présentes sur Azure, cela nous laisse en terrain connu et nous permet d'utiliser des conteneurs firewalls.
 Un firewall est un élément clé de la sécurité de tout système informatique et peut être installé dans un conteneur pour protéger les applications et les services qui s'y trouvent. Il est important de choisir le bon conteneur firewall et de le configurer correctement pour assurer une protection adéquate des applications et services.
-
-
-
-
-
-## Besoins architecturales
-Chaque service doit tourné sur un container différent.
-L'adressage IP est défini selon le schéma d'infrastructure réseau de l'entreprise.
-Pour rendre nos services disponibles en dehors de Docker, nous devons publier leur port. La publication de port se fait avec les services communiquant avec les utilisateurs externes à l'entreprise (web externe, mail et dns externe).
-Les ports exposé par le cloud sont les ports correspondants aux protocoles utilisés par les services (exemple : on publie les ports 80 et 443 pour le web).
-Le trafic menant à nos réseaux comportant nos services sera soumis à un firewall. Un pour atteindre la DMZ et deux pour communiquer avec les ressources internes de l'entreprise.
-Tous nos services peuvent être accueillis sur l'hébergeur ainsi que notre volume. 
 
 # Choix solutions hébergement :
  
