@@ -64,11 +64,9 @@ Un firewall est un élément clé de la sécurité de tout système informatique
 ## Hébergement du réseau : (26)  (27)
 Héberger les ressources chez un fournisseur et y accéder par des connections. La qualité d'hébergement dépendra des services fournis par le fournisseur mais ce dernier doit posséder ces points capitales. 
 - Un commutateur virtuel qui permet de créer des segments sur le réseau pour connecter les différents composants ensemble.
-- Un pont virtuel qui à connecter des machines virtuels au LAN utilisé par la machine hôte. Ce pont connecte l'adaptateur réseau de la machine virtuelle à la carte réseau physique de l'ordinateur hôte.
-- Un adaptateur d'hôte virtuel qui permet aux machines virtuelles de communiquer avec l'hôte.
-Pour la sécurité du réseau et savoir qui doit y accéder, il faudra préparez les ports et le protocole du réseau cloud.
-Il faut pouvoir installer des firewalls sur le réseau pour sécuriser ses différentes parties.
-L'hébergement cloud peut prendre en charge les bases de données sql. Indispensable pour le web et mail.
+- Pour la sécurité du réseau et savoir qui doit y accéder, il faudra préparez les ports et le protocole du réseau cloud.
+- Il faut pouvoir installer des firewalls sur le réseau pour sécuriser ses différentes parties.
+- L'hébergement cloud peut prendre en charge les bases de données sql. Indispensable pour le web et mail.
 
 ## Acces : (19)
 On peut se connecter aux conteneurs via un serveur VNC ou une connexion ssh (demande a chaque fois un login ssh et ouvrir le port sur le firewall). 
