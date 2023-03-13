@@ -30,7 +30,7 @@ Déployant nos services dans des containers, nous utiliserons le type CaaS (Cont
 Ce type de service se trouve entre le IaaS (Infrastructure as a service) et le PaaS (Platform as a service), ce qui veut dire que le cloud s’occupera lui-même de la gestion du réseau, espace de stockage, serveur et de la virtualisation.(4)
 Le cloud tournera en dessous de l’OS hôte, lui-même tournant en dessous du Container Engine. Les containers seront au-dessus de cet Engine. Il nous faut un container par service. Sachant que nous avons un service mail, un service web interne, un service web externe, un service dns public et un service dns interne. Nous devrons aussi avoir un container pour la DB.(8)
 
-## Caas meilleur que vps ? : 
+## Caas meilleur que vps ? : (28)
 Un VPS est une solution d'hébergement qui permet de créer une instance isolée d'un serveur virtuel. On possède un contrôle total sur l'environnement du serveur, y compris l'installation de logiciels, la configuration de la sécurité, et l'accès root. C'est une solution idéale si on a besoin de personnaliser notre environnement de serveur et que l'on possède une expertise technique pour gérer notre serveur.
 
 Caas est une solution d'hébergement qui vous permet de créer et de gérer des conteneurs d'application dans un environnement cloud. Les conteneurs sont isolés les uns des autres, et on n'a pas besoin de se soucier de la gestion de l'infrastructure sous-jacente. Cette solution est idéale si on a besoin d'une grande évolutivité et que l'on souhaite se concentrer sur le développement de nos applications plutôt que sur la gestion des serveurs.
@@ -94,10 +94,6 @@ Docker permet d’exécuter des conteneurs en tant que service avec systemd.
 -    Au plus le nombre de containers sont déployés dans le cloud, le risque augmente exponentiellement.
 -    Les conteneurs partagent le même noyau que le système hôte, cela représente un risque.
 -    Le prix peut vite monter si les ressources sont trop importantes.
-
-## Alternative VPS : (28)
-Un VPS est un serveur privé virtuel qui agit comme un environnement virtuel isolé sur un serveur physique détenu et géré par un fournisseur de services cloud ou d'hébergement web. L'hébergement VPS utilise une technologie de virtualisation pour scinder une unique machine physique en plusieurs environnements de serveur privé partageant ses ressources. Moins bon que les containers à plus grande échelle (nombre d'utilisateurs), vitesse d'hébergement plus lente que les containers, tarification moindre (tarif fixe au mois et non variable comme Paas ou Caas). Meilleur performance pour la gestion du trafic web grâce à l'allocation des ressources. En terme de sécurité des données, les solutions se valent mais certains experts trouvent les containers plus sécurisés dans les environnements multi-locataire en raison des différences entre les hyperviseurs et les moteurs d'exécution dans la virtualisation.
-Les containers sont plus léger et scriptables que l'alternative VPS.
 
 ## Alternative Platform as a service : (23)
 C'est un cloud computing de par lequel un fournisseur fournit des outils logiciels et matériels aux utilisateurs via Internet. Ces outils sont hébergés chez le fournisseur. Le client n'a pas besoin d'installer le matériel ou logiciel nécessaires pour développer ou exécuter une application.
