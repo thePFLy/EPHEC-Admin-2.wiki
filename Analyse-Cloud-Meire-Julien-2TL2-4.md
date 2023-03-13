@@ -135,13 +135,10 @@ permet l'utilisation d'un outil empreinte carbone pour ses utilisateurs de cloud
 ### Google Cloud : 
 nouvel outil pour suivre ses émissions et faire les meilleurs choix pour un avenir durable. Ils fournissent des informations détaillées sur les mesures d’activités et d’émissions de l’infrastructure cloud (centre de données, serveurs et réseaux). Une amélioration d’un outil permet désormais de dénicher les codes inutilisés ou abandonnées mais qui continue de demander des ressources. De cette manière nous sommes sur de ne pas faire du gaspillage de ressources. (6)
 
-### Cisco Systems :
- Zéro émissions de gaz à effet de serre d’ici 2040. Objectif et impact environnemental transparent. Aide des clients pour attendre objectifs durables, pense à l’économie circulaire. Pense à l’individu et aux conditions des travailleurs ainsi qu’au cycle de vie d’un produit. Fondation Cisco offre 100 millions de dollars pour stimuler l’innovation des résolutions de problèmes environnementaux. (2)
-
-### Alibaba : 
-Nouvelle distribution pour aider au développement durable. Une IA s’attaque à l’analyse des infrastructures et propose des solutions adaptées. (9)
-
-De nombreux serveurs asiatiques comme Alibaba pourrait être une solution mais par le manque de transparence de ces nombreux acteurs, nous préférons nous concentrer sur les acteurs proches de nous. C’est aussi ça l’économie durable, Faire confiance aux acteurs locaux.
+### IONOS Container Cluster :  
+IONOS s'engage à protéger l'environnement en étant un hébergement web éco-responsable. 
+Afin de réduire leurs émissions de CO2, ils n'utilisent que de l'énergie verte.
+Leurs nouveaux serveurs sont basés sur les technologies écoénergétiques les plus modernes, puis recyclés ou valorisés en fin de vie grâce à la mise en place d’une pratique d’élimination des déchets appropriée.
 
 ## Performances :
 
