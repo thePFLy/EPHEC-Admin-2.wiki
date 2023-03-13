@@ -1,5 +1,5 @@
 
-![infra reseau](https://cdn.discordapp.com/attachments/1080149970805592135/1084408382200500285/image.png)
+![infra reseau](https://cdn.discordapp.com/attachments/1080149970805592135/1084791518784651264/woodytoys_network.png)
 
 ## Justification
 Le web, mail et dns publique doivent être accessibles pour les utilisateurs externes à l'entreprise donc nous les avons placer dans la DMZ.
