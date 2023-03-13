@@ -42,28 +42,24 @@ Un firewall est un élément clé de la sécurité de tout système informatique
 # Choix solutions hébergement :
  
 ## Critères : 
-Comment se connecter à distance aux conteneurs.
+- Comment se connecter à distance aux conteneurs.
 
-Comment mettre en place les services.
+- Comment mettre en place les services.
 
-Comment faire tourner ses conteneurs et les intégrer dans le réseau de l'entreprise. 
-Les conteneurs seront hébergés sur un cloud mais doivent aussi être déployés sur un réseau.
+- Comment faire tourner ses conteneurs et les intégrer dans le réseau de l'entreprise. 
+- Les conteneurs seront hébergés sur un cloud mais doivent aussi être déployés sur un réseau.
 
-La facilité et rapidité de migration du code et des services. 
+- La facilité et rapidité de migration du code et des services. 
 
-Les candidats doivent aussi respecter les valeurs du développement durable.
+- Les candidats doivent aussi respecter les valeurs du développement durable.
 
-## Critères additionnels : 
+- Besoin de maintenir les containeurs à jours pour corriger les failles trouvées, certains cloud tels que Microsoft azure, Amazon web services et google cloud permettent de de déployer automatiquement ses mises à jour. L’administrateur devra tout de même se charger de redémarrer les nœuds et et planifier les temps d’arrêts. (20) (21)
 
-Besoin de maintenir les containeurs à jours pour corriger les failles trouvées, certains cloud tels que Microsoft azure, Amazon web services et google cloud permettent de de déployer automatiquement ses mises à jour. L’administrateur devra tout de même se charger de redémarrer les nœuds et et planifier les temps d’arrêts. (20) (21)
+- Les données doivent être stockés en dehors du container. De cette manière, aucune donnée ne sera perdue lors de la suppression du containeur. (20) (21)
 
-En fonction du cloud, le temps a déplacé le code varie fortement(temps de transfert des données).
+- Il nous faut la possibilité de pouvoir stocker les informations de la base de données. Nous avons la possibilité de créer des volumes si les containers sont de type Docker, sinon le cloud devra proposer une possibilité de stockage pour ces dernières.
 
-Sans état : sans état veut dire que les données doivent être stockés en dehors du container. De cette manière, aucune donnée ne sera perdue lors de la suppression du containeur. (20) (21)
-
-Il nous faut la possibilité de pouvoir stocker les informations de la base de données. Nous avons la possibilité de créer des volumes si les containers sont de type Docker, sinon le cloud devra proposer une possibilité de stockage pour ces dernières.
-
-La protection des containers et la sécurité de l'environnement d'orchestration est importante. Il nous faudra avoir recours à des firewalls. Les firewalls de base ne sont pas efficace lorsque l'on parle de containers. En effet, ces derniers sont trop rapide dans leur déploiement et arrêt pour être efficacement surveillés par des firewalls basiques. Il faudra compter sur des firewalls de containers qui analysent dès le lancement son lancement si un container est dangereux. Plusieurs fournisseurs proposent de tels firewalls dans leurs services. (22)
+- La protection des containers et la sécurité de l'environnement d'orchestration est importante. Il nous faudra avoir recours à des firewalls. Les firewalls de base ne sont pas efficace lorsque l'on parle de containers. En effet, ces derniers sont trop rapide dans leur déploiement et arrêt pour être efficacement surveillés par des firewalls basiques. Il faudra compter sur des firewalls de containers qui analysent dès le lancement son lancement si un container est dangereux. Plusieurs fournisseurs proposent de tels firewalls dans leurs services. La publication de port est une option de sécurité mais n'est pas assez importante pour éviter tout risques. (22)
 
 ## Hébergement du réseau : (26)  (27)
 Héberger les ressources chez un fournisseur et y accéder par des connections. La qualité d'hébergement dépendra des services fournis par le fournisseur mais ce dernier doit posséder ces points capitales. 
@@ -75,7 +71,12 @@ Il faut pouvoir installer des firewalls sur le réseau pour sécuriser ses diff�
 L'hébergement cloud peut prendre en charge les bases de données sql. Indispensable pour le web et mail.
 
 ## Acces : (19)
-On peut se connecter aux conteneurs via un serveur VNC ou une connexion ssh (demande a chaque fois un login ssh et ouvrir le port sur le firewall). Une autre alternative serait d'utiliser portainer sur un serveur Docker (interface utilisateur qui permet de gérer notre hôte Docker ou notre cluster Swarm). Possibilité d’obtenir adresse ip interne du container via ipconfig ou dig. L’hôte peut toujours communiquer avec lui via son interface.
+On peut se connecter aux conteneurs via un serveur VNC ou une connexion ssh (demande a chaque fois un login ssh et ouvrir le port sur le firewall). 
+Dans la plupart des cas, les fournisseurs de Cloud tels que AWS, Azure et Google Cloud Platform fournissent un accès à distance à leurs instances de serveurs via SSH. Il est généralement possible de se connecter à un serveur dans le Cloud en utilisant une clé SSH, qui est stockée dans le système de gestion des clés de l'utilisateur.
+
+Une fois que l'on a accès à un serveur via SSH, on peut utiliser des outils de gestion tels que Ansible, Chef ou Puppet pour gérer la configuration, la mise à jour et le déploiement des applications sur le serveur.
+
+Une autre alternative serait d'utiliser portainer sur un serveur Docker (interface utilisateur qui permet de gérer notre hôte Docker ou notre cluster Swarm). Possibilité d’obtenir adresse ip interne du container via ipconfig ou dig. L’hôte peut toujours communiquer avec lui via son interface.
 
 ## Mise en œuvre : (18)
 Utilisation de Dockerfile pour construire nos services en allant chercher des images dans la bibliothèque Docker.
