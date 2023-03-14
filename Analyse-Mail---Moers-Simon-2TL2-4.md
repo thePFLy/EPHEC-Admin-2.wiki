@@ -15,7 +15,12 @@ L'entreprise souhaite avoir un serveur mail et disposer de trois types d'adresse
 # Agencement du service mail dans l'infrastructure
 Le service mail de Woodytoys sera agencé de manière a ce que en plus des employés, les utilisateurs externes aient accès à celui-ci. C'est pourquoi il sera dans la DMZ au côté du DNS et service web.
 La DMZ sera quant à elle protégée par un firewall pour empêcher le trafic/mail indésirable d'accéder à d'autres parties du réseau ainsi que la gestion de spams et protection contre les attaques bruteforce. 
-La base de donnée sera accessible au service mail afin de transférer les données concernées.
+
+La base de donnée sera accessible au service mail pour différents raisons:
+* La vérification des identifiants des utilisateurs : Lorsqu'un utilisateur va envoyer un e-mail à partir de son compte de messagerie, le serveur mail doit vérifier si les identifiants fournis sont corrects. Pour cela, le serveur mail doit interroger la base de données pour vérifier si l'utilisateur est authentifié.
+* Gestion des boîtes : Les boîtes aux lettres sont généralement stockées dans une base de données. Le serveur de messagerie doit accéder à la base de données pour lire ou écrire des messages dans la boîte aux lettres.
+* Filtrage de spam : Les serveurs de messagerie utilisent souvent des filtres de spam pour bloquer les messages indésirables. Les filtres de spam peuvent utiliser des listes noires et des listes blanches pour déterminer quels messages sont autorisés ou bloqués. Ces listes seraient stocké dans la base de données.
+
 Les ports utilisés par le service mail sont les ports 25 et 587 pour SMTP, le port 143 pour IMAP et finalement l'utilisation du port 465 SSL qui permet d'assurer que les informations sensibles telles que les noms d'utilisateur, les mots de passe et les messages électroniques sont chiffrées et protégées contre les interceptions malveillantes
 
 # Identification et comparaison des solutions possibles
