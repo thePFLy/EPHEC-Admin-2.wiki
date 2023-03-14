@@ -79,6 +79,8 @@ Protection DoS|oui|non|oui|non|oui|oui|
 Restriction par IP|oui|oui|oui|oui|oui|oui|
 Anti spam|oui|oui|oui|oui|oui|non|
 
+Dovecot ne possède pas d'anti-spam intégré mais est souvent utilisé en conjonction avec d'autres logiciels pour gérer le courrier électronique, tels que Postfix, qui peuvent fournir des fonctionnalités anti-spam. Donc ici ça n'est pas un problème
+
 
 # Choix, descriptif précis et justification de la solution
 ## Choix pour l'entreprise
