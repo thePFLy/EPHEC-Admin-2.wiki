@@ -73,11 +73,11 @@ Comme la sécurité de Woodytoys est une priorité pour l'entreprise, nous allon
 
 |Critère de sécurité|Postfix|Sendmail|Exim|Haraka|Microsoft Exchange Server|Dovecot|
 |---|---|---|---|---|---|---|
-Certificats SSL/TLS|
-Protection contre les attaques par force brute|
-Protection DoS|
-Restriction par IP|
-Anti spam|
+Certificats SSL/TLS|oui|oui|oui|oui|oui|oui|
+Protection contre les attaques par force brute|oui|non|oui|non|oui|oui|
+Protection DoS|oui|non|oui|non|oui|oui|
+Restriction par IP|oui|oui|oui|oui|oui|oui|
+Anti spam|oui|oui|oui|oui|oui|non|
 
 
 # Choix, descriptif précis et justification de la solution
