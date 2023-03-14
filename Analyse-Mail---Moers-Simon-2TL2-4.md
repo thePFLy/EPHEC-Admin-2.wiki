@@ -88,34 +88,34 @@ La consommation d'énergie est un atout de Dovecot et notre client apprécie cel
 C'est pourquoi notre choix s'est orienté vers ces 2 services fiables.
 
 ### Sources
-1. * [listes des services mails](https://en.wikipedia.org/wiki/List_of_mail_server_software)
-2. * [Postfix](https://www.formatux.fr/formatux-services/module-070-postfix/index.html)
-   * [Postfix ubuntu doc](https://doc.ubuntu-fr.org/postfix) 
-   * [Postfix wiki](https://fr.wikipedia.org/wiki/Postfix)
-   * [Postfix avantages/désavantages (1)](https://ciksiti.com/fr/chapters/3976-postfix-vs-sendmail--linux-hint)
-   * [Postfix avantages/désavantages (2)](https://www.liquidweb.com/kb/exim-vs-postfix/)
-   * [Postfix avantages/désavantages (3)](https://www.plesk.com/blog/various/postfix-vs-sendmail-vs-exim/)
-   * [Entreprise utilisant Postfix](https://stackshare.io/postfix)
-   * [Postfix gestion file d'attente](https://www.unixmail.fr/informatique/postfix-demon-gestion-file-attente/)
-   * [Postfix performance](https://postfix.traduc.org/index.php/TUNING_README.html)
-   * [Récuperation en cas d'erreurs](https://www.postfix.org/postconf.5.html)
-   * [Postfix sécuritée](https://stackoverflow.com/questions/67027627/why-postfix-more-secure-than-sendmail)
-3. * [Sendmail wiki](https://fr.wikipedia.org/wiki/Sendmail)
-   * [Sendmail oracle](https://docs.oracle.com/cd/E56338_01/html/E53879/mailrefer-46.html).
-   * [Sendmail avantages/désavantages (1)](https://ciksiti.com/fr/chapters/3976-postfix-vs-sendmail--linux-hint)
-   * [Sendmail avantages/désavantages (2)](https://www.plesk.com/blog/various/postfix-vs-sendmail-vs-exim/)
-   * [Benefits of Sendmail](https://www.proofpoint.com/us/threat-reference/sendmail)
-4. * [Exim wiki](https://fr.wikipedia.org/wiki/Exim)
-   * [Exim](https://www.exim.org/index.html)
-   * [Exim avantages/désavantages (1)](https://www.liquidweb.com/kb/exim-vs-postfix/)
-   * [Exim avantages/désavantages (2)](https://www.plesk.com/blog/various/postfix-vs-sendmail-vs-exim/)
-5. * [Haraka](https://fr.wikipedia.org/wiki/Haraka)
-6. * [Microsoft Exchange Server](https://www.microsoft.com/fr-be/microsoft-365/exchange/email)
-   * [Microsoft Exchange Server wiki](https://fr.wikipedia.org/wiki/Microsoft_Exchange_Server)
-   * [Microsoft Exchange Server avantages/désavantages](https://exchange-server-guide.blogspot.com/2016/05/advantages-and-disadvantages-of-exchange-server.html)
-7. * [Dovecot wiki](https://fr.wikipedia.org/wiki/Dovecot)
-   * [Dovecot doc](https://doc.dovecot.org/admin_manual/submission_server/)
-   * [Dovecot avantages/désavantages](https://www.liveagent.fr/integrations/dovecot/)
+1. * Wikipedia, [listes des services mails](https://en.wikipedia.org/wiki/List_of_mail_server_software), 18 février 2023, consulté le 14/03/2023
+2. * Nicolas Kovacs, [Serveur de messagerie Postfix](https://www.formatux.fr/formatux-services/module-070-postfix/index.html), consulté le 14/03/2023
+   * Moths-art, [Postfix : agent de transfert de courriel](https://doc.ubuntu-fr.org/postfix), 11 novembre 2022, consulté le 14/03/2023
+   * Wikipedia, [Postfix wiki](https://fr.wikipedia.org/wiki/Postfix), 22 avril 2022, consulté le 14/03/2023
+   * Ciksiti, [Postfix vs. Sendmail – Indice Linux](https://ciksiti.com/fr/chapters/3976-postfix-vs-sendmail--linux-hint), 31 juillet 2021, consulté le 14/03/2023
+   * Lucia Sims, [Exim vs Postfix: A Comparison](https://www.liquidweb.com/kb/exim-vs-postfix/), 21 septembre 2021, consulté le 14/03/2023
+   * Elvis Plesky ,[postfix-vs-sendmail-vs-exim](https://www.plesk.com/blog/various/postfix-vs-sendmail-vs-exim/), 25 juin 2021, consulté le 12/03/2023
+   * Stackshare,[Who uses Postfix?](https://stackshare.io/postfix),consulté le 12/03/2023
+   * Zilkos, [Postfix gestion file d'attente](https://www.unixmail.fr/informatique/postfix-demon-gestion-file-attente/), 31 aout 2014, consulté le 14/03/2023
+   * Postfix.org - Xavier Guimard [Optimisation des performances de Postfix](https://postfix.traduc.org/index.php/TUNING_README.html), consulté le 14/03/2023
+   * Postfix.org , [Récuperation en cas d'erreurs](https://www.postfix.org/postconf.5.html), consulté le 14/03/2023
+   * AssazziN, [Postfix sécuritée](https://stackoverflow.com/questions/67027627/why-postfix-more-secure-than-sendmail), 10 avril 2021, consulté le 14/03/2023
+3. * Wikipedia, [Sendmail](https://fr.wikipedia.org/wiki/Sendmail), 01 janvier 2022, consulté le 12/03/2023
+   * Oracle ,[Gestion des services sendmail](https://docs.oracle.com/cd/E56338_01/html/E53879/mailrefer-46.html), juillet 2014,consulté le 14/03/2023
+   * Ciksiti, [Postfix vs. Sendmail](https://ciksiti.com/fr/chapters/3976-postfix-vs-sendmail--linux-hint), 31 juillet 2021,consulté le 14/03/2023
+   * Elvis Plesky, [Sendmail avantages/désavantages (2)](https://www.plesk.com/blog/various/postfix-vs-sendmail-vs-exim/), 21 juin 2021, consulté le 14/03/2023
+   * Proofpoint, [Benefits of Sendmail](https://www.proofpoint.com/us/threat-reference/sendmail), 21 mars 2022, consulté le 14/03/2023
+4. * Wikipedia, [Exim](https://fr.wikipedia.org/wiki/Exim), 9 avril 2022, consulté le 12/03/2023
+   * Exim org, [Exim](https://www.exim.org/index.html), consulté le 14/03/2023
+   * Lucia Sims, [Exim vs Postfix](https://www.liquidweb.com/kb/exim-vs-postfix/), 27 septembre 2021, consulté le 14/03/2023
+   * Elvis Plesky, [Exim avantages/désavantages (2)](https://www.plesk.com/blog/various/postfix-vs-sendmail-vs-exim/), 25 juin 2021, consulté le 14/03/2023
+5. * Wikipedia, [Haraka](https://fr.wikipedia.org/wiki/Haraka),24 juillet 2018, consulté le 14/03/2023
+6. * Microsoft, [Microsoft Exchange Server](https://www.microsoft.com/fr-be/microsoft-365/exchange/email)consulté le 14/03/2023
+   * Wikipedia, [Microsoft Exchange Server wiki](https://fr.wikipedia.org/wiki/Microsoft_Exchange_Server), 20 novembre 2022, consulté le 14/03/2023
+   * Expert exchange ,[Top 4 Advantages and Disadvantages of Microsoft Exchange Server](https://exchange-server-guide.blogspot.com/2016/05/advantages-and-disadvantages-of-exchange-server.html), 15 mai 2016, consulté le 14/03/2023
+7. * Wikipedia, [Dovecot](https://fr.wikipedia.org/wiki/Dovecot), 26 janvier 2021, consulté le 14/03/2023
+   * Dovecot, [Dovecot doc](https://doc.dovecot.org/admin_manual/submission_server/), consulté le 14/03/2023
+   * Live agent, [Dovecot avantages/désavantages](https://www.liveagent.fr/integrations/dovecot/), consulté le 14/03/2023
    * [Dovecot avantages/désavantages](https://stackshare.io/dovecot)
    * [Dovecot avantages/désavantages](https://www.liveagent.com/integrations/dovecot/)
 8. * Chatgtp a été utile pour les services peu documentés tel que Haraka. Aussi utile pour les informations liés au développement durable de chaques services.
