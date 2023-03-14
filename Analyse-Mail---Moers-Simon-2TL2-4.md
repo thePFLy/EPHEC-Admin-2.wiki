@@ -89,6 +89,7 @@ De plus, Postfix est compatible avec le MDA que nous avons choisit.
 
 En ce qui concerne la solution pour le MDA, Dovecot apparaît comme la solution la plus adaptée en raison de ses nombreux avantages. Cette solution est continuellement mise à jour et est l'une des plus récentes sur le marché. Bien que la documentation soit la plupart du temps en anglais, de nombreux articles/tutoriel sont disponibles. Dovecot est en plus considéré comme l'un des serveurs IMAP/POP3 le plus performant tout en étant relativement léger. De plus, il a été également conçu avec pour premier but la sécurité ce qui nous garanti une sécuritée élevée, la sécurité est un point important pour notre client qui possède une entreprise. Dovecot est considéré comme relativement éco-énergétique car il a été conçu pour être léger et pour fonctionner avec une faible consommation de ressources.
 La consommation d'énergie est un atout de Dovecot et notre client apprécie cela, c'est aussi pourquoi Dovecot reste pour nous la solution la plus appropriée.
+De plus, les comptes utilisateurs et les boîtes mail peuvent être gérés à l'aide de bases de données et d'outils de gestion de serveur de messagerie dans un réseau d'entreprise utilisant Postfix et Dovecot.
 
 C'est pourquoi notre choix s'est orienté vers ces 2 services fiables.
 
