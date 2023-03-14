@@ -144,26 +144,35 @@ Leurs nouveaux serveurs sont basés sur les technologies écoénergétiques les 
 ## Spécifications fournisseurs :
 
 ### Caractéristiques principales :
-- Azure Container Service : basé sur Kubernetes, prend en charge les conteneurs Linux et Windows, propose une intégration avec Visual Studio et une gestion de cluster simplifiée.
-- Amazon EC2 Container Service : basé sur Docker, prend en charge les conteneurs Linux et Windows, propose une intégration avec d'autres services AWS et une gestion de cluster avancée.
-- Google Container Engine : basé sur Kubernetes, prend en charge les conteneurs Linux et Windows, propose une intégration avec d'autres services Google Cloud et une gestion de cluster avancée.
+- Azure Container Service : basé sur Kubernetes, prend en charge les conteneurs Linux et Windows Propose une intégration avec Visual Studio et une gestion de cluster simplifiée.
+- Amazon EC2 Container Service : basé sur Docker, prend en charge les conteneurs Linux et Windows. Propose une intégration avec d'autres services AWS et une gestion de cluster avancée.
+- Google Container Engine : basé sur Kubernetes, prend en charge les conteneurs Linux et Windows. Propose une intégration avec d'autres services Google Cloud et une gestion de cluster avancée.
+- IONOS Container Cluster :  basé sur Kubernetes, prend en charge les conteneurs Docker. Propose une infrastructure cloud robuste et hautement disponible. Offre une gestion de cluster automatisée pour simplifier la gestion des ressources.
 
 ### Performance :
 - Azure Container Service : offre des performances stables et rapides grâce à l'utilisation de machines virtuelles de haute qualité.
 - Amazon EC2 Container Service : offre des performances élevées grâce à une infrastructure cloud solide et à une gestion de cluster avancée.
 - Google Container Engine : offre des performances élevées grâce à une infrastructure cloud solide et à une gestion de cluster avancée.
+- IONOS Container Cluster : offre des performances élevées grâce à une infrastructure cloud solide et à une gestion de cluster automatisée.
 
 ### Sécurité :
 - Azure Container Service : offre une sécurité renforcée grâce à l'utilisation de machines virtuelles protégées et d'une gestion de cluster sécurisée.
 - Amazon EC2 Container Service : offre une sécurité renforcée grâce à l'utilisation d'une infrastructure cloud sécurisée et d'une gestion de cluster avancée.
 - Google Container Engine : offre une sécurité renforcée grâce à l'utilisation d'une infrastructure cloud sécurisée et d'une gestion de cluster avancée.
+- IONOS Container Cluster : offre une sécurité renforcée grâce à une infrastructure cloud sécurisée et à des fonctionnalités de sécurité avancées telles que le réseau privé virtuel (VPN).
 
 ### Intégration :
 - Azure Container Service : offre une intégration complète avec les outils de développement de Microsoft et les autres services cloud Azure.
 - Amazon EC2 Container Service : offre une intégration complète avec les autres services AWS et les outils de développement de Docker.
 - Google Container Engine : offre une intégration complète avec les autres services Google Cloud et les outils de développement de Kubernetes.
+- IONOS Container Cluster : offre une intégration complète avec les autres services IONOS, y compris l'API Cloud, l'API Object Storage et l'API Load Balancer.
+
+
 
 ## Résumé comparatif des fournisseurs : (1)
+
+En conclusion, Azure Container Service, Amazon EC2 Container Service, Google Container Engine et IONOS Container Cluster sont tous des services de qualité pour la gestion et le déploiement de conteneurs. Le choix final dépendra des besoins et des préférences en termes de performance, coût, sécurité, intégration et facilité d'utilisation.
+
 ![comparaison cloud2](https://user-images.githubusercontent.com/71373002/223097325-f034622c-9532-464b-93b9-38446c639b34.png)
 ![comparaison cloud](https://user-images.githubusercontent.com/71373002/223097498-33595bc1-f1c4-4ae5-980f-8eb5d9840e0f.png)
 
