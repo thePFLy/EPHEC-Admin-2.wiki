@@ -73,11 +73,12 @@ Comme la sécurité de Woodytoys est une priorité pour l'entreprise, nous allon
 
 |Critère de sécurité|Postfix|Sendmail|Exim|Haraka|Microsoft Exchange Server|Dovecot|
 |---|---|---|---|---|---|---|
-Certificats SSL/TLS|oui|oui|oui|oui|oui|oui|
-Protection contre les attaques par force brute|oui|non|oui|non|oui|oui|
-Protection DoS|oui|non|oui|non|oui|oui|
-Restriction par IP|oui|oui|oui|oui|oui|oui|
-Anti spam|oui|oui|oui|oui|oui|non|
+Certificats SSL/TLS|:white_check_mark:|:white_check_mark:|:white_check_mark:|:white_check_mark:|:white_check_mark:|:white_check_mark:|
+Protection contre les attaques par force brute|:white_check_mark:|:x:|:white_check_mark:|:x:|:white_check_mark:|:white_check_mark:|
+Protection DoS|:white_check_mark:|:x:|:white_check_mark:|:x:|:white_check_mark:|:white_check_mark:|
+Restriction par IP|:white_check_mark:|:white_check_mark:|:white_check_mark:|:white_check_mark:|:white_check_mark:|:white_check_mark:|
+Anti spam|:white_check_mark:|:white_check_mark:|:white_check_mark:|:white_check_mark:|:white_check_mark:|:x:|
+
 
 Dovecot ne possède pas d'anti-spam intégré mais est souvent utilisé en conjonction avec d'autres logiciels pour gérer le courrier électronique, tels que Postfix, qui peuvent fournir des fonctionnalités anti-spam. Donc ici ça n'est pas un problème
 
