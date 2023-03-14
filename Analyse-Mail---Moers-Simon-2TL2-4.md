@@ -96,7 +96,7 @@ C'est pourquoi notre choix s'est orienté vers ces 2 services fiables.
 - [ ] Disposer d'un service DNS fonctionnel
 - [ ] Ajouter un enregistrement MX pour le domaine dans la configuration du serveur DNS.
 - [ ] Créer un conteneur pour Postfix et le configurer en tant que serveur SMTP pour le chiffrement. 
-- [ ] Installer Dovecot dans un autre conteneur et le configurer en tant que serveur POP3 et IMAP, ou POP3S et IMAPS pour le chiffrement.
+- [ ] Installer Dovecot dans un autre conteneur et le configurer en tant que serveur POP3 et IMAP pour le chiffrement.
 - [ ] S'assurer la connexion entre les services et la base de donné
 - [ ] Attribuez une adresse mail à chaque employé et gérer les adresses [contact@woodytoys.be](mailto:contact@woodytoys.be) et [b2b@woodytoys.be](mailto:b2b@woodytoys.be).
 - [ ] Vérifiez que les e-mails peuvent être consultés à la fois depuis l'intérieur et l'extérieur de l'entreprise.
