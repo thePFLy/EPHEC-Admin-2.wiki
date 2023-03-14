@@ -91,6 +91,9 @@ De plus, les comptes utilisateurs et les boîtes mail peuvent être gérés à l
 
 C'est pourquoi notre choix s'est orienté vers ces 2 services fiables.
 
+# Étapes de configuration
+
+
 ### Sources
 1. * Wikipedia, [listes des services mails](https://en.wikipedia.org/wiki/List_of_mail_server_software), 18 février 2023, consulté le 14/03/2023
 2. * Nicolas Kovacs, [Serveur de messagerie Postfix](https://www.formatux.fr/formatux-services/module-070-postfix/index.html), consulté le 14/03/2023
