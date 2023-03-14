@@ -180,6 +180,8 @@ Beaucoup de fournisseurs différents proposent des services VPS. Par exemple, Az
 
 En conclusion, Azure Container Service, Amazon EC2 Container Service, Google Container Engine et IONOS Container Cluster sont tous des services de qualité pour la gestion et le déploiement de conteneurs. Le choix final dépendra des besoins et des préférences en termes de performance, coût, sécurité, intégration et facilité d'utilisation.
 
+VPS est une solution de stockage de conteneurs rentable et pratique pour les utilisateurs qui souhaitent stocker et exécuter des applications dans des conteneurs de manière autonome. Mais comme expliqué dans les choix architecturaux, Etant une solution plus complexe, Il serait difficile de laisser Woodytoys se charger de la gestion des serveurs.
+
 ![comparaison cloud2](https://user-images.githubusercontent.com/71373002/223097325-f034622c-9532-464b-93b9-38446c639b34.png)
 ![comparaison cloud](https://user-images.githubusercontent.com/71373002/223097498-33595bc1-f1c4-4ae5-980f-8eb5d9840e0f.png)
 
