@@ -116,6 +116,5 @@ C'est pourquoi notre choix s'est orienté vers ces 2 services fiables.
 7. * Wikipedia, [Dovecot](https://fr.wikipedia.org/wiki/Dovecot), 26 janvier 2021, consulté le 14/03/2023
    * Dovecot, [Dovecot doc](https://doc.dovecot.org/admin_manual/submission_server/), consulté le 14/03/2023
    * Live agent, [Dovecot avantages/désavantages](https://www.liveagent.fr/integrations/dovecot/), consulté le 14/03/2023
-   * [Dovecot avantages/désavantages](https://stackshare.io/dovecot)
-   * [Dovecot avantages/désavantages](https://www.liveagent.com/integrations/dovecot/)
+   * stackshare, [Dovecot Alternatives & Comparisons](https://stackshare.io/dovecot), consulté le 14/03/2023
 8. * Chatgtp a été utile pour les services peu documentés tel que Haraka. Aussi utile pour les informations liés au développement durable de chaques services.
