@@ -141,31 +141,38 @@ IONOS s'engage à protéger l'environnement en étant un hébergement web éco-r
 Afin de réduire leurs émissions de CO2, ils n'utilisent que de l'énergie verte.
 Leurs nouveaux serveurs sont basés sur les technologies écoénergétiques les plus modernes, puis recyclés ou valorisés en fin de vie grâce à la mise en place d’une pratique d’élimination des déchets appropriée.
 
-## Spécifications fournisseurs :
+### VPS : 
+Beaucoup de fournisseurs différents proposent des services VPS. Par exemple, Azure est l'un d'entre eux et il a été démontré que Microsoft fait attention à l'écologie. Si nous choisissons la formule VPS, nous nous dirigerons chez un fournisseur analysé plus haut.
+
+## Spécifications techniques :
 
 ### Caractéristiques principales :
 - Azure Container Service : basé sur Kubernetes, prend en charge les conteneurs Linux et Windows Propose une intégration avec Visual Studio et une gestion de cluster simplifiée.
 - Amazon EC2 Container Service : basé sur Docker, prend en charge les conteneurs Linux et Windows. Propose une intégration avec d'autres services AWS et une gestion de cluster avancée.
 - Google Container Engine : basé sur Kubernetes, prend en charge les conteneurs Linux et Windows. Propose une intégration avec d'autres services Google Cloud et une gestion de cluster avancée.
 - IONOS Container Cluster :  basé sur Kubernetes, prend en charge les conteneurs Docker. Propose une infrastructure cloud robuste et hautement disponible. Offre une gestion de cluster automatisée pour simplifier la gestion des ressources.
+- VPS :  Offre un accès root à l'utilisateur pour une configuration complète et une gestion autonome du serveur. Propose une infrastructure cloud solide et fiable. Prend en charge les conteneurs Docker pour stocker et exécuter des applications.
 
 ### Performance :
 - Azure Container Service : offre des performances stables et rapides grâce à l'utilisation de machines virtuelles de haute qualité.
 - Amazon EC2 Container Service : offre des performances élevées grâce à une infrastructure cloud solide et à une gestion de cluster avancée.
 - Google Container Engine : offre des performances élevées grâce à une infrastructure cloud solide et à une gestion de cluster avancée.
 - IONOS Container Cluster : offre des performances élevées grâce à une infrastructure cloud solide et à une gestion de cluster automatisée.
+- VPS :  offre des performances élevées grâce à des ressources dédiées telles que le processeur, la mémoire et le stockage SSD.
 
 ### Sécurité :
 - Azure Container Service : offre une sécurité renforcée grâce à l'utilisation de machines virtuelles protégées et d'une gestion de cluster sécurisée.
 - Amazon EC2 Container Service : offre une sécurité renforcée grâce à l'utilisation d'une infrastructure cloud sécurisée et d'une gestion de cluster avancée.
 - Google Container Engine : offre une sécurité renforcée grâce à l'utilisation d'une infrastructure cloud sécurisée et d'une gestion de cluster avancée.
 - IONOS Container Cluster : offre une sécurité renforcée grâce à une infrastructure cloud sécurisée et à des fonctionnalités de sécurité avancées telles que le réseau privé virtuel (VPN).
+- VPS :  offre une sécurité renforcée grâce à des fonctionnalités de sécurité avancées telles que la protection DDoS, la sauvegarde automatique et la surveillance de la sécurité.
 
 ### Intégration :
 - Azure Container Service : offre une intégration complète avec les outils de développement de Microsoft et les autres services cloud Azure.
 - Amazon EC2 Container Service : offre une intégration complète avec les autres services AWS et les outils de développement de Docker.
 - Google Container Engine : offre une intégration complète avec les autres services Google Cloud et les outils de développement de Kubernetes.
 - IONOS Container Cluster : offre une intégration complète avec les autres services IONOS, y compris l'API Cloud, l'API Object Storage et l'API Load Balancer.
+- VPS :  offre une intégration complète avec d'autres services cloud, tels que les services de stockage en ligne, les services de gestion de bases de données et les services de mise en réseau.
 
 
 
