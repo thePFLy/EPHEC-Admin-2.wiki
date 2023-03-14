@@ -140,19 +140,27 @@ IONOS s'engage à protéger l'environnement en étant un hébergement web éco-r
 Afin de réduire leurs émissions de CO2, ils n'utilisent que de l'énergie verte.
 Leurs nouveaux serveurs sont basés sur les technologies écoénergétiques les plus modernes, puis recyclés ou valorisés en fin de vie grâce à la mise en place d’une pratique d’élimination des déchets appropriée.
 
-## Performances :
+## Spécifications fournisseurs :
 
-### IONOS Container Cluster : 
-Cluster as a service, ne prend en charge que les conteneurs Docker. Gestion des clusters via IONOS Cloud Panel. Réseautage basé sur Kubernetes. Les utilisateurs ne paient que pour la mise à disposition des nœuds du cluster et pour les ressources utilisées. Possibilités d’utiliser des conteneurs dans des environnements cloud privés, publics et hybrides. Portabilité élevée grâce à l’utilisation de solutions standards (Docker, Kubernetes). Large gamme de solutions tierces préinstallés. Seul défaut, pas de support logiciel pour Kubectl et Kubernetes. (1)
+### Caractéristiques principales :
+- Azure Container Service : basé sur Kubernetes, prend en charge les conteneurs Linux et Windows, propose une intégration avec Visual Studio et une gestion de cluster simplifiée.
+- Amazon EC2 Container Service : basé sur Docker, prend en charge les conteneurs Linux et Windows, propose une intégration avec d'autres services AWS et une gestion de cluster avancée.
+- Google Container Engine : basé sur Kubernetes, prend en charge les conteneurs Linux et Windows, propose une intégration avec d'autres services Google Cloud et une gestion de cluster avancée.
 
-### Amazon EC2 Container Services (ECS) :
- Outils d’orchestrations propriétaires. Gestion des conteneurs via ECS-GUI et CLI. Format Docker-Container. La superposition du réseau n’est pas prise en charge. Systèmes de stockage externes avec Docker-Volume-Support. Service gratuit, les utilisateurs paient pour les ressources de la plateforme Cloud. Déploiement limité aux instances AmazonEC2 et outils open source courants comme Kubernetes ne sont pas pris en charge. (1)
+### Performance :
+- Azure Container Service : offre des performances stables et rapides grâce à l'utilisation de machines virtuelles de haute qualité.
+- Amazon EC2 Container Service : offre des performances élevées grâce à une infrastructure cloud solide et à une gestion de cluster avancée.
+- Google Container Engine : offre des performances élevées grâce à une infrastructure cloud solide et à une gestion de cluster avancée.
 
-### Google Container Engine : 
-orchestration pas Kubernetes. Cluster-Management via Google Cloud et Container-Management via Kubernetes UI. Networking sur base de Kubernetes. Format Docker-Container. Plusieurs tarifications en fonction de l’usage, clusters standards jusqu’à 5 nœuds gratuit. Intégration complète avec plusieurs outils Google. Possibilité de déploiement de conteneurs sur Cloud hybride et multi-cloud. Peut devenir chère si on utilise plus de 6 nœuds. (1)
+### Sécurité :
+- Azure Container Service : offre une sécurité renforcée grâce à l'utilisation de machines virtuelles protégées et d'une gestion de cluster sécurisée.
+- Amazon EC2 Container Service : offre une sécurité renforcée grâce à l'utilisation d'une infrastructure cloud sécurisée et d'une gestion de cluster avancée.
+- Google Container Engine : offre une sécurité renforcée grâce à l'utilisation d'une infrastructure cloud sécurisée et d'une gestion de cluster avancée.
 
-### Microsoft Azure Container Service (ACS) :
- Pour l’orchestration, on peut utiliser l’open source de notre choix comme Mésosphère DC/OS ou Docker Swarm. Gestion des clusters via Azure Portal er gestion des conteneurs via interface native de l’orchestrateur sélectionné. Format Conteneurs Docker. Réseau superposé via libnetwork et modèle de réseau d conteneurs. Utilisation gratuite, les seuls couts viennent de l’utilisation des ressources. ACS est entièrement intégré à la plateforme de Cloud Computing Azure. ACS compatible avec tous les outils d’orchestration standard. Exploitation des conteneurs sur des environnements Cloud hybrides. (1)
+### Intégration :
+- Azure Container Service : offre une intégration complète avec les outils de développement de Microsoft et les autres services cloud Azure.
+- Amazon EC2 Container Service : offre une intégration complète avec les autres services AWS et les outils de développement de Docker.
+- Google Container Engine : offre une intégration complète avec les autres services Google Cloud et les outils de développement de Kubernetes.
 
 ## Résumé comparatif des fournisseurs : (1)
 ![comparaison cloud2](https://user-images.githubusercontent.com/71373002/223097325-f034622c-9532-464b-93b9-38446c639b34.png)
