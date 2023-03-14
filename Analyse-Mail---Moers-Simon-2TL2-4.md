@@ -53,23 +53,32 @@ Le service doit être fiable et garantir une disponibilité élevée pour évite
 2. Sécurité des données Fonctionnalités additionnelles (filtrage anti-spam, etc.):
 Le service doit offrir un niveau de sécurité élevé pour protéger les données confidentielles de l'entreprise et de ses clients.
 3. Coûts: impact significatif sur le budget de l'entreprise. Si le coût du service est élevé, cela peut réduire la marge bénéficiaire de l'entreprise et affecter sa rentabilité.
-4. Développement durable: Le service doit être conforme aux critères de développement durable de l'entreprise, tels que l'utilisation d'énergie verte et les pratiques de recyclage pour réduire l'impact environnemental.
-5. Facilité d'administration: Permettrait de gagner du temps et de l'efficacité dans la gestion du service.
+4. Facilité d'administration: Permettrait de gagner du temps et de l'efficacité dans la gestion du service.
 Pour Woodytoys, une administration facile et intuitive permet de réduire les coûts liés à la formation et à l'emploi de personnel qualifié pour gérer le service de messagerie. Cela permet également d'optimiser le temps des administrateurs, qui peuvent ainsi se concentrer sur d'autres tâches importantes pour l'entreprise.
 
 |Critères de sélection|Postfix|Sendmail|Exim|
 |---|---|---|---|
 |Fiabilité et rapidité de transmission|Selon les statistiques de W3Techs en février 2023, Postfix est utilisé comme serveur de messagerie par 32,6% des sites web dans le monde. Cela en fait le deuxième serveur de messagerie le plus utilisé après Microsoft Exchange. De plus, dans une enquête réalisée par la société de recherche de marché IDC en 2020, Postfix a été classé comme l'un des trois serveurs de messagerie les plus utilisés par les grandes entreprises dans le monde. Sa configuration par défaut est conçue pour minimiser les risques d'interruption de service. Postfix possède aussi une gestion de la file d'attente² de messagerie et son support intégré de la compression de messages ce qui lui permet d'être rapide et efficace.|Sendmail a été développé à l'origine en 1982, ce qui en fait l'un des serveurs de messagerie les plus anciens et les plus établis. Il est également encore pris en charge par de nombreuses distributions Linux et Unix populaires, ce qui témoigne de sa stabilité et de sa fiabilité à long terme, offrant une grande stabilité et une gestion efficace des erreurs³|Selon de nouveau les statistiques de W3Techs en février 2023, Exim est utilisé comme serveur de messagerie par 12,5% des sites web dans le monde, ce qui en fait le troisième serveur de messagerie le plus utilisé après Postfix et Microsoft Exchange. De nombreux utilisateurs et administrateurs système ont rapporté leur expérience positive avec Exim en termes de fiabilité, de stabilité et de récupération automatique en cas de panne ou d'erreur, ainsi que de performances élevées en termes de vitesse de traitement et de délivrance des messages.|
-|Sécurité des données|Offre des fonctionnalités de sécurité solides, telles que la prise en charge des protocoles SSL/TLS et la possibilité de configurer des restrictions d'accès en fonction de l'IP ou du user.²|possède des mécanismes de sécurité intégrés pour protéger contre les attaques de sécurité.³|Possibilité de configuration de filtres anti-spam mais sécurité tout de même assez faible
 |Cout|Solution open-source gratuite, ce qui la rend très abordable pour les petites et moyennes entreprises.|tout comme postfix, open source gratuit|Logiciel libre et gratuit, pas de coûts de licence.⁴|
 |Facilité d'administration|Documentation complète et configuration par défaut raisonnable/assez simple, ce qui facilite la gestion et la configuration.²|Difficile à administrer et à configurer. Cependant, avec une configuration appropriée, il peut être configuré pour fonctionner de manière efficace et fiable. Nécessite des connaissances approfondies³|Documentation complète et beaucoups d'outils d'administration.configuration peut être complexe pour les personnes peu expérimentées.⁴|
 
 |Critères de sélection|Haraka⁸|Microsoft Exchange Server|Dovecot|
 |---|---|---|---|
 |Fiabilité et rapidité de transmission|Haraka est conçu pour être rapide mais les données sur son utilisation sont limitées| Dans un rapport publié en 2020, Microsoft a déclaré que la disponibilité moyenne de Microsoft Exchange Server était de 99,95% pour les clients utilisant Exchange Online, qui est la version cloud de la solution. Ce taux de disponibilité élevé indique que les clients peuvent s'attendre à une très faible probabilité d'interruption de service. Il utilise une technologie de clustering pour la haute disponibilité.⁶| Faible taux de pannes et une haute disponibilité grâce à la réplication des données.⁷|
-|Sécurité des données|validation SPF, DKIM et DMARC, ainsi que la protection contre les attaques de force brute.|Protection contre les virus, les spams et les attaques de phishing, ainsi que la protection des données avec le chiffrement et les droits d'accès.⁶|Dispose de l'authentification et la vérification des mots de passe, la protection contre les attaques de force brute et la surveillance des journaux d'erreurs pour détecter les activités suspectes.⁷|
 |Cout|open-source et gratuit, mais peut nécessiter des coûts supplémentaires pour la mise en place et la configuration.|Produit commercial et nécessite une licence payante. Le coût peut varier en fonction de la version choisie et du nombre d'utilisateurs.|Open-source et gratuit|
 |Facilité d'administration|Facilement configurable et personnalisable via des fichiers de configuration.|Mise en place assez complexe mais disposition d'outils d'administrations documentés.⁶|Dovecot est facile à configurer et une grande quantité de documentation est disponible.⁷|
+
+##comparaison de sécuritée
+Comme la sécurité de Woodytoys est une priorité pour l'entreprise, nous allons établir la disponibilité (ou l'absence) de mesures de sécurité pour les différents services.
+
+|Critère de sécurité|Postfix|Sendmail|Exim|Haraka|Microsoft Exchange Server|Dovecot|
+|---|---|---|---|---|---|---|
+Certificats SSL/TLS|
+Protection contre les attaques par force brute|
+Protection DoS|
+Restriction par IP|
+Anti spam|
+
 
 # Choix, descriptif précis et justification de la solution
 ## Choix pour l'entreprise
