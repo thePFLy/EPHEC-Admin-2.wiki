@@ -1,21 +1,30 @@
+## Fonctionnalités :
+L'entreprise souhaite disposer de 3 sites web distincts.
+-1 site de vente en ligne réservé aux revendeurs
+-1 site public présentant ses produits
+-1 site de gestion interne
+
 ## Besoins techniques : 
-Un serveur web avec 3 sites web différents sont nécessaires : 
+Un serveur web pour les 2 sites accessibles en ligne et 1 serveur web pour le site de gestion interne.
 
 ### Site interne (ERP)
 * PHP
 * MySQL
-* réseau local uniquement
+* trusted zone
+* 192.168.10.2
 
 ### Site vitrine
 * Statique (HTML/CSS)
+* DMZ
 * url : "www.woodytoys.be"
 
 ### Site de vente (B2B)
 * PHP
 * MySQL
+* DMZ
 * url : "b2b.woodytoys.be"
 
--->Détail : 1 seule DB
+Et enfin, une base de données isolée dans une DMZ et située derrière un pare-feu.
 
 ## Serveurs web possibles : 
 Plusieurs serveurs web existent mais seulement 2 sont majoritairement utilisés : 
