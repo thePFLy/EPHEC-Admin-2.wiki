@@ -43,9 +43,9 @@ Pour déterminer quel service est le plus adapté pour Woodytoys, nous allons no
 |Critères de sélection |Apache| Nginx|
 |---|:-:|:-:|
 |Coût|Serveur web gratuit|Serveur web gratuit|
-|Evolutivité|||
 |Compatible avec les technologies requises|Apache est compatible avec les technologies requises (PHP,Mysql, docker)⁴|Nginx est compatible avec les technologies requises (PHP,Mysql, docker)⁵|
 |Facilité d'administration|||
+|Evolutivité|||
 
 
 |Apache| Accessible gratuitement + open-source sur toutes les plates-formes (Linux, Windows, MacOS et autres)<br>  Beaucoup de fonctionnalités grâce aux nombreux modules<br>  Prise en charge de: HTTP / 2, compression, fichiers statiques et équilibrage de charge<br> Serveur web open-source le plus populaire depuis des années ce qui lui confère une documentation importante<br> Facilement compatible avec Docker et Mysql+PhP(LAMP)|Architecture orientée processus peut entraîner une forte consommation de ressources (donc chargement lent des pages Web et des pannes) et nécessite un module de multitraitement<br> Les fichiers '.htaccess' créent des failles de sécurité s'ils ne sont pas bien configurés<br>  |
