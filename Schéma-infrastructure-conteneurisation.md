@@ -1,5 +1,7 @@
 
-![schéma conteneurisation](https://user-images.githubusercontent.com/71373002/223983563-3aa197c3-f471-4126-8f9d-26c91f1cf294.png)
+![schéma conteneurisation](https://user-images.githubusercontent.com/71373002/225330962-0e38368f-190d-43a5-a892-4f3a592b74b0.png)
+
+
 
 Nous nous sommes basés sur notre schéma d'infrastructure réseau et avons partagé les différents services en fonction de la zone qu'ils occupaient. 
 Ainsi, les services regroupés dans la trusted zone partageront le même réseau et idem pour la DMZ.
