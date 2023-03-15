@@ -29,23 +29,25 @@ Et enfin, une base de données isolée dans une DMZ et située derrière un pare
 ## Identification et comparaison des solutions possibles : 
 1. Apache¹: Apache, ou plus précisément 'Apache HTTP Server', a été créé par 'The Apache Software Foundation' dans le but de maintenir un serveur HTTP open-source pour les systèmes d'exploitations modernes (UNIX, Windows). Il convient donc de fournir un serveur sécurisé, efficace et extensible qui fournit des services HTTP en synchronisation avec les normes HTTP actuelles. Créé en 1995, il est le serveur web le plus populaire depuis avril 1996.
 2. Nginx²: NGINX, ou plus précisément 'NGINX Open Source', est un logiciel libre de serveur Web ainsi qu'un proxy inverse écrit par Igor Sysoev, dont le développement a débuté en 2002 pour les besoins d'un site russe à très fort trafic. Disponible dès le 4 octobre 2004, Nginx a petit à petit gagné en popularité jusqu'à devenir autant populaire qu'Apache.
-3. Cloudflare Server³: Cloudflare Server est un serveur web créé par Cloudflare. Il est actuellement le 3ème serveur web le plus utilisé avec environ 20.2% des usages. C'est le serveur principalement utilisé par les sites avec beaucoup de trafic.
+3. Cloudflare Server³: Cloudflare Server est un serveur web créé par Cloudflare. Il est actuellement le 3ème serveur web le plus utilisé avec environ 20.2% des usages. C'est le serveur principalement utilisé par les sites avec beaucoup de trafic. Mais vu qu'il utilise Nginx comme plate-forme serveur de base, il n'est pas éligible et ne sera pas mentionné dans le reste de l'analyse.
 
 ### Comparatifs : 
 Pour déterminer quel service est le plus adapté pour Woodytoys, nous allons nous baser sur plusieurs critères : 
 1.Coût 
 2.Evolutivité
 3.Compatible avec les technologies requises
+4.Facilité d'administration
 
 
 
-
-
-## Serveurs web possibles : 
-Plusieurs serveurs web existent mais seulement 2 sont majoritairement utilisés : 
-
-||Avantages | Inconvénients|
+|Critères de sélection |Apache| Nginx|
 |---|:-:|:-:|
+|Coût|Serveur web gratuit|Serveur web gratuit|
+|Evolutivité||||
+|Compatible avec les technologies requises||||
+|Facilité d'administration||
+
+
 |Apache| Accessible gratuitement + open-source sur toutes les plates-formes (Linux, Windows, MacOS et autres)<br>  Beaucoup de fonctionnalités grâce aux nombreux modules<br>  Prise en charge de: HTTP / 2, compression, fichiers statiques et équilibrage de charge<br> Serveur web open-source le plus populaire depuis des années ce qui lui confère une documentation importante<br> Facilement compatible avec Docker et Mysql+PhP(LAMP)|Architecture orientée processus peut entraîner une forte consommation de ressources (donc chargement lent des pages Web et des pannes) et nécessite un module de multitraitement<br> Les fichiers '.htaccess' créent des failles de sécurité s'ils ne sont pas bien configurés<br>  |
 |Nginx| Architecture asynchrone pour la gestion de charges élevées<br> 2ème serveur web open-source le plus populaire depuis des années ce qui lui confère une documentation importante<br> Facilement compatible avec Docker et Mysql+PhP(LEMP)<br> Les meilleures capacités de gestion de fichiers statiques, d'équilibrage de charge et de proxy inverse<br>  Usage modéré des ressources mais aussi sa capacité à monter facilement en charge| Configuration plus longue car peu de fonctionnalités présentes par défaut |
 
@@ -57,6 +59,8 @@ En effet, Nginx répond mieux aux besoins du client en raison de sa capacité à
 ¹ * Apache, [site officiel d'Apache HTTP Server ](https://httpd.apache.org/), 2023, consulté le 15/03/2023
 ² * Wikipédia, [NGINX wiki](https://fr.wikipedia.org/wiki/NGINX), 13 décembre 2022, consulté le 15/03/2023
 ³ * W3Techs, [Usage statistics of Cloudflare Server](https://w3techs.com/technologies/details/ws-cloudflare), 15/03/2023, consulté le 15/03/2023
+  * Cloudflare, [CloudFlare And Open Source Software](https://blog.cloudflare.com/open-source-two-way-street/#:~:text=CloudFlare%20uses%20a%20great%20deal,own%20BSD%2Dlike%20license).), 07/10/2013, consulté le 15/03/2023
+⁴ * 
 
 
 
