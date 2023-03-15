@@ -1,8 +1,8 @@
 ## Fonctionnalités :
-L'entreprise souhaite disposer de 3 sites web distincts.
--1 site de vente en ligne réservé aux revendeurs
--1 site public présentant ses produits
--1 site de gestion interne
+L'entreprise souhaite disposer de 3 sites web distincts.<br>
+-1 site de vente en ligne réservé aux revendeurs<br>
+-1 site public présentant ses produits<br>
+-1 site de gestion interne<br>
 
 ## Besoins techniques : 
 Un serveur web pour les 2 sites accessibles en ligne et 1 serveur web pour le site de gestion interne.
@@ -32,20 +32,20 @@ Et enfin, une base de données isolée dans une DMZ et située derrière un pare
 3. Cloudflare Server³: Cloudflare Server est un serveur web créé par Cloudflare. Il est actuellement le 3ème serveur web le plus utilisé avec environ 20.2% des usages. C'est le serveur principalement utilisé par les sites avec beaucoup de trafic. Mais vu qu'il utilise Nginx comme plate-forme serveur de base, il n'est pas éligible et ne sera pas mentionné dans le reste de l'analyse.
 
 ### Comparatifs : 
-Pour déterminer quel service est le plus adapté pour Woodytoys, nous allons nous baser sur plusieurs critères : 
-1.Coût 
-2.Evolutivité
-3.Compatible avec les technologies requises
-4.Facilité d'administration
+Pour déterminer quel service est le plus adapté pour Woodytoys, nous allons nous baser sur plusieurs critères : <br>
+1. Coût <br>
+2. Evolutivité<br>
+3. Compatible avec les technologies requises<br>
+4. Facilité d'administration
 
 
 
 |Critères de sélection |Apache| Nginx|
 |---|:-:|:-:|
 |Coût|Serveur web gratuit|Serveur web gratuit|
-|Evolutivité||||
-|Compatible avec les technologies requises||||
-|Facilité d'administration||
+|Evolutivité|||
+|Compatible avec les technologies requises|Apache est compatible avec les technologies requises (PHP,Mysql)||
+|Facilité d'administration|||
 
 
 |Apache| Accessible gratuitement + open-source sur toutes les plates-formes (Linux, Windows, MacOS et autres)<br>  Beaucoup de fonctionnalités grâce aux nombreux modules<br>  Prise en charge de: HTTP / 2, compression, fichiers statiques et équilibrage de charge<br> Serveur web open-source le plus populaire depuis des années ce qui lui confère une documentation importante<br> Facilement compatible avec Docker et Mysql+PhP(LAMP)|Architecture orientée processus peut entraîner une forte consommation de ressources (donc chargement lent des pages Web et des pannes) et nécessite un module de multitraitement<br> Les fichiers '.htaccess' créent des failles de sécurité s'ils ne sont pas bien configurés<br>  |
@@ -56,11 +56,11 @@ Nous avons donc choisi le serveur web Nginx.<br>
 En effet, Nginx répond mieux aux besoins du client en raison de sa capacité à croître et à augmenter le trafic, tout en étant facile à faire évoluer sur un matériel minimal, ce qui le rend durable et plus performant qu’Apache en termes d’évolutivité. De plus, il a été crée pour permettre de traiter de nombreuses requêtes simultanément et le rend donc optimale pour créer des sites web de magasins qui peuvent être visités par de nombreux utilisateurs. Enfin, il est compatible avec les technologies requises, à savoir PhP et MySql, et gère aussi bien des pages statiques que dynamiques.
 
 ## Sources : 
-¹ * Apache, [site officiel d'Apache HTTP Server ](https://httpd.apache.org/), 2023, consulté le 15/03/2023
-² * Wikipédia, [NGINX wiki](https://fr.wikipedia.org/wiki/NGINX), 13 décembre 2022, consulté le 15/03/2023
-³ * W3Techs, [Usage statistics of Cloudflare Server](https://w3techs.com/technologies/details/ws-cloudflare), 15/03/2023, consulté le 15/03/2023
-  * Cloudflare, [CloudFlare And Open Source Software](https://blog.cloudflare.com/open-source-two-way-street/#:~:text=CloudFlare%20uses%20a%20great%20deal,own%20BSD%2Dlike%20license).), 07/10/2013, consulté le 15/03/2023
-⁴ * 
+1. * Apache, [site officiel d'Apache HTTP Server ](https://httpd.apache.org/), 2023, consulté le 15/03/2023
+2. * Wikipédia, [NGINX wiki](https://fr.wikipedia.org/wiki/NGINX), 13 décembre 2022, consulté le 15/03/2023
+3. * W3Techs, [Usage statistics of Cloudflare Server](https://w3techs.com/technologies/details/ws-cloudflare), 15/03/2023, consulté le 15/03/2023
+   * Cloudflare, [CloudFlare And Open Source Software](https://blog.cloudflare.com/open-source-two-way-street/#:~:text=CloudFlare%20uses%20a%20great%20deal,own%20BSD%2Dlike%20license).), 07/10/2013, consulté le 15/03/2023
+
 
 
 
