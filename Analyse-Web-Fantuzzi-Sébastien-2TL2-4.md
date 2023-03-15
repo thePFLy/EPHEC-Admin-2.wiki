@@ -44,8 +44,8 @@ Pour déterminer quel service est le plus adapté pour Woodytoys, nous allons no
 |---|:-:|:-:|
 |Coût|Serveur web gratuit|Serveur web gratuit|
 |Compatible avec les technologies requises|Apache est compatible avec les technologies requises (PHP,Mysql, docker)⁴|Nginx est compatible avec les technologies requises (PHP,Mysql, docker)⁵|
-|Facilité d'administration|||
-|Evolutivité|||
+|Facilité d'administration|Apache est open-source et très populaire donc une documentation complète et utile s'est formée au cours du temps. Une politique de mise à jour stricte est nécessaire et doit être appliquée à intervalles réguliers.⁶||
+|Evolutivité|Il est possible de personnaliser Apache, notamment en ajoutant des modules, mais cela peut vite entrainer des erreurs ou ouvrir des portes à d'éventuelles attaques si cela est réalisé par un débutant. Problèmes de performances sur les sites qui ont un gros trafic.⁶||
 
 
 |Apache| Accessible gratuitement + open-source sur toutes les plates-formes (Linux, Windows, MacOS et autres)<br>  Beaucoup de fonctionnalités grâce aux nombreux modules<br>  Prise en charge de: HTTP / 2, compression, fichiers statiques et équilibrage de charge<br> Serveur web open-source le plus populaire depuis des années ce qui lui confère une documentation importante<br> Facilement compatible avec Docker et Mysql+PhP(LAMP)|Architecture orientée processus peut entraîner une forte consommation de ressources (donc chargement lent des pages Web et des pannes) et nécessite un module de multitraitement<br> Les fichiers '.htaccess' créent des failles de sécurité s'ils ne sont pas bien configurés<br>  |
@@ -62,6 +62,7 @@ En effet, Nginx répond mieux aux besoins du client en raison de sa capacité à
    * Cloudflare, [CloudFlare And Open Source Software](https://blog.cloudflare.com/open-source-two-way-street/#:~:text=CloudFlare%20uses%20a%20great%20deal,own%20BSD%2Dlike%20license).), 07/10/2013, consulté le 15/03/2023
 4. * Ubuntu, [Ubuntu documentation](https://doc.ubuntu-fr.org/docker_lamp), 11/09/2022, consulté le 15/03/2023
 5. * Osteel's blog, [Docker for local web development, part 1: a basic LEMP stack](https://tech.osteel.me/posts/docker-for-local-web-development-part-1-a-basic-lemp-stack), 2020-03-04, consulté le 15/03/2023
+6. * Serverguy, [What-is-apache-web-server](https://serverguy.com/servers/what-is-apache-web-server/#webserver), July 14-2022, consulté le 15/03/2023
 
 
 
