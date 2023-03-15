@@ -26,6 +26,21 @@ Un serveur web pour les 2 sites accessibles en ligne et 1 serveur web pour le si
 
 Et enfin, une base de données isolée dans une DMZ et située derrière un pare-feu.
 
+## Identification et comparaison des solutions possibles : 
+1. Apache¹: Apache, ou plus précisément 'Apache HTTP Server', a été créé par 'The Apache Software Foundation' dans le but de maintenir un serveur HTTP open-source pour les systèmes d'exploitations modernes (UNIX, Windows). Il convient donc de fournir un serveur sécurisé, efficace et extensible qui fournit des services HTTP en synchronisation avec les normes HTTP actuelles. Créé en 1995, il est le serveur web le plus populaire depuis avril 1996.
+2. Nginx²: NGINX, ou plus précisément 'NGINX Open Source', est un logiciel libre de serveur Web ainsi qu'un proxy inverse écrit par Igor Sysoev, dont le développement a débuté en 2002 pour les besoins d'un site russe à très fort trafic. Disponible dès le 4 octobre 2004, Nginx a petit à petit gagné en popularité jusqu'à devenir autant populaire qu'Apache.
+3. Cloudflare Server³: Cloudflare Server est un serveur web créé par Cloudflare. Il est actuellement le 3ème serveur web le plus utilisé avec environ 20.2% des usages. C'est le serveur principalement utilisé par les sites avec beaucoup de trafic.
+
+### Comparatifs : 
+Pour déterminer quel service est le plus adapté pour Woodytoys, nous allons nous baser sur plusieurs critères : 
+1.Coût 
+2.Evolutivité
+3.Compatible avec les technologies requises
+
+
+
+
+
 ## Serveurs web possibles : 
 Plusieurs serveurs web existent mais seulement 2 sont majoritairement utilisés : 
 
@@ -39,6 +54,13 @@ Nous avons donc choisi le serveur web Nginx.<br>
 En effet, Nginx répond mieux aux besoins du client en raison de sa capacité à croître et à augmenter le trafic, tout en étant facile à faire évoluer sur un matériel minimal, ce qui le rend durable et plus performant qu’Apache en termes d’évolutivité. De plus, il a été crée pour permettre de traiter de nombreuses requêtes simultanément et le rend donc optimale pour créer des sites web de magasins qui peuvent être visités par de nombreux utilisateurs. Enfin, il est compatible avec les technologies requises, à savoir PhP et MySql, et gère aussi bien des pages statiques que dynamiques.
 
 ## Sources : 
+¹ * Apache, [site officiel d'Apache HTTP Server ](https://httpd.apache.org/), 2023, consulté le 15/03/2023
+² * Wikipédia, [NGINX wiki](https://fr.wikipedia.org/wiki/NGINX), 13 décembre 2022, consulté le 15/03/2023
+³ * W3Techs, [Usage statistics of Cloudflare Server](https://w3techs.com/technologies/details/ws-cloudflare), 15/03/2023, consulté le 15/03/2023
+
+
+
+
 https://218labs.ma/top-5-serveurs-web-open-source<br>
 https://geekflare.com/fr/open-source-web-servers/<br>
 https://httpd.apache.org/modules/<br>
