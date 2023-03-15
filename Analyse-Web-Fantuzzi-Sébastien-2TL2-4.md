@@ -55,6 +55,11 @@ Pour déterminer quel service est le plus adapté pour Woodytoys, nous allons no
 Nous avons donc choisi le serveur web Nginx.<br>
 En effet, Nginx répond mieux aux besoins du client en raison de sa capacité à croître et à augmenter le trafic, tout en étant facile à faire évoluer sur un matériel minimal, ce qui le rend durable et plus performant qu’Apache en termes d’évolutivité. De plus, il a été crée pour permettre de traiter de nombreuses requêtes simultanément et le rend donc optimale pour créer des sites web de magasins qui peuvent être visités par de nombreux utilisateurs. Enfin, il est compatible avec les technologies requises, à savoir PhP et MySql, et gère aussi bien des pages statiques que dynamiques.
 
+## Étapes de configuration : 
+* Créer les dockerfile (nginx,php,mysql)
+* Configurer les fichiers de configuration
+* Créer le docker-compose
+
 ## Sources : 
 1. * Apache, [site officiel d'Apache HTTP Server ](https://httpd.apache.org/), 2023, consulté le 15/03/2023
 2. * Wikipédia, [NGINX wiki](https://fr.wikipedia.org/wiki/NGINX), 13 décembre 2022, consulté le 15/03/2023
