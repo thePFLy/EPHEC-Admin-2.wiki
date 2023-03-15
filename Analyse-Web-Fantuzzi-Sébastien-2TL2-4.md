@@ -44,7 +44,7 @@ Pour déterminer quel service est le plus adapté pour Woodytoys, nous allons no
 |---|:-:|:-:|
 |Coût|Serveur web gratuit|Serveur web gratuit|
 |Evolutivité|||
-|Compatible avec les technologies requises|Apache est compatible avec les technologies requises (PHP,Mysql)||
+|Compatible avec les technologies requises|Apache est compatible avec les technologies requises (PHP,Mysql, docker)⁴|Nginx est compatible avec les technologies requises (PHP,Mysql, docker)⁵|
 |Facilité d'administration|||
 
 
@@ -60,6 +60,9 @@ En effet, Nginx répond mieux aux besoins du client en raison de sa capacité à
 2. * Wikipédia, [NGINX wiki](https://fr.wikipedia.org/wiki/NGINX), 13 décembre 2022, consulté le 15/03/2023
 3. * W3Techs, [Usage statistics of Cloudflare Server](https://w3techs.com/technologies/details/ws-cloudflare), 15/03/2023, consulté le 15/03/2023
    * Cloudflare, [CloudFlare And Open Source Software](https://blog.cloudflare.com/open-source-two-way-street/#:~:text=CloudFlare%20uses%20a%20great%20deal,own%20BSD%2Dlike%20license).), 07/10/2013, consulté le 15/03/2023
+4. * Ubuntu, [Ubuntu documentation](https://doc.ubuntu-fr.org/docker_lamp), 11/09/2022, consulté le 15/03/2023
+5. * Osteel's blog, [Docker for local web development, part 1: a basic LEMP stack](https://tech.osteel.me/posts/docker-for-local-web-development-part-1-a-basic-lemp-stack), 2020-03-04, consulté le 15/03/2023
+
 
 
 
