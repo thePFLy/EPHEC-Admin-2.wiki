@@ -1,5 +1,4 @@
 # DNS
-* [[Analyse DNS]]
 * [[Documentation DNS]]
 # WEB
 * [[Analyse WEB]]
