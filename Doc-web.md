@@ -1,12 +1,12 @@
-Arborescence
-(Explication des options)
-CRUD
-Troubleshooting
-(Erreurs fréquentes)
-Source?
+Arborescence                   
+(Explication des options)                
+CRUD               
+Troubleshooting                 
+(Erreurs fréquentes)                
+Source?                     
 
 # Arborescence
-/EPHEC-Admin-2
+/EPHEC-Admin-2   
  ├──/web
     ├──/.docker
          ├──
