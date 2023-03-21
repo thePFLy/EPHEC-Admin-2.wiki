@@ -1,12 +1,12 @@
 # DNS
-* [[Analyse]]
-* [[Configuration]]
+* [[Analyse DNS]]
+* [[Configuration DNS]]
 # WEB
-* [[Analyse]]
-* [[Configuration]]
+* [[Analyse WEB]]
+* [[Configuration WEB]]
 # CLOUD
-* [[Analyse]]
-* [[Configuration]]
+* [[Analyse CLOUD]]
+* [[Configuration CLOUD]]
 # MAIL
-* [[Analyse]]
-* [[Configuration]]
+* [[Analyse MAIL]]
+* [[Configuration MAIL]]
