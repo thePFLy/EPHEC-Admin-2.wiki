@@ -25,14 +25,17 @@ Source?
 -Option 1: via Docker Desktop->Containers->mysql-1->Terminal<br>
 -Option 2: via Visual studio->onglet 'Docker'->mysql-1->click droit 'attach shell' <br>
 * Se connecter à la DB<br>
-mysql -u root -p <br>
-(PS:root=user)  <br>
-* Commencer modification :     <br>    
+mysql -u root -p  (PS:root=user)  <br>
+* Commencer modification :      
 use demo;    (PS:demo=DB_name) <br>
-CREATE TABLE jouets ( id int NOT NULL AUTO_INCREMENT PRIMARY KEY, nom varchar(255) NOT NULL, quantité int NOT NULL );
-insert into jouets (nom, quantité) values ('robot', 100);
+CREATE TABLE jouets ( id int NOT NULL AUTO_INCREMENT PRIMARY KEY, nom varchar(255) NOT NULL, quantité int NOT NULL ); <br>
+insert into jouets (nom, quantité) values ('robot', 100);<br>
 etc;
+### Modifier les données récupérées et affichées sur la page web :
+Ouvrir le fichier index.php et modifier le contenu de la balise 'body' <br>
 
 
-
-# Troubleshooting                 
+# Troubleshooting        
+### Afficher les logs d'un container: 
+-Option 1: via Docker Desktop->Containers->container_name->Logs<br>
+-Option 2: via Visual studio->onglet 'Docker'->container_name->click droit 'View logs' <br> 
