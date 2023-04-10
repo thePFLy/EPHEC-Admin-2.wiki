@@ -13,8 +13,21 @@ La déclaration des zones se fait comme ceci.
 
 De cette manière, le résolveur connaitra les zones renseignés et saura trouver leur fichier de zone pour faire aboutir les requêtes. Le type de zone est aussi spécifié. "master" désigne le serveur de noms faisant autorité pour cette zone. "hint" pour que les requêtes récursives puissent accéder aux serveurs racine.
 
+Voila comment est configurer un fichier de zone.
+
+![filezoen](https://user-images.githubusercontent.com/71373002/230867199-306bc6da-3a51-4799-9a55-665411d1dee2.png)
+
+Chaque service interne se voit renseigner une adresse ip, permettant au résolveur de pouvoir communiquer cette adresse quand on la lui demande.
+ Ce fichier de zone fonctionne dans le sens nom vers adresse. En demandant l'adresse de mail, le résolveur nous répondra 192.168.20.2
+
+Il existe le même principe pour l'autre sens. Donner une adresse au résolveur pour qu'il nous réponde par le nom qui occupe cette dernière. Pour ce faire il nous faut un autre fichier de zone appelé fichier de zone reverse. Voila comment il se configure.
+
+![reverse zone](https://user-images.githubusercontent.com/71373002/230868212-56104517-8adf-4e25-8309-f47bb9ecbcae.png)
+
+Cette fois-ci, on renseigne pour chaque adresse le nom du service qui l'occupe.
 
 # Update le code
+
 expliquer comment ajouter/supprimer des entrées dans les fichiers de zones, paramètres du named.conf
 # Troubleshooting
 expliquer comment debug 
