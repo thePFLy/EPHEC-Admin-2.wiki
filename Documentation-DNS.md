@@ -75,5 +75,9 @@ Il est aussi possible que vous avez mal renseigné les zones dans le fichier nam
 
 L'outil wireshark vous permet d'analyser les étapes d'une requête et d'identifier si le soucis vient d'une adresse ou fichier de zone introuvable.
 
+Pour tester le bon fonctionnement du résolveur, vous pouvez utiliser dig et dig-x. 
+"dig 'nom de l'adresse'" vous permet de connaitre l'adresse ip relatif au nom.
+"dig -x 'adresse ip'" vous permet de connaitre le nom derrière l'adresse.
+Ces des outils vous permettent de savoir si le résolveur est apte à faire son travail.
 
 # Soucis pouvant être rencontrés
