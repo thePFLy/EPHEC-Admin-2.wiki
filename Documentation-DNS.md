@@ -85,4 +85,4 @@ Ces des outils vous permettent de savoir si le résolveur est apte à faire son 
 
 La commande "netstat -nlptu" vous permet de vérifier les statistiques de protocole et des connexions réseau TCP/IP actives sur la machine.
 
-# Soucis pouvant être rencontrés
+Pour vérifier du bon fonctionnement du DNS depuis l'intérieur du conteneur, veuillez utiliser "docker exec -it dns bash -l"
