@@ -11,7 +11,7 @@ La déclaration des zones se fait comme ceci.
 
 ![declaration zone](https://user-images.githubusercontent.com/71373002/230863789-f16e7735-c0ec-4028-8563-12853edf69f7.png)
 
-De cette manière, le résolveur connaitra les zones renseignés et saura trouver leur fichier de zone pour faire aboutir les requêtes.
+De cette manière, le résolveur connaitra les zones renseignés et saura trouver leur fichier de zone pour faire aboutir les requêtes. Le type de zone est aussi spécifié. "master" désigne le serveur de noms faisant autorité pour cette zone. "hint" pour que les requêtes récursives puissent accéder aux serveurs racine.
 
 
 # Update le code
