@@ -83,4 +83,6 @@ Pour tester le bon fonctionnement du résolveur, vous pouvez utiliser dig et dig
 "dig -x 'adresse ip'" vous permet de connaitre le nom derrière l'adresse.
 Ces des outils vous permettent de savoir si le résolveur est apte à faire son travail.
 
+La commande "netstat -nlptu" vous permet de vérifier les statistiques de protocole et des connexions réseau TCP/IP actives sur la machine.
+
 # Soucis pouvant être rencontrés
