@@ -28,6 +28,24 @@ Il existe le même principe pour l'autre sens. Donner une adresse au résolveur 
 
 Cette fois-ci, on renseigne pour chaque adresse le nom du service qui l'occupe.
 
+Comme nous travaillons avec le système des conteneurs Docker, nous avons réaliser un Dockerfile qui reprend toutes les configurations expliquées plus haut. 
+
+![dfile](https://user-images.githubusercontent.com/71373002/230871875-0bc1cf8f-c203-45be-8d6a-e8c06c80ca3e.png)
+
+La ligne FROM spécifie quelle image utilisée. Dans notre cas, souhaitant faire un résolveur nous utilisons Bind9.
+
+Les lignes RUN servent à installer toutes les mises à jour nécessaires au bon fonctionnement du DNS.
+L'avant dernière ligne RUN sert à spécifier l'user et le mot de passe de connexion pour créer un lien avec la base de données.
+La dernière ligne RUN définit les permissions sur le répertoire dans lequel on travaille.
+
+Les lignes COPY indiquent quelles fichiers doivent être joints avec le Dockerfile. Ici tous les fichiers de configuration ont été copiés.
+
+La ligne WORKDIR permet de spécifier dans quelle localisation (répertoire) nous souhaitons travailler.
+
+Les lignes EXPOSE indiquent sur quels ports de l'hôte doit se connecter le conteneur et avec quels protocoles. Nous avons décidé d'utiliser le port 53 avec les protocoles UDP et TCP. 
+
+La ligne CMD renseigne les commandes à utiliser lors de la création du conteneur. Si rien n'est renseigner, le conteneur s'arrêtera aussitôt lancé car aucun travail n'a été donné.
+
 # Update le code
 
 expliquer comment ajouter/supprimer des entrées dans les fichiers de zones, paramètres du named.conf
