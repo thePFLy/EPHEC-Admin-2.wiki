@@ -47,8 +47,14 @@ Les lignes EXPOSE indiquent sur quels ports de l'hôte doit se connecter le cont
 La ligne CMD renseigne les commandes à utiliser lors de la création du conteneur. Si rien n'est renseigner, le conteneur s'arrêtera aussitôt lancé car aucun travail n'a été donné.
 
 # Update le code
+Si l'on souhaite rajouter des machines dans un réseau, il faut lui définir une adresse ip et un nom. Il faut ensuite ajouter ses informations dans es fichiers de zone pour pouvoir les joindre. 
+Pour ce faire, ajouter cette ligne avec les autres adresses.
+"'nom de la machine'            IN      A       'adresse de la machine'"
 
-expliquer comment ajouter/supprimer des entrées dans les fichiers de zones, paramètres du named.conf
+Pour compléter l'opération il faut faire la même chose pour la zone inverse. Cette fois-ci, aller dans le fichier de zone inverse et entrer cette ligne.
+"'dernier octet de l'adresse'       IN      PTR     'nom complet (machine + nom de la zone) associé à l'adresse'"
+
+
 # Troubleshooting
 expliquer comment debug 
 # Soucis pouvant être rencontrés
