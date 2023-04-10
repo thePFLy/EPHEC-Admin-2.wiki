@@ -9,18 +9,15 @@ En précisant dans la partie "allow-recursion" les adresses souhaités, uniqueme
 
 La déclaration des zones se fait comme ceci.
 
-La déclaration de la zone interne
-![zone interne](https://user-images.githubusercontent.com/71373002/230870477-b412ca2a-6fb8-4aba-8ebd-490c7acddd5e.png)
+![declaration zone](https://user-images.githubusercontent.com/71373002/230871331-5c2fef39-151b-47b6-bf17-5781eab1973b.png)
 
-Et celle de la zone publique
-![declaration zone](https://user-images.githubusercontent.com/71373002/230863789-f16e7735-c0ec-4028-8563-12853edf69f7.png)
 
 De cette manière, le résolveur connaitra les zones renseignés et saura trouver leur fichier de zone pour faire aboutir les requêtes. Le type de zone est aussi spécifié. "master" désigne le serveur de noms faisant autorité pour cette zone. "hint" pour que les requêtes récursives puissent accéder aux serveurs racine.
 
 Voila comment est configurer un fichier de zone.
 
 
-![zone interne reverse](https://user-images.githubusercontent.com/71373002/230870787-40d4419a-975a-4dcf-a499-d0f5a797e34b.png)
+![filezoen](https://user-images.githubusercontent.com/71373002/230871383-11a2ff9e-ab16-48ec-a3e6-6c136cf736bd.png)
 
 Chaque service interne se voit renseigner une adresse ip, permettant au résolveur de pouvoir communiquer cette adresse quand on la lui demande.
  Ce fichier de zone fonctionne dans le sens nom vers adresse. En demandant l'adresse de mail, le résolveur nous répondra 192.168.20.2
