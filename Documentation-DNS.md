@@ -65,6 +65,9 @@ Voici un exemple de configuration.
 
 ![view](https://user-images.githubusercontent.com/71373002/230916374-4d154f34-54fd-482c-8528-8664a639c908.png)
 
+Pour toutes modifications apportés dans le Dockerifle, il sera important d'arrêter le container seul si lancé de cette manière ou tout le Docker-compose, modifier et sauver puis relancer et tester si les changement ont été pris en compte.
+1) docker-compose down ou docker stop 'nom du conteneur' 2) modifier et sauver 3) docker compose up -d ou docker run -d 'nom du conteneur'
+
 
 # Troubleshooting
 Si vos requêtes n'aboutissent pas, vérifier la connectivité entre vos machines pour vérifier l'adressage. Il se peut qu'une machine n'ait pas reçu d'adresse et ne peut donc pas communiquer.
