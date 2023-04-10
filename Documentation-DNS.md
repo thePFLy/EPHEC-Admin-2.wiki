@@ -51,6 +51,11 @@ Si l'on souhaite rajouter des machines dans un réseau, il faut lui définir une
 Pour ce faire, ajouter cette ligne avec les autres adresses.
 "'nom de la machine'            IN      A       'adresse de la machine'"
 
+Si l'on souhaite ajouter ou supprimer des machines pouvant communiquer avec le résolveur, il faut aller changer l'option "allow-recursion" dans le fichier named.conf .
+
+Ajouter les adresses pouvant communiquer avec le DNS dans cette partie.
+Si vous ne souhaitez pas qu'une partie du réseau y ait accès, ne la renseigner pas dedans.
+
 Pour compléter l'opération il faut faire la même chose pour la zone inverse. Cette fois-ci, aller dans le fichier de zone inverse et entrer cette ligne.
 "'dernier octet de l'adresse'       IN      PTR     'nom complet (machine + nom de la zone) associé à l'adresse'"
 
