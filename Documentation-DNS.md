@@ -51,15 +51,29 @@ Si l'on souhaite rajouter des machines dans un réseau, il faut lui définir une
 Pour ce faire, ajouter cette ligne avec les autres adresses.
 "'nom de la machine'            IN      A       'adresse de la machine'"
 
+Pour compléter l'opération il faut faire la même chose pour la zone inverse. Cette fois-ci, aller dans le fichier de zone inverse et entrer cette ligne.
+"'dernier octet de l'adresse'       IN      PTR     'nom complet (machine + nom de la zone) associé à l'adresse'".
+
 Si l'on souhaite ajouter ou supprimer des machines pouvant communiquer avec le résolveur, il faut aller changer l'option "allow-recursion" dans le fichier named.conf .
 
 Ajouter les adresses pouvant communiquer avec le DNS dans cette partie.
 Si vous ne souhaitez pas qu'une partie du réseau y ait accès, ne la renseigner pas dedans.
 
-Pour compléter l'opération il faut faire la même chose pour la zone inverse. Cette fois-ci, aller dans le fichier de zone inverse et entrer cette ligne.
-"'dernier octet de l'adresse'       IN      PTR     'nom complet (machine + nom de la zone) associé à l'adresse'"
+Pour éviter tout risques, utiliser "recursion no;". Ce qui empêchera toutes communication avec le résolveur puis définir une "view". Vous pourrez ainsi définir des configurations pour une certaine partie du réseau sans qu'elles n'affectent l'ensemble de vos configurations. Par exemple, isoler la partie publique et interne d'un réseau.  
+
+Voici un exemple de configuration.
+
+![view](https://user-images.githubusercontent.com/71373002/230916374-4d154f34-54fd-482c-8528-8664a639c908.png)
 
 
 # Troubleshooting
-expliquer comment debug 
+Si vos requêtes n'aboutissent pas, vérifier la connectivité entre vos machines pour vérifier l'adressage. Il se peut qu'une machine n'ait pas reçu d'adresse et ne peut donc pas communiquer.
+
+Si votre machine peut communiquer, le problème vient peut être des fichiers de zones. Vous pouvez vérifier si la machine que vous cherchez à joindre est bien renseigné dedans. 
+
+Il est aussi possible que vous avez mal renseigné les zones dans le fichier named.conf du résolveur. Si c'est bien le cas, ce dernier ne pourra mener à bien votre requête étant donné qu'il n'aura pas accès au fichier de zone correspondant.
+
+L'outil wireshark vous permet d'analyser les étapes d'une requête et d'identifier si le soucis vient d'une adresse ou fichier de zone introuvable.
+
+
 # Soucis pouvant être rencontrés
