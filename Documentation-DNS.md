@@ -93,8 +93,8 @@ Nous pouvons observer sur cette capture d'écran que le résolveur n'a pas réus
 
 ![Wireshark2](https://user-images.githubusercontent.com/71373002/231162638-dc9434e6-696e-482f-86cc-efc15e25aad5.png)
 
-En répétant les étapes de troubleshooting reprises plus haut, j'ai pu identifier que le chemin était mal renseigné.
-Une fois le service stoppé et les corrections apportés, j'ai relancé mon service et tout à fonctionné conrrectement.
+En répétant les étapes de troubleshooting reprises plus haut, j'ai pu identifier que la zone était mal renseigné dans le fichier named.conf de mon résolveur et que le service web était également mal renseigné dans mon fichier de zone.
+Une fois le service stoppé et les corrections apportées aux différents fichiers, j'ai relancé mon service et tout à fonctionné correctement.
 La preuve avec cette deuxième capture.
 
 
