@@ -86,3 +86,16 @@ Ces des outils vous permettent de savoir si le résolveur est apte à faire son 
 La commande "netstat -nlptu" vous permet de vérifier les statistiques de protocole et des connexions réseau TCP/IP actives sur la machine.
 
 Pour vérifier du bon fonctionnement du DNS depuis l'intérieur du conteneur, veuillez utiliser "docker exec -it dns bash -l"
+
+# Exemple utilisation wireshark
+
+Nous pouvons observer sur cette capture d'écran que le résolveur n'a pas réussi à trouver dans le fichier de zone, l'adresse que l'on lui a demandée.
+
+![Wireshark2](https://user-images.githubusercontent.com/71373002/231162638-dc9434e6-696e-482f-86cc-efc15e25aad5.png)
+
+En répétant les étapes de troubleshooting reprises plus haut, j'ai pu identifier que le chemin était mal renseigné.
+Une fois le service stoppé et les corrections apportés, j'ai relancé mon service et tout à fonctionné conrrectement.
+La preuve avec cette deuxième capture.
+
+
+![Wireshark3](https://user-images.githubusercontent.com/71373002/231163141-f4c64980-79db-4c88-9d94-96469bedfba4.png)
