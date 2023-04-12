@@ -8,4 +8,5 @@
 * [[Documentation CLOUD]]
 # MAIL
 * [[Analyse MAIL]]
+* [[Configuration MAIL]]
 * [[Documentation MAIL]]
