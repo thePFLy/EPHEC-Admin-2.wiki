@@ -1,6 +1,6 @@
-## fichiers de configuration
+# fichiers de configuration
 
-# Configuration postfix
+## Configuration postfix
 /EPHEC-Admin-2    
 &nbsp;├──/mail        
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├──/dovecot    
