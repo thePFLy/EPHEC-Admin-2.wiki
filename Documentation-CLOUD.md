@@ -22,7 +22,8 @@ Après avoir sélectionner l'image pour votre conteneur, cliquer sur "vérifier 
 ## Accéder au conteneur
 Une fois le conteneur lancé sur le cloud, vous pourrez avoir accès à des panneaux de maintenance vous informant de la quantité de ressources qu'utilise le conteneur, voir l'historique d'activité ou gérer les accès au conteneur. 
 
-![vue ensemble](https://user-images.githubusercontent.com/71373002/231470641-f9f0c784-3ae7-48ba-837c-647f13df91ef.png)
+![fqdn](https://user-images.githubusercontent.com/71373002/231487861-0b4e89f7-5606-4676-a6ed-ff218de146d3.png)
+
 
 Une fois l'instance démarrée, nous pourrons le joindre en utilisant son adresse ip ou son FQDN.
 
