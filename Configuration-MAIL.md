@@ -33,3 +33,7 @@ Postfix est un logiciel libre de serveur de messagerie électronique, utilisé p
 * `user.txt`
 
 ## Dockerfile
+Fichier de configuration pour définir le conteneur
+
+* `Dockerfile`
+
