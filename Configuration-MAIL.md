@@ -129,8 +129,6 @@ done < "$USERFILE"
 simon,simon
 sebastien,sebastien
 julien,julien
-
-
 ```
 
 ## Dockerfile
