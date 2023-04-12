@@ -7,5 +7,24 @@ Pour ajouter ou modifier la liste des utilisateurs de messagerie et leurs mots d
 Ceux-ci sont séparés par une virgule afin que le script puisse les récupérer correctement. Le mot de passe doit être saisi en clair et sera crypté automatiquement lors de la création de l'utilisateur. Assurez-vous que le fichier user.txt est accessible uniquement par les personnes autorisées, car il contient des informations sensibles.
 
 ## Maintenance
+### commandes utiles
+
+* Afficher le status du service Postfix : `postfix status`
+
+
+* Lancer le service Postfix : `postfix start`
+
+
+* Arrêter le service Postfix : `postfix stop`
+
+
+* Lancer le service dovecot : `service dovecot start`
+
+
+* Arrêtez le service dovecot : `service dovecot stop`
+
+
+* Mettez à jour Postfix et Dovecot : `apt-get update && apt-get upgrade Dovecot && apt-get upgrade postfix`
+
 
 ## Erreurs
