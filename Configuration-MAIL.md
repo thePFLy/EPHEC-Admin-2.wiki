@@ -1,6 +1,6 @@
 # Fichiers de configuration
 
-##Arborescence 
+## Arborescence 
 /EPHEC-Admin-2    
 &nbsp;├──/mail        
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├──/dovecot    
