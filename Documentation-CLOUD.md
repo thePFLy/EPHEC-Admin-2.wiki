@@ -24,10 +24,19 @@ Une fois le conteneur lancé sur le cloud, vous pourrez avoir accès à des pann
 
 ![vue ensemble](https://user-images.githubusercontent.com/71373002/231470641-f9f0c784-3ae7-48ba-837c-647f13df91ef.png)
 
+Une fois l'instance démarrée, nous pourrons le joindre en utilisant son adresse ip ou son FQDN.
+
+En plus de cela, nous pouvons nous y connecter avec /bin/bash ou /bin/sh depuis le portail Azure.
+
+![connect](https://user-images.githubusercontent.com/71373002/231485717-8999afeb-f737-4769-9656-6e310c2afc4a.png)
+
+
 
 # Configuration
 expliquer comment marche les dockerfile et dockercompose, volume, ...
 # Changement
 expliquer comment modifier les fichiers
 # Détection de problèmes
-expliquer comment gérer les différents soucis que pourraient rencontrer l'utilisateur
+Azure permet d'avoir un visuel sur les logs du conteneur afin d'identifier un problème. 
+
+![log](https://user-images.githubusercontent.com/71373002/231486748-b9a5ad10-1327-4175-9c6d-22c5fa149ad2.png)
