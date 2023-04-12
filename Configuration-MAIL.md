@@ -1,4 +1,4 @@
-# fichiers de configuration
+# Fichiers de configuration
 
 ## Configuration postfix
 /EPHEC-Admin-2    
