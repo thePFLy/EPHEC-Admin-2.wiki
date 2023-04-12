@@ -33,8 +33,34 @@ En plus de cela, nous pouvons nous y connecter avec /bin/bash ou /bin/sh depuis 
 
 
 
-# Configuration
-expliquer comment marche les dockerfile et dockercompose, volume, ...
+# Outils Docker
+Voici comment se présente un Dockerfile
+
+![dfile](https://user-images.githubusercontent.com/71373002/231489056-e703b5b4-82d4-4bef-9c99-f43dfe05fad6.png)
+
+Ces lignes permettent d'utiliser une image pour la création d'un conteneur.
+On y retrouve des lignes pour mettre à jour les composants que l'on va utiliser, exposer des ports et dire quoi faire à notre conteneur.
+Cependant pour la création d'une application ou d'un réseau contenant plusieurs conteneurs, il sera plus facile de regrouper tous ces fichiers en un.
+C'est pourquoi nous utilisons un Docker-compose.
+
+Voila comment se présente un tel fichier.
+
+![dcompose1](https://user-images.githubusercontent.com/71373002/231491083-051900ef-4395-4f7f-b55e-a52c802ad207.png)
+
+![dcompose2](https://user-images.githubusercontent.com/71373002/231491107-5434ee4d-f9db-4991-9a21-a851945b7b2a.png)
+
+Chaque service est configuré avec l'image qu'il doit utiliser, son adresse ip, l'adresse du résolveur, son réseau et le chemin menant à son Dockerfile.
+Les volumes, qui sont des espaces de stockages, sont également définis.
+Les différents réseaux et adresses sont aussi spécifiés.
+
+Utiliser un tel fichier permet de créer rapidement tout les conteneurs et environnements nécessaires.
+
+# Docker-compose avec Azure
+Il est possible d'utiliser un Docker-compose avec Azure pour ne pas créer conteneurs après conteneurs.
+Pour ce faire : il faut posséder docker Desktop et avoir Azure CLI.
+1) en utilisant Azure CLI, 
+
+
 # Changement
 expliquer comment modifier les fichiers
 # Détection de problèmes
