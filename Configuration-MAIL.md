@@ -1,6 +1,6 @@
 # Fichiers de configuration
 
-## Configuration postfix
+##Arborescence 
 /EPHEC-Admin-2    
 &nbsp;├──/mail        
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├──/dovecot    
@@ -12,3 +12,6 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└──newuser.sh <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└──user.txt <br>
 &nbsp;├──docker-compose.yml   
+
+## Configuration postfix
+tmp
