@@ -12,7 +12,9 @@ Renseigner le nom du conteneur puis son image. Nous basant sur les conteneurs Do
 Pour ajouter une image à un registre, il faut d'abord utiliser un Dockerfile pour construire cette image. Une fois fait, il faut donner un tag à cette image. Pour ce faire, veuiller utiliser cette commande "docker tag <imageId or imageName> <hostname>:<repository-port>/<image>:<tag>".
 ### Exemple
 docker tag <af340544ed62 ou web> julien96/admin2:web 
+
 Une fois cette opération effectuée, entrer cette commande pour push l'image sur le répertoire. "docker push <hostname>:<repository-port>/<image>:<tag>"
+
 ### Exemple
 docker push julien96/admin2:web 
 
