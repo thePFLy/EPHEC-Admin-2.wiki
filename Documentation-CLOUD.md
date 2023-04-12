@@ -9,7 +9,7 @@ Vous arriverez sur cette page.
 Pour le groupe de ressources, entrer "woodytoys". Chaque conteneur faisant partie de ce groupe possédera les mêmes autorisations, stratégies et cycle de vie.
 Renseigner le nom du conteneur puis son image. Nous basant sur les conteneurs Dockers, nous utilisons Docker Hub pour regrouper nos images dans un registre pour pouvoir les sélectionner pour la création de conteneurs.
 
-Pour ajouter une image à un registre, il faut d'abord utiliser un Dockerfile pour construire cette image. Une fois fait, il faut donner un tag à cette image. Pour ce faire, veuiller utiliser cette commande "docker tag <imageId or imageName> <hostname>:<repository-port>/<image>:<tag>".
+Pour ajouter une image à un registre, il faut d'abord utiliser un Dockerfile pour construire cette image. Une fois fait, il faut donner un tag à cette image. Pour ce faire, veuiller utiliser cette commande "docker tag 'imageId or imageName' 'hostname':'repository-port'/'image':'tag'".
 
 Exemple : docker tag <af340544ed62 ou web> julien96/admin2:web 
 
