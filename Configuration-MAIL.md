@@ -91,9 +91,47 @@ userdb {
 ## Configuration des utilisateurs mails
 Postfix est un logiciel libre de serveur de messagerie électronique, utilisé pour développer un service mail dans les entreprises ou les projets. Contrairement à son prédécesseur historique, sendmail, Postfix est conçu comme une alternative plus rapide, plus facile à administrer et plus sécurisée pour la livraison des courriers électroniques. En d'autres termes, Postfix est une solution de messagerie électronique fiable et performante pour les organisations de toutes tailles.
 
-* `newuser.sh`
+* `newuser.sh` : Ce script se trouve dans `/usr/local/bin/`.
+Il permet de créer des utilisateurs pour le service mail avec Dovecot et Postfix. Celui-ci lit un fichier texte contenant une liste d'utilisateurs et de mots de passe, puis boucle sur chaque ligne pour créer un utilisateur avec un mot de passe crypté. Si l'utilisateur existe déjà, il affiche un message en conséquence. Si l'utilisateur est créé avec succès, il affiche un message de confirmation, sinon il affiche un message d'erreur.
 
-* `user.txt`
+```
+#!/bin/bash
+
+# spécification chemin vers le fichier avec les utilisateurs.
+USERFILE="/user.txt"
+
+# on boucle sur le fichier et stock les valeurs des utilisateurs et mdp
+while read line; do
+    # récuperation du mdp et utilisateurs séparés par ":"
+    username=$(echo "$line" | cut -d',' -f1)
+    password=$(echo "$line" | cut -d',' -f2)
+
+    # Si l'utilisateur existe déjà
+    if id -u "$username" >/dev/null 2>&1; then
+        echo "L'utilisateur $username existe déja"
+    else
+        # Ajouter l'utilisateur avec un mdp crypté
+        encrypted_password=$(openssl passwd -1 "$password")
+        useradd -g vmail -m "$username" -p "$encrypted_password"
+        if [ $? -eq 0 ]; then
+            echo "L'utilisateur $username a été créer avec succès"
+        else
+            echo "Erreur: impossible de créer l'utilisateur $username."
+            continue
+        fi
+    fi
+done < "$USERFILE"
+```
+
+* `user.txt` : Ce script se trouve dans `/usr/local/bin/`. Ce fichier permet au script de créer les différents utilisateurs s'y représentant.
+
+```
+simon,simon
+sebastien,sebastien
+julien,julien
+
+
+```
 
 ## Dockerfile
 Fichier de configuration pour définir le conteneur
