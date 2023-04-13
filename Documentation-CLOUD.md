@@ -1,6 +1,6 @@
-# Connectivité
 
-## Créer une instance de conteneur
+
+# Créer une instance de conteneur
 Sur le portail Microsoft Azure, sélectionner "instances de conteneurs" puis "créer".
 Vous arriverez sur cette page.
 
@@ -58,12 +58,38 @@ Utiliser un tel fichier permet de créer rapidement tout les conteneurs et envir
 # Docker-compose avec Azure
 Il est possible d'utiliser un Docker-compose avec Azure pour ne pas créer conteneurs après conteneurs.
 Pour ce faire : il faut posséder docker Desktop et avoir Azure CLI.
-1) en utilisant Azure CLI, 
 
+Pour commencer, connectez vous à Azure avec la commande "az login"
+Ensuite connecter vous au registre admin2 avec cette commande "az acr login --name admin2"
+Modifiez votre Docker-compose pour qu'à la place de "build: context: ..." vous renseignez le chemin de l'image dans son répertoire Azure.
+
+Exemple : "service : pc : image : admin2.azurecr.io/pc
+
+Opérez la modification pour tous vos services.
+Avant de lancer le docker compose, il faut créer un contexte.
+Utilisez la commande "docker context create aci 'nom du contexte souhaité'"
+Appuyez sur Entrée pour valider le choix d'abonnement et renseigné "woodytoys" quand on vous demandera quel groupe de ressource utilisé.
+Accédez à ce contexte comme ceci "docker context use 'nom du contexte'"
+
+Une fois ces étapes faites, positionnez vous dans le même répertoire que le Docker-compose et lancez le avec "docker compose up"
+Les containers auront été créés et seront visible sur le portail Azure.
+
+Pour supprimer l'instance de conteneurs, utiliser "docker compose down"
 
 # Changement
-expliquer comment modifier les fichiers
+## Comment tag une image pour la push dans un répertoire Azure
+Connectez vous a azure avec Azure CLI et la commande "az login" puis "az acr login --name admin2" pour vous connecter au registre.
+Récupérer les mots de passe fournis par l'équipe et utilisez les avec la commande "docker login admin2.azurecr.io --name 00000000-0000-0000-0000-000000000000 --password 'mot de passe secret'"
+Maintenant connecté, vous pourrez tag vos images d'un répertoire Docker à un répertoire Azure.
+
+Voila comment tag : 
+"docker tag 'tag de l'image dans le répertoire Docker' admin2.azurecr.io/'nom tag choisi pour répertoire Azure'"
+
+Exemple : docker tag resolver admin2.azurecr.io/resolver
+
+Si l'opération est un succès, vous pouvez maintenant push l'image sur le répertoire Azure.
+"docker push admin2.azurecr.io/resolver
+
 # Détection de problèmes
 Azure permet d'avoir un visuel sur les logs du conteneur afin d'identifier un problème. 
-
 ![log](https://user-images.githubusercontent.com/71373002/231486748-b9a5ad10-1327-4175-9c6d-22c5fa149ad2.png)
