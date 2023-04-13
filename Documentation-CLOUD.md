@@ -95,6 +95,7 @@ Azure permet d'avoir un visuel sur les logs du conteneur afin d'identifier un pr
 ![log](https://user-images.githubusercontent.com/71373002/231486748-b9a5ad10-1327-4175-9c6d-22c5fa149ad2.png)
 
 # Exemple d'erreur
+## OS non valide
 Si vous spécifiez une image non prise en charge par Azure Container Instances, une OsVersionNotSupportederreur est renvoyée. L'erreur est similaire à la suivante, où '0'est le nom de l'image que vous avez tenté de déployer.
 {
   "error": {
@@ -102,3 +103,7 @@ Si vous spécifiez une image non prise en charge par Azure Container Instances, 
     "message": "The OS version of image '0' is not supported."
   }
 }
+## problème d'extraction
+Si Azure Container Instances ne parvient pas initialement à extraire votre image, il réessaye pendant un certain temps. Si l'opération d'extraction d'image continue d'échouer, ACI finit par échouer le déploiement et vous pouvez voir une "Failed to pull imageerreur".
+
+Pour résoudre ce problème, supprimez l'instance de conteneur et réessayez votre déploiement. Assurez-vous que l'image existe dans le registre et que vous avez correctement saisi le nom de l'image.
