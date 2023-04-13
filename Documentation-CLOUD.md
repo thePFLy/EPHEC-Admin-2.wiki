@@ -93,3 +93,12 @@ Si l'opération est un succès, vous pouvez maintenant push l'image sur le répe
 # Détection de problèmes
 Azure permet d'avoir un visuel sur les logs du conteneur afin d'identifier un problème. 
 ![log](https://user-images.githubusercontent.com/71373002/231486748-b9a5ad10-1327-4175-9c6d-22c5fa149ad2.png)
+
+# Exemple d'erreur
+Si vous spécifiez une image non prise en charge par Azure Container Instances, une OsVersionNotSupportederreur est renvoyée. L'erreur est similaire à la suivante, où '0'est le nom de l'image que vous avez tenté de déployer.
+{
+  "error": {
+    "code": "OsVersionNotSupported",
+    "message": "The OS version of image '0' is not supported."
+  }
+}
