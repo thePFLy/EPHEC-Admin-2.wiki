@@ -19,6 +19,8 @@ Exemple : docker push julien96/admin2:web
 
 Après avoir sélectionner l'image pour votre conteneur, cliquer sur "vérifier et créer". Azure vous informera si toutes les options sont correctes et si le conteneur peut être déployé. En fonction des ressources attribuées, le temps de déploiement peut prendre un certain temps.
 
+Il vous est aussi possible d'aller chercher vos images dans un répertoire Azure si vous en possédez un. Les étapes pour joindre le répertoire Azure réalisé dans le cadre de ce projet sont décrites en dessous dans la partie "changement"
+
 ## Accéder au conteneur
 Une fois le conteneur lancé sur le cloud, vous pourrez avoir accès à des panneaux de maintenance vous informant de la quantité de ressources qu'utilise le conteneur, voir l'historique d'activité ou gérer les accès au conteneur. 
 
