@@ -27,4 +27,12 @@ Ceux-ci sont séparés par une virgule afin que le script puisse les récupérer
 * Mettez à jour Postfix et Dovecot : `apt-get update && apt-get upgrade Dovecot && apt-get upgrade postfix`
 
 
-## Erreurs
+## Erreurs fréquentes
+
+* `Relay access denied`: Se produit lorsqu'un utilisateur tente d'envoyer un email via le serveur Postfix à une adresse e-mail externe sans autorisation pour le faire.
+
+Solution: Vérifiez le fichier de configuration principal de Postfix (/etc/postfix/main.cf) et assurez-vous que la directive "mydestination" contient tous les noms d'hôte et de domaine auxquels vous souhaitez accepter des e-mails.
+
+* Une erreur fréquente est l'erreur `"Error: Failed to initialize SSL server context"` qui se produit lorsqu'une connexion SSL échoue.
+
+Vérifiez que les fichiers de configuration de Dovecot (/etc/dovecot/dovecot.conf et /etc/dovecot/conf.d/*.conf) sont correctement configurés pour les paramètres SSL.
