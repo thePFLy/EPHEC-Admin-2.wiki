@@ -26,6 +26,10 @@ Ceux-ci sont séparés par une virgule afin que le script puisse les récupérer
 
 * Mettez à jour Postfix et Dovecot : `apt-get update && apt-get upgrade Dovecot && apt-get upgrade postfix`
 
+## Logs
+
+* Dovecot and Postfix: Les logs de Dovecot et Postfix sont conservé dans le même fichier log `/var/log/maillog`. Pour afficher les logs depuis la ligne de commande vous pouvez utiliser la commande `cat /var/log/maillog` .
+
 
 ## Erreurs fréquentes
 
