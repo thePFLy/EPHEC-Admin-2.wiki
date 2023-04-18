@@ -44,7 +44,7 @@ docker-compose stop
 docker compose down      
 ### Arrêter et supprimer les containers et leurs volumes:    
 docker compose down -v     
-### Arrêter et supprimer tous, y compris les images et les containers orphelins:     
+### Arrêter et supprimer tout, y compris les images et les containers orphelins:     
 docker compose down -v --rmi all --remove-orphans         
 ### Afficher les logs du navigateur:      
 Aller sur 'http://localhost/' (lorsque les containers sont up et opérationnels) et ouvrir les outils de développements    
