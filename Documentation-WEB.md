@@ -40,3 +40,13 @@ Ouvrir le fichier index.php et modifier le contenu de la balise 'body' <br>
 ### Afficher les logs d'un container: 
 -Option 1: via Docker Desktop->Containers->container_name->Logs<br>
 -Option 2: via Visual studio->onglet 'Docker'->container_name->click droit 'View logs' <br> 
+### Arrêter les containers:         
+docker-compose stop      
+### Arrêter et supprimer les containers:       
+docker compose down      
+### Arrêter et supprimer les containers et leurs volumes:    
+docker compose down -v     
+### Arrêter et supprimer tous, y compris les images et les containers orphelins:     
+docker compose down -v --rmi all --remove-orphans         
+### Afficher les logs du navigateur:      
+Aller sur 'http://localhost/' (lorsque les containers sont up et opérationnels) et ouvrir les outils de développements    
