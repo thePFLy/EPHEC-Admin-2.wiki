@@ -26,8 +26,9 @@ Source?
 -Option 2: via Visual studio->onglet 'Docker'->mysql-1->click droit 'attach shell' <br>
 * Se connecter à la DB<br>
 mysql -u root -p  (PS:root=user)  <br>
-* Commencer modification :      
-use demo;    (PS:demo=DB_name) <br>
+* Commencer modification :  
+exp:        
+use demo; <br>
 CREATE TABLE jouets ( id int NOT NULL AUTO_INCREMENT PRIMARY KEY, nom varchar(255) NOT NULL, quantité int NOT NULL ); <br>
 insert into jouets (nom, quantité) values ('robot', 100);<br>
 etc;
