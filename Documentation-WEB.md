@@ -12,10 +12,10 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└──index.php    
 
 
-`my.cnf` est le fichier de configuration de la base de données     
-`php.conf` est le fichier de configuration de php        
-Le `Dockerfile` dans le dossier php permet l'utilisation de la commande `RUN docker-php-ext-install pdo_mysql`           
-`index.php` contient le code php qui crée une connection à la DB et affiche toutes les tables et leurs contenus
+* `my.cnf` est le fichier de configuration de la base de données     
+* `php.conf` est le fichier de configuration de php        
+* Le `Dockerfile` dans le dossier php permet l'utilisation de la commande `RUN docker-php-ext-install pdo_mysql`           
+* `index.php` contient le code php qui crée une connection à la DB et affiche toutes les tables et leurs contenus
 
 # CRUD
 ### Ajouter et/ou modifier les tables de la DB : 
