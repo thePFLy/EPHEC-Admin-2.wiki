@@ -2,7 +2,7 @@
 * Démarrage de l'ensemble des conteneurs : Il suffit de lancer la commande `docker-compose -f "docker-compose.yml" up -d --build` en s'assurant de se placer dans le répertoire où se trouve le fichier `docker-compose.yml`
 * Démarrage du conteneur mail indépendamment : Dans le répertoire mail, construire l'image grâce à la commande `docker build -t nom_image .` Ensuite, démarrer le conteneur en utilisant la commande suivante : `docker run -d -p 25:25 -p 143:143 -p 587:587 --name nom_conteneur nom_image`
 
-## Configuration
+## Etapes de configuration
 
 `main.cf`
 ```
