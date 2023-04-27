@@ -30,7 +30,7 @@ maillog_file=/var/log/postfix.log
 debug_peer_list = woodytoys.lab
 debug_peer_level = 5
 ```
-* Ensuite, la prochaine étape va être la configuration de `master.cf` qui traite les connexions de courrier électronique soumises par les clients à travers le port SMTP.
+* Ensuite, la configuration de `master.cf` qui traite les connexions de courrier électronique soumises par les clients à travers le port SMTP.
 
 Celle-ci va varier en fonction de l'utilisation ou non d'un anti-spam et de certificats ssl.
 Ceci est la configuration par défaut a ne pas modifier sauf en cas d'ajout de paramètre pour ssl/spamassassin.
@@ -55,7 +55,17 @@ submission inet n       -       -       -       -       smtpd
 
 ```
 
-`dovecot.conf`
+
+La prochaine étape est la configuration de `dovecot.conf` ou l'on regroupe les configurations dovecot.
+Ce fichier contient les paramètres de configuration pour la manière dont Dovecot doit traiter les connexions IMAP et POP3.
+
+la ligne `protocols` comme son nom l'indique permet de définir les protocoles utilisés et donc dans notre cas imap et pop3.
+
+En fonction de la configuration mail ( avec ssl ou non ), il va falloir changer `ssl = no` par rapport à votre configuration.
+
+Nous définissons après l'utilisateur mail privilégié et le répertoire des mails. Dans notre cas `vmail` et `maildir:/home/%u/Maildir`.
+
+Les prochaines lignes ne doivent pas être modifiée sauf `log_path` qui servira à définir le chemin de répertoire des logs de dovecot.
 
 ```
 protocols = imap pop3
@@ -89,7 +99,10 @@ userdb {
 
 ```
 
-`newuser.sh` 
+Ensuite pour permettre la création automatiques des users a partir du fichier texte, la configuration `newuser.sh` est indispensable car nos utilisateurs mails sont pour l'instant générer avec les comptes crées.
+
+Il faut changer la lignes `USERFILE="/user.txt"` par rapport au nom du fichier texte utilisé pour stocker les utilisateurs mails.
+ 
 
 ```
 #!/bin/bash
@@ -120,7 +133,7 @@ while read line; do
 done < "$USERFILE"
 ```
 
-`user.txt`
+Le fichier de stockage d'utilisateurs mails est `user.txt`. L'utilisateur et le mot de passes doivent être séparés par une virgules afin que le script crée correctement les utilisateurs mails.
 
 ```
 simon,simon
