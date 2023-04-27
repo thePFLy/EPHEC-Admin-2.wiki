@@ -109,7 +109,21 @@ sebastien,sebastien
 julien,julien
 ```
 
+`mutt`
+```
+set from="simon@woodytoys.lab"
+set ssl_starttls=no
+set ssl_force_tls=no
+set smtp_url = "smtp://mail.woodytoys.lab:25"
 
+# Imap settings
+set spoolfile="imap://simon@mail.woodytoys.lab/"
+set imap_user = "simon@woodytoys.lab"
+set imap_pass = "simon"
+set folder = "imap://simon@mail.woodytoys.lab/"
+
+set editor = "nano"
+```
 
 ## Ajout de clients mails
 Pour ajouter ou modifier la liste des utilisateurs de messagerie et leurs mots de passe, il vous suffit de modifier le fichier `user.txt` en y ajoutant les différents utilisateurs souhaités. 
