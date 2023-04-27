@@ -4,6 +4,24 @@
 
 ## Configuration
 
+`main.cf`
+```
+myhostname = mail.woodytoys.lab
+mydomain = woodytoys.lab
+myorigin = $mydomain
+mydestination = mail.woodytoys.lab, localhost, localhost.$mydomain, $mydomain
+inet_interfaces = all
+
+home_mailbox = Maildir/
+smtpd_banner = $myhostname ESMTP $mail_name
+
+mynetworks = 192.168.0.0/16 [::1]/128
+smtpd_relay_restrictions = permit_mynetworks, reject
+maillog_file=/var/log/postfix.log
+debug_peer_list = woodytoys.lab
+debug_peer_level = 5
+```
+
 
 ## Ajout de clients mails
 Pour ajouter ou modifier la liste des utilisateurs de messagerie et leurs mots de passe, il vous suffit de modifier le fichier `user.txt` en y ajoutant les différents utilisateurs souhaités. 
