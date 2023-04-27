@@ -141,7 +141,22 @@ sebastien,sebastien
 julien,julien
 ```
 
-`mutt`
+La dernière étapes est d'utiliser/tester l'envoie et la réception de mail. C'est pourquoi il faut utiliser `mutt`. Pour chaques utilisateurs il faut modifier la configuration `.muttrc_user`.
+
+La ligne `set from` définit la boite de l'utilisateur `user@domain_name`.
+
+Les paramètres ssl dépendant de l'absence ou pas de certificats ssl.
+
+La ligne "set smtp_url" définit l'URL du serveur SMTP utilisé pour envoyer des e-mails sortants. Dans notre cas, le serveur SMTP est "mail.woodytoys.lab" sur le port 25.
+
+Les lignes suivantes définissent les paramètres IMAP pour Mutt. "set spoolfile" définit l'emplacement où Mutt stocke les e-mails localement. Dans notre cas, les e-mails sont stockés dans un compte IMAP appartenant à `[simon@mail.woodytoys.lab](mailto:simon@mail.woodytoys.lab)`. 
+
+`set imap_user` et `set imap_pass` définissent le nom d'utilisateur et le mot de passe pour se connecter au compte IMAP. 
+
+La ligne `set folder` définit le dossier IMAP à utiliser pour stocker les e-mails localement.
+
+Enfin, la ligne `set editor` définit l'éditeur de texte par défaut utilisé par Mutt pour composer des e-mails. Ici, l'éditeur est nano.
+
 ```
 set from="simon@woodytoys.lab"
 set ssl_starttls=no
