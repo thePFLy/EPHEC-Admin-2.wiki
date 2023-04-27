@@ -1,3 +1,5 @@
+Ajouts demandés : expliquer plus l'architecture(un serv en trusted, autre en dmz); dire pq en dmz y a 1 ou 2 containers avec nginx-reverse proxy
+
 ## Fonctionnalités :
 L'entreprise souhaite disposer de 3 sites web distincts.<br>
 -1 site de vente en ligne réservé aux revendeurs<br>
