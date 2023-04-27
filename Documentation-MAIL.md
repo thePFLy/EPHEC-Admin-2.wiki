@@ -33,7 +33,13 @@ debug_peer_level = 5
 * Ensuite, la prochaine étape va être la configuration de `master.cf` qui traite les connexions de courrier électronique soumises par les clients à travers le port SMTP.
 
 Celle-ci va varier en fonction de l'utilisation ou non d'un anti-spam et de certificats ssl.
+Ceci est la configuration par défaut a ne pas modifier sauf en cas d'ajout de paramètre pour ssl/spamassassin.
 
+On active l'authentification SASL et restreint les destinataires à ceux du réseau interne ou authentifiés.
+
+Par après, il faut définir le niveau de sécurité SSL/TLS pour les connexions SMTP soumises. 
+
+Il faut également mentionner l'utilisation de Dovecot pour l'authentification SASL.
 
 
 ```
