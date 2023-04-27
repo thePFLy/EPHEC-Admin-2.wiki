@@ -4,7 +4,9 @@
 
 ## Etapes de configuration
 
-`main.cf`
+* Pour la configuration Postfix,il faut d'abord modifier le fichier `main.cf`. Il contient des paramètres tels que le nom d'hôte, le domaine, les interfaces réseau, les restrictions de relais, les journaux, les niveaux de débogage etc... Ce fichier permet de personnaliser le comportement de Postfix pour répondre aux besoins spécifiques de l'installation et de l'administration du serveur de messagerie.
+On retrouve dans ce fichier la définition de myhostname et mydomain sous la forme `mail.domaine-name.zone` et `domain.name`. `my destination` indique les domaines pour lesquels cette machine délivrera le courrier localement, au lieu de le transmettre à une autre machine. Ici nous lisons sur toutes les interfaces. Il faut ensuite définir le réseau et les fichiers logs.
+
 ```
 myhostname = mail.woodytoys.lab
 mydomain = woodytoys.lab
