@@ -4,8 +4,15 @@
 
 ## Etapes de configuration
 
-* Pour la configuration Postfix,il faut d'abord modifier le fichier `main.cf`. Il contient des paramètres tels que le nom d'hôte, le domaine, les interfaces réseau, les restrictions de relais, les journaux, les niveaux de débogage etc... Ce fichier permet de personnaliser le comportement de Postfix pour répondre aux besoins spécifiques de l'installation et de l'administration du serveur de messagerie.
-On retrouve dans ce fichier la définition de myhostname et mydomain sous la forme `mail.domaine-name.zone` et `domain.name`. `my destination` indique les domaines pour lesquels cette machine délivrera le courrier localement, au lieu de le transmettre à une autre machine. Ici nous lisons sur toutes les interfaces. Il faut ensuite définir le réseau et les fichiers logs.
+* Pour la configuration Postfix,il faut d'abord modifier le fichier `main.cf`. 
+
+Ce fichier permet de personnaliser le comportement de Postfix pour répondre aux besoins spécifiques de l'installation et de l'administration du serveur de messagerie.
+
+On retrouve dans ce fichier la définition de myhostname et mydomain sous la forme `mail.domaine-name.zone` et `domain.name`. 
+
+`my destination` indique les domaines pour lesquels cette machine délivrera le courrier localement, au lieu de le transmettre à une autre machine. Ici nous lisons sur toutes les interfaces. 
+
+Il faut ensuite définir le réseau et le chemin des fichiers logs. 
 
 ```
 myhostname = mail.woodytoys.lab
@@ -23,7 +30,11 @@ maillog_file=/var/log/postfix.log
 debug_peer_list = woodytoys.lab
 debug_peer_level = 5
 ```
-`master.cf`
+* Ensuite, la prochaine étape va être la configuration de `master.cf` qui traite les connexions de courrier électronique soumises par les clients à travers le port SMTP.
+
+Celle-ci va varier en fonction de l'utilisation ou non d'un anti-spam et de certificats ssl.
+
+
 
 ```
 submission inet n       -       -       -       -       smtpd
