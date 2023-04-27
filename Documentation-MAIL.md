@@ -99,7 +99,7 @@ userdb {
 
 ```
 
-Ensuite pour permettre la création automatiques des users a partir du fichier texte, la configuration `newuser.sh` est indispensable car nos utilisateurs mails sont pour l'instant générer avec les comptes crées.
+* Ensuite pour permettre la création automatiques des users a partir du fichier texte, la configuration `newuser.sh` est indispensable car nos utilisateurs mails sont pour l'instant générer avec les comptes crées.
 
 Il faut changer la lignes `USERFILE="/user.txt"` par rapport au nom du fichier texte utilisé pour stocker les utilisateurs mails.
  
@@ -133,7 +133,7 @@ while read line; do
 done < "$USERFILE"
 ```
 
-Le fichier de stockage d'utilisateurs mails est `user.txt`. L'utilisateur et le mot de passes doivent être séparés par une virgules afin que le script crée correctement les utilisateurs mails.
+* Le fichier de stockage d'utilisateurs mails est `user.txt`. L'utilisateur et le mot de passes doivent être séparés par une virgules afin que le script crée correctement les utilisateurs mails.
 
 ```
 simon,simon
@@ -141,7 +141,7 @@ sebastien,sebastien
 julien,julien
 ```
 
-La dernière étapes est d'utiliser/tester l'envoie et la réception de mail. C'est pourquoi il faut utiliser `mutt`. Pour chaques utilisateurs il faut modifier la configuration `.muttrc_user`.
+* La dernière étapes est d'utiliser/tester l'envoie et la réception de mail. C'est pourquoi il faut utiliser `mutt`. Pour chaques utilisateurs il faut modifier la configuration `.muttrc_user`.
 
 La ligne `set from` définit la boite de l'utilisateur `user@domain_name`.
 
