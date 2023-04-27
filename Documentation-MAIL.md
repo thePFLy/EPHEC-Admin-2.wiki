@@ -56,7 +56,7 @@ submission inet n       -       -       -       -       smtpd
 ```
 
 
-La prochaine étape est la configuration de `dovecot.conf` ou l'on regroupe les configurations dovecot.
+* La prochaine étape est la configuration de `dovecot.conf` ou l'on regroupe les configurations dovecot.
 Ce fichier contient les paramètres de configuration pour la manière dont Dovecot doit traiter les connexions IMAP et POP3.
 
 la ligne `protocols` comme son nom l'indique permet de définir les protocoles utilisés et donc dans notre cas imap et pop3.
