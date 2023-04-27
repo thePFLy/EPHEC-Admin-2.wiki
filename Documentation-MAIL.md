@@ -6,6 +6,7 @@
 Pour ajouter ou modifier la liste des utilisateurs de messagerie et leurs mots de passe, il vous suffit de modifier le fichier `user.txt` en y ajoutant les différents utilisateurs souhaités. 
 Ceux-ci sont séparés par une virgule afin que le script puisse les récupérer correctement. Le mot de passe doit être saisi en clair et sera crypté automatiquement lors de la création de l'utilisateur. Assurez-vous que le fichier user.txt est accessible uniquement par les personnes autorisées, car il contient des informations sensibles.
 
+
 ## Envoi et réception des mails
 * Lancer les conteneurs `mail` `dns` `pc`et `pc2`au minimum.
 * Ouvrir `pc`ou `pc2` et se connecter à la session utilisateur de l'expediteur avec lequel vous voulez envoyer un mail.
