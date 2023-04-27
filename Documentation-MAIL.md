@@ -21,6 +21,94 @@ maillog_file=/var/log/postfix.log
 debug_peer_list = woodytoys.lab
 debug_peer_level = 5
 ```
+`master.cf`
+
+```
+submission inet n       -       -       -       -       smtpd
+  -o syslog_name=postfix/submission
+  -o smtpd_tls_wrappermode=no
+  -o smtpd_tls_security_level=encrypt
+  -o smtpd_sasl_auth_enable=yes
+  -o smtpd_recipient_restrictions=permit_mynetworks,permit_sasl_authenticated,reject
+  -o milter_macro_daemon_name=ORIGINATING
+  -o smtpd_sasl_type=dovecot
+  -o smtpd_sasl_path=private/auth
+
+```
+
+`dovecot.conf`
+
+```
+protocols = imap pop3
+
+ssl = no
+disable_plaintext_auth = no
+mail_privileged_group = vmail
+mail_location = maildir:/home/%u/Maildir
+
+auth_verbose = yes
+auth_mechanisms = plain 
+auth_username_format = %u 
+auth_socket_path = /var/run/dovecot/auth-client
+
+first_valid_uid = 1000
+first_valid_gid = 1000
+
+log_path = /var/log/dovecot.log
+info_log_path = /var/log/dovecot-info.log 
+
+pop3_uidl_format = %g
+
+
+passdb {
+  driver = shadow
+}
+
+userdb {
+  driver = passwd
+}
+
+```
+
+`newuser.sh` 
+
+```
+#!/bin/bash
+
+# spécification chemin vers le fichier avec les utilisateurs.
+USERFILE="/user.txt"
+
+# on boucle sur le fichier et stock les valeurs des utilisateurs et mdp
+while read line; do
+    # récuperation du mdp et utilisateurs séparés par ":"
+    username=$(echo "$line" | cut -d',' -f1)
+    password=$(echo "$line" | cut -d',' -f2)
+
+    # Si l'utilisateur existe déjà
+    if id -u "$username" >/dev/null 2>&1; then
+        echo "L'utilisateur $username existe déja"
+    else
+        # Ajouter l'utilisateur avec un mdp crypté
+        encrypted_password=$(openssl passwd -1 "$password")
+        useradd -g vmail -m "$username" -p "$encrypted_password"
+        if [ $? -eq 0 ]; then
+            echo "L'utilisateur $username a été créer avec succès"
+        else
+            echo "Erreur: impossible de créer l'utilisateur $username."
+            continue
+        fi
+    fi
+done < "$USERFILE"
+```
+
+`user.txt`
+
+```
+simon,simon
+sebastien,sebastien
+julien,julien
+```
+
 
 
 ## Ajout de clients mails
