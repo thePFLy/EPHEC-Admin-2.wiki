@@ -1,3 +1,4 @@
+Le web public n'est pas implémenté, pas même sous forme de test donc ce document n'est pas complet.
 # Arborescence
 /EPHEC-Admin-2    
 &nbsp;├──/web        
@@ -11,12 +12,12 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├──/src   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└──index.php    
 
-
+### Explication des fichiers
 * `my.cnf` est le fichier de configuration de la base de données     
 * `php.conf` est le fichier de configuration de php        
 * Le `Dockerfile` dans le dossier php permet l'utilisation de la commande `RUN docker-php-ext-install pdo_mysql`           
 * `index.php` contient le code php qui crée une connection à la DB et affiche toutes les tables et leurs contenus
-
+* à continuer
 # CRUD
 ### Ajouter et/ou modifier les tables de la DB : 
 * Rentrer dans le container 'mysql-1' en cours d'exécution. <br>
@@ -32,19 +33,17 @@ insert into jouets (nom, quantité) values ('robot', 100);<br>
 etc;
 ### Modifier les données récupérées et affichées sur la page web :
 Ouvrir le fichier index.php et modifier le contenu de la balise 'body' <br>
-
+### Ajouter un site web
+* Créer un container nginx et php
+* Aller dans le fichier de configuration du reverse-proxy pour ajouter les nouveautés
+* Aller dans le fichier de configuration du DNS pour ajouter les nouveautés
+# Configuration du SGBD : 
+Si il n'y a qu'une personne qualifiée qui gère la DB, Un utilisateur 'admin' qui a tous les droits est suffisant. Mais si le gérant ne veux pas prendre de risque ou délègue son travail à une personne non qualifiée, il est recommandé de créer et d'utiliser un 2ème utilisateur qui n'a pas les droits de suppression.
 
 # Troubleshooting        
-### Afficher les logs d'un container: 
--Option 1: via Docker Desktop->Containers->container_name->Logs<br>
--Option 2: via Visual studio->onglet 'Docker'->container_name->click droit 'View logs' <br> 
-### Arrêter les containers:         
-docker-compose stop      
-### Arrêter et supprimer les containers:       
-docker compose down      
-### Arrêter et supprimer les containers et leurs volumes:    
-docker compose down -v     
-### Arrêter et supprimer tout, y compris les images et les containers orphelins:     
-docker compose down -v --rmi all --remove-orphans         
-### Afficher les logs du navigateur:      
-Aller sur 'http://localhost/' (lorsque les containers sont up et opérationnels) et ouvrir les outils de développements    
+### Afficher les logs d'une VM azure: 
+On peut voir les 'Activity log' sur le portail azure ou utiliser un [Azure Monitor agent](https://learn.microsoft.com/en-us/azure/virtual-machines/monitor-vm).
+### Vérification par commande : 
+Sur le terminal de la VM, utiliser des commandes tels que curl, dig, nmap.   
+### Erreur fréquentes : 
+à venir.
