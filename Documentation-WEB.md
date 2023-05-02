@@ -39,7 +39,9 @@ Ouvrir le fichier index.php et modifier le contenu de la balise 'body' <br>
 * Aller dans le fichier de configuration du DNS pour ajouter les nouveautés
 # Configuration du SGBD : 
 Si il n'y a qu'une personne qualifiée qui gère la DB, Un utilisateur 'admin' qui a tous les droits est suffisant. Mais si le gérant ne veux pas prendre de risque ou délègue son travail à une personne non qualifiée, il est recommandé de créer et d'utiliser un 2ème utilisateur qui n'a pas les droits de suppression.
-
+### Mise à jour 
+Vous m'avez dit que cet aspect est manquant mais je ne comprends pas quelle partie est concernée. 
+Sinon de manière générale : aller dans la partie "explication des fichiers", trouver le document de configuration de l'élément à mettre à jour et appliquer les nouveautés.
 # Troubleshooting        
 ### Afficher les logs d'une VM azure: 
 On peut voir les 'Activity log' sur le portail azure ou utiliser un [Azure Monitor agent](https://learn.microsoft.com/en-us/azure/virtual-machines/monitor-vm).
