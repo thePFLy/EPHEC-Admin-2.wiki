@@ -32,8 +32,32 @@ Une attaque DoS est contraignante car elle immobilise le trafic et empêche de f
 
 # Identifier les contre-mesures
 
+Dissocier le serveur DNS de l'entreprise en deux serveurs. L'un deux s'occupera des requêtes internes de l'entreprise et sera placé en trusted zone. Le second sera placé dans la DMZ et gérera les requêtes entrantes et sortantes de l'entreprise. Cela limite les risques d'interceptions de requêtes possédant des contenus sensibles.
+
+Utiliser un proxy en interne. Un proxy joue le rôle d'intermédiaire entre l'émetteur et le destinataire d'une requête. Il permet d'assurer des fonctions de sécurité et de confidentialité en s'assurant de la provenance des requêtes et de leur destination. Son travail consiste également à bloquer tout trafic jugé dangereux.
+
+Mettre en place DNSSEC. Pour garantir la sécurité de nos messages, nous pouvons les signer pour en garantir l'authenticité ou les chiffrer pour s'assurer qu'ils n'ont pas été consulté pendant le transit. Pour ce faire, il nous faut une clé privée et une clé publique. Chaque zone devra posséder sa paire de clés et une chaîne de confiance devra être instauré pour garantir l'authentification des clés.
+
+Chiffrer le trafic DNS à l'aide de TLS ou HTTPS. Les requêtes DNS seront encapsulées dans des requêtes HTTP qui seront elles-mêmes encapsulés avec TLS. 
+
 # Mettre en place les contre-mesures
 
-# Documenter les risques résiduels
+Le réseau de l'entreprise devra posséder une infrastructure réseau permettant d'isoler le DNS public du réseau interne de l'entreprise. 
+
+Un serveur proxy peut être configuré aisément en fonction de votre fournisseur et de votre système d'exploitation, tout dépendra de la documentation disponible auprès de votre fournisseur. En un bref résumé, il faut communiquer le nom ou l'adresse ip du proxy ainsi que son port pour que l'appareil en question voit son trafic détourné par le proxy.
+
+Pour activer DNSSEC, il faudra le configurer sur deux niveaux. Le résolveur devra valider les records reçus et refuser ceux qu'ils ne valident pas.
+Le SOA public doit générer sa paire de clés, faire signer sa KSK par la clé privée de la zone parente, chiffrer les RR de la zone avec sa ZKS et ajouter les signatures dans la zone et enfin chiffrer la ZSK publique avec sa KSK privée et publier la ZSK signée avec la KSK publique dans la zone, le tout sous forme de RR DNSKEY.
+
+Pour le chiffrement du DNS, il nous faut l'adresse du serveur web qui se chargera de l'encapsulation. Pour mettre en place cela, il suffit d'écrire quelques lignes de code contenant le chemin menant au clé ssl, du port à écouter. 
+
+![secu](https://user-images.githubusercontent.com/71373002/236465897-55c213ac-df4b-4d70-ba2d-5376ad472753.png)
+
 
 # Assurer la maintenance (plan de suivi, monitoring, stratégies de réaction/mitigation, …)
+
+Pour le DNSSEC, les paires de clés doivent être changés régulièrement.
+
+Mettre à jour les informations du proxy.
+
+Vérifier que le serveur web qui se charge du DoH soit toujours activé et à jour.
