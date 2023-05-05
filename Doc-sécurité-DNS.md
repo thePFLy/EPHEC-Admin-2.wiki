@@ -64,3 +64,8 @@ Pour le DNSSEC, les paires de clés doivent être changés régulièrement.
 Mettre à jour les informations du proxy.
 
 Vérifier que le serveur web qui se charge du DoH soit toujours activé et à jour.
+
+
+# tableau récapitulatif
+
+![secu2](https://user-images.githubusercontent.com/71373002/236471705-ab1ae32e-effc-4b34-bde4-97c6dbc15445.png)
