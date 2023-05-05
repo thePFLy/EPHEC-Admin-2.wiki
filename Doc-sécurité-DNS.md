@@ -12,7 +12,7 @@
 
 - Une attaque par déni de service ou DoS. Consiste à faire surcharger un serveur DNS avec de requêtes en très grand nombre pour le rendre inutilisable.
 
-# Pour chaque menace, quels sont les risques associés ?  Risque = probabilité d’occurrence de la menace x impact de la menace.
+# Pour chaque menace, quels sont les risques associés ?  
 
 Si un attaquant arrive à prendre possession de notre trafic DNS, il pourra intercepter nos paquets, les falsifier ou les corrompre, voir lancer des attaques par déni de service. 
 
@@ -53,8 +53,11 @@ Pour le chiffrement du DNS, il nous faut l'adresse du serveur web qui se charger
 
 ![secu](https://user-images.githubusercontent.com/71373002/236465897-55c213ac-df4b-4d70-ba2d-5376ad472753.png)
 
+# Documenter les risques résiduels
 
-# Assurer la maintenance (plan de suivi, monitoring, stratégies de réaction/mitigation, …)
+Pour notre situation, un proxy n'est pas l'option idéale tenant compte que cela ne fait pas partie de notre offre cloud, il représente un cout supplémentaires. Néanmoins, avec l'utilisation du DNSSEC et DoH, nos informations pourront voyager en toute sécurité. 
+
+# Assurer la maintenance 
 
 Pour le DNSSEC, les paires de clés doivent être changés régulièrement.
 
