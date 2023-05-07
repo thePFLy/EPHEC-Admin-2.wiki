@@ -46,10 +46,8 @@ Utiliser des access list pour définir qui peut envoyer des requêtes.
 
 Le réseau de l'entreprise devra posséder une infrastructure réseau permettant d'isoler le DNS public du réseau interne de l'entreprise. 
 
-Un serveur proxy peut être configuré aisément en fonction de votre fournisseur et de votre système d'exploitation, tout dépendra de la documentation disponible auprès de votre fournisseur. En un bref résumé, il faut communiquer le nom ou l'adresse ip du proxy ainsi que son port pour que l'appareil en question voit son trafic détourné par le proxy.
-
 Pour activer DNSSEC, il faudra le configurer sur deux niveaux. Le résolveur devra valider les records reçus et refuser ceux qu'ils ne valident pas.
-Le SOA public doit générer sa paire de clés, faire signer sa KSK par la clé privée de la zone parente, chiffrer les RR de la zone avec sa ZKS et ajouter les signatures dans la zone et enfin chiffrer la ZSK publique avec sa KSK privée et publier la ZSK signée avec la KSK publique dans la zone, le tout sous forme de RR DNSKEY.
+Le SOA public doit générer sa paire de clés, faire signer sa KSK par la clé privée de la zone parente, chiffrer les RR de la zone avec sa ZKS et ajouter les signatures dans la zone et enfin chiffrer la ZSK publique avec sa KSK privée et publier la ZSK signée avec la KSK publique dans la zone, le tout sous forme de RR DNSKEY. Il est important de préciser que DNSSEC engendre une augmentation de l'utilisation des ressources. Il faut prendre cela en compte dans le calcul de la consommation.
 
 Pour le chiffrement du DNS, il nous faut l'adresse du serveur web qui se chargera de l'encapsulation. Pour mettre en place cela, il suffit d'écrire quelques lignes de code contenant le chemin menant au clé ssl, du port à écouter. 
 
@@ -57,7 +55,7 @@ Pour le chiffrement du DNS, il nous faut l'adresse du serveur web qui se charger
 
 # Documenter les risques résiduels
 
-Pour notre situation, un proxy n'est pas l'option idéale tenant compte que cela ne fait pas partie de notre offre cloud, il représente un cout supplémentaires. Néanmoins, avec l'utilisation du DNSSEC et DoH, nos informations pourront voyager en toute sécurité. 
+Pour notre situation, un proxy n'est pas l'option idéale tenant compte que cela ne fait pas partie de notre offre cloud, il représente un cout supplémentaires. Néanmoins, avec l'utilisation du DNSSEC et DoH, nos informations pourront voyager en toute sécurité. Un serveur proxy peut être configuré aisément en fonction de votre fournisseur et de votre système d'exploitation, tout dépendra de la documentation disponible auprès de votre fournisseur. En un bref résumé, il faut communiquer le nom ou l'adresse ip du proxy ainsi que son port pour que l'appareil en question voit son trafic détourné par le proxy.
 
 # Assurer la maintenance 
 
