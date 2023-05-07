@@ -97,3 +97,8 @@ Blacklist vérifie que le domaine n'est pas repris dans une DNSBL.
 Email deliverability envoie un mail et vérifie que ce dernier arrive correctement à destination.
 
 Régulièrement mettre à jour les clés privées et publiques.
+
+# Résumé sous forme de tableau
+
+![secu3](https://user-images.githubusercontent.com/71373002/236671849-868b8333-531f-4bde-89eb-f5d207cc12e7.png)
+
