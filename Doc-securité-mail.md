@@ -36,14 +36,29 @@ Le phishing est relatif au spam. En utilisant les bons outils, nous contreront �
 
 Le risque d'avoir nos messages lus pendant leurs transfert est grand surtout sans sécurité adéquate. C'est la porte ouverte aux fuites d'informations. ce qui pourrait être dans certains cas, très dommageable pour l'entreprise.
 
-Notre intégrité est essentiel pour maintenir une relation de confiance avec notre clientèle. Un ménage recevant un mail frauduleux avec notre adresse pourrait se sentir léser et décider de ne plus consommer chez nous.
+Notre intégrité est essentiel pour maintenir une relation de confiance avec notre clientèle. Un ménage recevant un mail frauduleux avec notre adresse pourrait se sentir léser et décider de ne plus consommer chez nous. 
+
+Se retrouver blacklisté pourrait vite arriver si on laisse des offenseurs utiliser notre identité. L'impact serait terrible, tout échange par mail deviendrait impossible.
 
 Une attaque DDOS à une faible probabilité de se produire si les flux sont surveillés ou si notre fournisseur s'occupe de veiller à cette tache. Néanmoins, son impact sur l'entreprise reste important. Si la situation est rapidement réglée, les dommages ne seront pas grands mais si la elle persiste, c'est toute l'activité qui est figée.
 
 # Classer les menaces en fonction du risque 
 
+La priorité est de sécuriser le réseaux de l'entreprise pour garantir notre intégrité et notre confidentialité.
+
+Se munir de moyens de défense contre les attaques DDOS vient en second plan.
+
+Lutter contre le spam et ses dérives reste une chose importante à mettre en place mais vient en dernier lieu.
+
 
 # Identifier les contre-mesures
+
+Des filtres anti-spam existent et sont souvent mis à jour pour contrer toutes les nouvelles menaces. En lisant le contenu du message, ces filtres décideront si le message est classé comme autorisé ou indésirable. Ils fonctionnent en consultant les listes des white-lists et black-lists et cherche si le l'émetteur est renseigné dans l'une d'elles. Ils regardent également la présence de liens et vers où ils mènent. Des analyses d'expressions et de mots pour déterminer si des mauvaises occurrences sont rencontrées. Ou encore envoyer une requête inverse pour connaître le nom du domaine de l'émetteur, cela permet de vérifier l'identité d'un individu.
+
+Cette contre-mesure cible le spam et tous ce qui en découle comme le phishing. Pour écarter tout danger, éduquer ses employés au danger d'internet reste une solution supplémentaire requise.
+
+Le chiffrement TLS pour les communications protocolaires et le chiffrement de bout en bout pour le contenu des messages. Mettre en place ces deux chiffrements permet une sécurité maximale lors du transit d'un mail. Personne à part le destinataire ne pourra en lire le contenu et impossible de le modifier en cours de route.
+
 
 
 # Mettre en place les contre-mesures
