@@ -38,7 +38,9 @@ Utiliser un proxy en interne. Un proxy joue le rôle d'intermédiaire entre l'é
 
 Mettre en place DNSSEC. Pour garantir la sécurité de nos messages, nous pouvons les signer pour en garantir l'authenticité ou les chiffrer pour s'assurer qu'ils n'ont pas été consulté pendant le transit. Pour ce faire, il nous faut une clé privée et une clé publique. Chaque zone devra posséder sa paire de clés et une chaîne de confiance devra être instauré pour garantir l'authentification des clés.
 
-Chiffrer le trafic DNS à l'aide de TLS ou HTTPS. Les requêtes DNS seront encapsulées dans des requêtes HTTP qui seront elles-mêmes encapsulés avec TLS. 
+Chiffrer le trafic DNS à l'aide de TLS ou HTTPS. Les requêtes DNS seront encapsulées dans des requêtes HTTP qui seront elles-mêmes encapsulés avec TLS.
+
+Utiliser des access list pour définir qui peut envoyer des requêtes. 
 
 # Mettre en place les contre-mesures
 
