@@ -59,7 +59,11 @@ Cette contre-mesure cible le spam et tous ce qui en découle comme le phishing. 
 
 Le chiffrement TLS pour les communications protocolaires et le chiffrement de bout en bout pour le contenu des messages. Mettre en place ces deux chiffrements permet une sécurité maximale lors du transit d'un mail. Personne à part le destinataire ne pourra en lire le contenu et impossible de le modifier en cours de route.
 
+Eviter la configuration du serveur en Open Relay. Pour ce faire, faire en sorte que le MTA n'accepte de recevoir que des emails uniquement destinés aux domaines qu'il gère, implémenter un mécanisme d'authentification lors de la soumission de mail et enfin limiter la soumission d'email aux adresses IP autorisées incluant le VPN.   
 
+Utiliser SPF pour communiquer les adresse IP autorisées à envoyer du courrier électronique. Ce faisant, le destinataire authentifier l'identité de l'émetteur.
+
+Signer les mails avec DKIM. Ce système permet à nouveau de garantir l'authenticité du message auprès du destinataire. L'émetteur utilise sa clé privée pour signer un mail et le destinataire peut demander la clé publique pour authentifier la signature.
 
 # Mettre en place les contre-mesures
 
