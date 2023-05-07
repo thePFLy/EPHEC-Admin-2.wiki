@@ -67,8 +67,31 @@ Signer les mails avec DKIM. Ce système permet à nouveau de garantir l'authenti
 
 # Mettre en place les contre-mesures
 
+Pour la sécurisation de notre serveur mail, nous avons décidé de le séparer en deux services distincts qui occuperont chacun une zone différente. Le mail interne sera situé dans la trusted zone et le mail public sera mis dans la DMZ. Cela protégera le réseau interne de l'entreprise aux menaces extérieures.
+
+Spamassassin est utilisé pour lutter contre le spam. Nous ajoutons le service sur notre serveur mail et ce dernier ce chargera d'analyser le contenu des mails pour les catégoriser en mail autorisés ou indésirables.
+
+Nous avons choisi d'utiliser également DKIM pour la signature de nos mails afin qu'aucune usurpation d'identité ne sois possible.
+
+Pour finir, nous nous assurons de configurer le serveur optimalement pour ne laisser aucune faille pour une attaque et qu'il n'ait pas la configuration d'un Open Relay.  
 
 # Documenter les risques résiduels
 
+Les communications ainsi que le contenu du mail ne seront pas chiffrés, du moins pas tout de suite. Nous nous sommes focalisés sur l'infrastructure réseau et sur la configuration du serveur pour avoir des bases solides. Nous couplons cela avec une protection contre les spams et un outil qui authentifie notre identité. Grace à ces mesures, nous nous protégeons contre de nombreux dangers comme le spoofing ou phishing.
+
+Il reste cependant des soucis de concernant la confidentialité des informations. S/MIME sera utilisé comme contre-mesure futur pour chiffrer le contenu des messages. Pour mettre en place ce système, il nous faudra obtenir un certificat auprès d'un fournisseur compétent. Il faudra ensuite donner au MUA sa clé privée et le certificat S/MIME.
+
+Pour lutter contre les attaques DDOS, il faudra mettre en place un système de surveillance de charge. NetFlow Analyzer peut servir de solution pour vérifier, visualiser et surveiller le trafic ainsi que l'utilisation du réseau.
+
 
 # Assurer la maintenance 
+
+De nombreux outils sont disponible en ligne afin de tester les configurations du serveur mail ainsi que les outils mis en place pour le sécuriser.
+
+Test Email Server établit une connexion SMTP avec le serveur MX et effectue une série de test pour s'assurer qu'il soit bien configuré.
+
+DKIM Lookup permet de vérifier qu'il existe bien une clé publique associée dans le DNS.
+
+Blacklist vérifie que le domaine n'est pas repris dans une DNSBL.
+
+Email deliverability envoie un mail et vérifie que ce dernier arrive correctement à destination.
