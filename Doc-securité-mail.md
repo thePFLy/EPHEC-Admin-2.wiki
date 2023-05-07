@@ -95,3 +95,5 @@ DKIM Lookup permet de vérifier qu'il existe bien une clé publique associée da
 Blacklist vérifie que le domaine n'est pas repris dans une DNSBL.
 
 Email deliverability envoie un mail et vérifie que ce dernier arrive correctement à destination.
+
+Régulièrement mettre à jour les clés privées et publiques.
