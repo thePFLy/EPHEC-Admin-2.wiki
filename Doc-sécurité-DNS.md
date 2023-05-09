@@ -51,7 +51,8 @@ Le SOA public doit générer sa paire de clés, faire signer sa KSK par la clé 
 
 Pour le chiffrement du DNS, il nous faut l'adresse du serveur web qui se chargera de l'encapsulation. Pour mettre en place cela, il suffit d'écrire quelques lignes de code contenant le chemin menant au clé ssl, du port à écouter. 
 
-![secu](https://user-images.githubusercontent.com/71373002/236465897-55c213ac-df4b-4d70-ba2d-5376ad472753.png)
+![Capture d’écran 2023-05-09 143045](https://github.com/thePFLy/EPHEC-Admin-2/assets/71373002/a77cb565-ce73-45f8-923c-08f1072fe363)
+
 
 # Documenter les risques résiduels
 
