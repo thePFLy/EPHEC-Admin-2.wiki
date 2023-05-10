@@ -1,2 +1,73 @@
--certificats SSL          
--gestion des users DB
+ # Risques potentiels :  
+Les serveurs web public peuvent être l'objet de nombreux types d'attaques différentes. Voici quelques exemples¹ :    
+* **Attaques par force brute**  
+Dans ce cas de figure, un attaquant, via l’utilisation d’outils spécifiques, bombarde une page d’authentification avec des valeurs d’identifiant et de mots de passe jusqu’à ce qu’il obtienne un accès à une application web.
+* **Exploitation de failles XSS**         
+Le Cross Site Scripting (abrégé XSS) est une vulnérabilité courante des applications web qui, bien exploitée, peut permettre de voler une session, remplacer une partie de l’interface utilisateur, télécharger des logiciels malveillants [etc.] via de l’injection de code (JavaScript, HTML, CSS).
+* **Injection SQL**           
+Les failles d’injection SQL permettent d’interagir avec la base de données d’une application par le biais de requêtes non-prévues. Ces failles peuvent conduire à des vols, pertes de données, une suppression ou une manipulation des données stockées.
+* **DDOS**     
+Une attaque DDoS, ou par déni de service distribué, est un type de cyberattaque qui tente de rendre un site Web ou une ressource réseau indisponible en l'inondant de trafic malveillant afin de l'empêcher de fonctionner.
+
+# Contrer les risques potentiels :  
+* **Attaques par force brute**      
+Il n'y a pas de page web public contenant une page d’authentification dans notre projet donc ce n'est pas un risque potentiel. Dans le cas où cela devient un risque, il est nécessaire de :    
+  - Limiter le nombre de connexions non valides et augmenter le délai après et entre chaque tentative de login
+  - Mettre en place un système d’authentification multi-facteurs
+* **Exploitation de failles XSS**       
+Les sites web de notre projet ne reçoivent pas de données venant de l'extérieur, ce ne sont que des sites d'affichage. 
+Dans le cas où cela devient un risque, il est nécessaire de suivre des règles strictes pour traiter les données venant de l’extérieur. Tout contenu doit être nettoyé, validé et/ou encodé avant d’être utilisé par l’application.
+* **Injection SQL**     
+Les sites web de notre projet ne sont pas conçus pour accepter des entrées utilisateur. Dans le cas où cela devient un risque, il est important d'utiliser des techniques de validation et de filtrage des données d'entrée, ainsi que de paramétriser les requêtes SQL.
+* **DDOS**     
+Nos sites web sont hébergés chez Azure qui possèdent des systèmes de protection contre les attaques DDOS.
+
+# Autres éléments de sécurité : 
+* **HTTPS**²    
+Le protocole HTTPS est une extension sécurisée du protocole HTTP, le « S » pour « Secured » signifie que les données échangées entre le navigateur de l’internaute et le site web sont chiffrées et ne peuvent en aucun cas être espionnées ou modifiées.
+Il faut donc créer des certificats SSL pour utiliser https.
+* Mettre à jour
+Il est important de garder les services dans leurs versions qui sont connues comme étant stable et sécurisée. Pour cela, il faut s'informer en lisant la documentation des services concernés et puis aller faire les changement nécessaire dans le Dockerfile.
+* Gestion des utilisateurs DB :   
+Dans notre cas, seul l'administrateur a accès à la DB donc un seul utilisateur avec tous les droits pourraient être suffisant. Mais il est préférable de créer un 2ème utilisateur qui ne possède pas les droits de suppression afin de s'assurer que même l'administrateur ne puissent pas supprimer par erreur. Si dans le futur, d'autres accès à la DB sont créés, il faudra créer d'autres utilisateurs DB avec moins d'autorisations.
+
+
+## Création des certificats SSL³ :  
+Ouvrir OpenSSL et générer les clés et les certificats :  
+`sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout nom-service-web.key -out nom-service-web.crt`     
+Créer un dossier qui contiendra 'proxy.conf' et 'ssl.conf' :     
+`proxy.conf` :  
+```
+proxy_set_header Host $host;
+proxy_set_header X-Real-IP $remote_addr;
+proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+proxy_set_header X-Forwarded-Proto $scheme;
+proxy_buffering off;
+proxy_request_buffering off;
+proxy_http_version 1.1;
+proxy_intercept_errors on;
+```
+`ssl.conf` :   
+```
+ssl_session_timeout 1d;
+ssl_session_cache shared:SSL:50m;
+ssl_session_tickets off;
+ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+ssl_ciphers 'ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-
+ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-
+SHA384:ECDHE-RSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-
+GCM-SHA384:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA256:ECDHE-ECDSA-
+AES128-SHAECDHE-RSA-AES256-SHA384:ECDHE-RSA-AES128-SHA:ECDHE-ECDSA-AES256-
+SHA384:ECDHE-ECDSA-AES256-SHA:ECDHE-RSA-AES256-SHA:DHE-RSA-AES128-SHA256:
+DHE-RSA-AES128-SHA:DHE-RSA-AES256-SHA256:DHE-RSA-AES256-SHA:ECDHE-ECDSA-
+DES-CBC3-SHA:ECDHE-RSA-DES-CBC3-SHA:EDH-RSA-DES-CBC3-SHA:AES128-GCM-SHA256:
+AES256-GCM-SHA384:AES128-SHA256:AES256-SHA256:AES128-SHA:AES256-SHA:DES-
+CBC3-SHA:!DSS';
+ssl_prefer_server_ciphers on;
+```
+
+# Sources : 
+1. * Vaadata, [Comment renforcer la sécurité de vos applications web pour contrer les attaques les plus courantes ?](https://www.vaadata.com/blog/fr/comment-renforcer-la-securite-de-vos-applications-web-pour-contrer-les-attaques-les-plus-courantes/), consulté le 9/05/2023
+   * Akamai, [Signification d'une attaque DDoS](https://www.akamai.com/fr/our-thinking/ddos#:~:text=Signification%20d'une%20attaque%20DDoS,de%20l'emp%C3%AAcher%20de%20fonctionner.), consulté le 9/05/2023
+2. * Nameshield, [ Qu’est-ce que le protocole HTTPS ?](https://www.nameshield.com/ressources/lexique/protocole-https/), consulté le 10/05/2023
+3. * Phoenixnap, [How to Deploy NGINX Reverse Proxy on Docker](https://phoenixnap.com/kb/docker-nginx-reverse-proxy), consulté le 10/05/2023
