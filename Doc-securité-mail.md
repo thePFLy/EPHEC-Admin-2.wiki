@@ -55,7 +55,8 @@ Lutter contre le spam et ses dérives reste une chose importante à mettre en pl
 
 # Identifier les contre-mesures
 
-![secu3](https://user-images.githubusercontent.com/71373002/236671849-868b8333-531f-4bde-89eb-f5d207cc12e7.png)
+
+![secu](https://github.com/thePFLy/EPHEC-Admin-2/assets/71373002/a4c4ec24-d711-4ca4-be4e-c8024d638a81)
 
 Des filtres anti-spam existent et sont souvent mis à jour pour contrer toutes les nouvelles menaces. En lisant le contenu du message, ces filtres décideront si le message est classé comme autorisé ou indésirable. Ils fonctionnent en consultant les listes des white-lists et black-lists et cherche si le l'émetteur est renseigné dans l'une d'elles. Ils regardent également la présence de liens et vers où ils mènent. Des analyses d'expressions et de mots pour déterminer si des mauvaises occurrences sont rencontrées. Ou encore envoyer une requête inverse pour connaître le nom du domaine de l'émetteur, cela permet de vérifier l'identité d'un individu.
 
