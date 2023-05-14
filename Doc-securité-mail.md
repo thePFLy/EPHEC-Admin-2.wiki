@@ -72,7 +72,7 @@ Signer les mails avec DKIM. Ce système permet à nouveau de garantir l'authenti
 
 # Mettre en place les contre-mesures
 
-Pour la sécurisation de notre serveur mail, nous avons décidé de le séparer en deux services distincts qui occuperont chacun une zone différente. Le mail interne sera situé dans la trusted zone et le mail public sera mis dans la DMZ. Cela protégera le réseau interne de l'entreprise aux menaces extérieures.
+Pour la sécurisation de notre serveur mail, nous avons décidé de le positionner en DMZ. Essentiel pour communiquer avec l'extérieur et protéger les installations internes des menaces qui pourraient accompagner ce trafic mail.
 
 Spamassassin est utilisé pour lutter contre le spam. Nous ajoutons le service sur notre serveur mail et ce dernier ce chargera d'analyser le contenu des mails pour les catégoriser en mail autorisés ou indésirables.
 
