@@ -4,6 +4,8 @@ L'intégrité de l'entreprise. Si notre serveur mail se retrouve blacklisté, il
 
 L'efficacité de nos employés. Dans le cas ou les boites mails de nos employés se feraient envahir de spam, ils prendraient trop de temps à faire le tri et donc deviendraient moins productifs.
 
+Les emails. C'est le moyen de communication de l'entreprise, il faut garantir leur intégrité et confidentialité.
+
 # Quelles sont leurs vulnérabilités et les menaces qui en découlent?  
 
 Un serveur mail peut devenir la cible d'attaquants si ces derniers décident de prendre possession de notre identité en usurpant notre serveur mail, ou l'utiliser comme relais pour l'envoi massif de spam. 
@@ -53,6 +55,8 @@ Lutter contre le spam et ses dérives reste une chose importante à mettre en pl
 
 # Identifier les contre-mesures
 
+![secu3](https://user-images.githubusercontent.com/71373002/236671849-868b8333-531f-4bde-89eb-f5d207cc12e7.png)
+
 Des filtres anti-spam existent et sont souvent mis à jour pour contrer toutes les nouvelles menaces. En lisant le contenu du message, ces filtres décideront si le message est classé comme autorisé ou indésirable. Ils fonctionnent en consultant les listes des white-lists et black-lists et cherche si le l'émetteur est renseigné dans l'une d'elles. Ils regardent également la présence de liens et vers où ils mènent. Des analyses d'expressions et de mots pour déterminer si des mauvaises occurrences sont rencontrées. Ou encore envoyer une requête inverse pour connaître le nom du domaine de l'émetteur, cela permet de vérifier l'identité d'un individu.
 
 Cette contre-mesure cible le spam et tous ce qui en découle comme le phishing. Pour écarter tout danger, éduquer ses employés au danger d'internet reste une solution supplémentaire requise.
@@ -98,7 +102,4 @@ Email deliverability envoie un mail et vérifie que ce dernier arrive correcteme
 
 Régulièrement mettre à jour les clés privées et publiques.
 
-# Résumé sous forme de tableau
-
-![secu3](https://user-images.githubusercontent.com/71373002/236671849-868b8333-531f-4bde-89eb-f5d207cc12e7.png)
 
