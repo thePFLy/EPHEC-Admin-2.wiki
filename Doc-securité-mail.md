@@ -88,6 +88,8 @@ Il reste cependant des soucis de concernant la confidentialité des informations
 
 Pour lutter contre les attaques DDOS, il faudra mettre en place un système de surveillance de charge. NetFlow Analyzer peut servir de solution pour vérifier, visualiser et surveiller le trafic ainsi que l'utilisation du réseau.
 
+Le chiffrement des protocoles SMTP/IMPA/POP avec du TLS reste un indispensable pour rendre le transit d'un mail indéchiffrable. Cette contre-mesure nous protège d'un grand nombre de menaces.
+
 
 # Assurer la maintenance 
 
