@@ -62,7 +62,7 @@ Le réseau de l'entreprise devra posséder une infrastructure réseau permettant
 Pour activer DNSSEC, il faudra le configurer sur deux niveaux. Le résolveur devra valider les records reçus et refuser ceux qu'ils ne valident pas.
 Le SOA public doit générer sa paire de clés, faire signer sa KSK par la clé privée de la zone parente, chiffrer les RR de la zone avec sa ZKS et ajouter les signatures dans la zone et enfin chiffrer la ZSK publique avec sa KSK privée et publier la ZSK signée avec la KSK publique dans la zone, le tout sous forme de RR DNSKEY. Il est important de préciser que DNSSEC engendre une augmentation de l'utilisation des ressources. Il faut prendre cela en compte dans le calcul de la consommation.
 
-Pour le chiffrement du DNS, il nous faut l'adresse du serveur web qui se chargera de l'encapsulation. Pour mettre en place cela, il suffit d'écrire quelques lignes de code contenant le chemin menant aux clés ssl, des ports à écouter. 
+Pour le chiffrement du DNS, il nous faut l'adresse du serveur web qui se chargera de l'encapsulation. Pour mettre en place cela, il suffit d'écrire quelques lignes de code contenant le chemin menant aux clés tsl et les ports à écouter. 
 
 ![Capture d’écran 2023-05-09 143045](https://github.com/thePFLy/EPHEC-Admin-2/assets/71373002/a77cb565-ce73-45f8-923c-08f1072fe363)
 
