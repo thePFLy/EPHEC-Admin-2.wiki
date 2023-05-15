@@ -32,6 +32,9 @@ Une attaque DoS est contraignante car elle immobilise le trafic et empêche de f
 
 # Identifier les contre-mesures
 
+![secu2](https://github.com/thePFLy/EPHEC-Admin-2/assets/71373002/73361e94-2397-435d-92dd-ecf165ecf94d)
+
+
 Dissocier le serveur DNS de l'entreprise en deux serveurs. L'un deux s'occupera des requêtes internes de l'entreprise et sera placé en trusted zone. Le second sera placé dans la DMZ et gérera les requêtes entrantes et sortantes de l'entreprise. Cela limite les risques d'interceptions de requêtes possédant des contenus sensibles.
 
 Utiliser un proxy en interne. Un proxy joue le rôle d'intermédiaire entre l'émetteur et le destinataire d'une requête. Il permet d'assurer des fonctions de sécurité et de confidentialité en s'assurant de la provenance des requêtes et de leur destination. Son travail consiste également à bloquer tout trafic jugé dangereux.
@@ -65,8 +68,3 @@ Pour le DNSSEC, les paires de clés doivent être changés régulièrement.
 Mettre à jour les informations du proxy.
 
 Vérifier que le serveur web qui se charge du DoH soit toujours activé et à jour.
-
-
-# tableau récapitulatif
-
-![secu2](https://user-images.githubusercontent.com/71373002/236471705-ab1ae32e-effc-4b34-bde4-97c6dbc15445.png)
