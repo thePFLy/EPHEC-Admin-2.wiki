@@ -3,6 +3,8 @@
 - Nos employés. Protéger nos utilisateurs des menaces externes comme le phishing ou la distribution de malware.
 
 - Notre intégrité. Ne pas permettre à des hackeurs d'utiliser notre nom en interceptant des échanges et les manipuler (spoofing).
+
+- Les requêtes DNS. Si ces dernières se font compromettre, nous aurons une impossibilité de communiquer avec l'extérieur car les destinataires ne recevront pas nos requêtes. Il est également possible que les postes internes se retrouvent sur des sites frauduleux à cause de requêtes DNS corrompues.
  
 # Quelles sont leurs vulnérabilités et les menaces qui en découlent?
 
@@ -11,6 +13,8 @@
 - Configurer le DNS pour qu'il accepte les requêtes récursives. Possibilité d'attaque par empoisonnement de cache (corrompre le cache DNS avec de fausses informations et permet de rediriger les personnes souhaitant nous joindre sur des sites à risques).
 
 - Une attaque par déni de service ou DoS. Consiste à faire surcharger un serveur DNS avec de requêtes en très grand nombre pour le rendre inutilisable.
+
+- Trafic à l'apparence inoffensive qui peut passer un firewall pour contaminer le réseau derrière. 
 
 # Pour chaque menace, quels sont les risques associés ?  
 
@@ -22,11 +26,13 @@ Permettant à nous comme à n'importe qui de déceler les DNS facilement attaqua
 
 C'est pourquoi le risque qu'une attaque nous cible est élevée, tout le monde peut trouver nos failles de sécurité. 
 
-L'impact d'une telle attaque peut être très grande. L'attaquant peut faire fuiter des données privées à l'entreprise ou les utiliser. Faire de l'usurpation d'identité et casser notre réputation par l'envoi de mails frauduleux. 
+L'impact d'une telle attaque peut être très grande. L'attaquant peut faire fuiter des données privées à l'entreprise ou les utiliser. Faire de l'usurpation d'identité et casser notre réputation en envoyant les personnes cherchant à nous joindre, sur des sites illégaux ou dangereux. 
 
 # Classer les menaces en fonction du risque
 
 Le Cache poisonning ou le spoofing seraient nos pires craintes car elles briseraient la confiance que possède nos consommateurs à notre égard. De plus, en interceptant certains messages, les attaquant pourraient posséder des informations sensibles et les utiliser.
+
+Le tunneling DNS permettrait à nos assaillants de faire communiquer nos postes internes avec des sites extérieurs nuisibles. Toute notre infrastructure pourrait être condamnée.
 
 Une attaque DoS est contraignante car elle immobilise le trafic et empêche de faire du profit. Cependant, l'impact serait moins lourd que les attaques citées au dessus car aucune information ne fuiteraient et aucune redirection de trafic compromettante. 
 
@@ -44,6 +50,10 @@ Mettre en place DNSSEC. Pour garantir la sécurité de nos messages, nous pouvon
 Chiffrer le trafic DNS à l'aide de TLS ou HTTPS. Les requêtes DNS seront encapsulées dans des requêtes HTTP qui seront elles-mêmes encapsulés avec TLS.
 
 Utiliser des access list pour définir qui peut envoyer des requêtes. 
+
+Surveiller le trafic DNS avec des outils comme dnsHunter pour repérer les messages suspects. Les messages potentiellement dangereux sont plus lourd que les autres car les hackeurs souhaitent faire passer le plus d'information possibles. Généralement, tous les caractères disponibles (255 pour un nom de domaine et 63 maximum pour un label) sont utilisés, rendant aisé la tache de repérer le trafic suspect.
+
+Ou utiliser un firewall DNS analysant chaque requête. 
 
 # Mettre en place les contre-mesures
 
