@@ -71,6 +71,8 @@ Pour le chiffrement du DNS, il nous faut l'adresse du serveur web qui se charger
 
 Pour notre situation, un proxy n'est pas l'option idéale tenant compte que cela ne fait pas partie de notre offre cloud, il représente un cout supplémentaires. Néanmoins, avec l'utilisation du DNSSEC et DoH, nos informations pourront voyager en toute sécurité. Un serveur proxy peut être configuré aisément en fonction de votre fournisseur et de votre système d'exploitation, tout dépendra de la documentation disponible auprès de votre fournisseur. En un bref résumé, il faut communiquer le nom ou l'adresse ip du proxy ainsi que son port pour que l'appareil en question voit son trafic détourné par le proxy.
 
+Le tunneling DNS reste également à surveiller. Des outils de surveillance peuvent être utilisés mais un firewall correctement configuré reste une solution optimale.
+
 # Assurer la maintenance 
 
 Pour le DNSSEC, les paires de clés doivent être changés régulièrement.
@@ -78,3 +80,5 @@ Pour le DNSSEC, les paires de clés doivent être changés régulièrement.
 Mettre à jour les informations du proxy.
 
 Vérifier que le serveur web qui se charge du DoH soit toujours activé et à jour.
+
+Mettre à jour le firewall DNS et des blacklists de serveurs connus pour être néfastes.
