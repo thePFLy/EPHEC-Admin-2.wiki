@@ -20,7 +20,7 @@ Ne pas utiliser le protocole https signifie que les échanges entre le navigateu
 * Utilisateurs DB :   
 Par défaut, l'utilisateur DB 'root' sera utilisé par l'administrateur et par les sites web, ce qui constitue une vulnérabilité importante.
 
-Dans notre cas, seul l'administrateur a accès à la DB donc un seul utilisateur avec tous les droits pourraient être suffisant. Mais il est préférable de créer un 2ème utilisateur qui ne possède pas les droits de suppression afin de s'assurer que même l'administrateur ne puissent pas supprimer par erreur. De plus, l'accès à la DB par le site web
+* Disponibilité :    
 
 
 # Résumé sous forme de tableau :   
