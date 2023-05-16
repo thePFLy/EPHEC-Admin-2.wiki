@@ -1,6 +1,6 @@
 # Quels sont les biens à protéger ?   
 Les données de la DB et les sites web sont à protéger.
-# Risques potentiels :  
+# Menaces :  
 Les serveurs web public peuvent être l'objet de nombreux types d'attaques différentes. Voici quelques exemples¹ :    
 * **Attaques par force brute**  
 Dans ce cas de figure, un attaquant, via l’utilisation d’outils spécifiques, bombarde une page d’authentification avec des valeurs d’identifiant et de mots de passe jusqu’à ce qu’il obtienne un accès à une application web.
@@ -12,6 +12,16 @@ Une attaque DDoS, ou par déni de service distribué, est un type de cyberattaqu
 La DB est susceptible de subir des attaques du type :   
 * **Injection SQL**           
 Les failles d’injection SQL permettent d’interagir avec la base de données d’une application par le biais de requêtes non-prévues. Ces failles peuvent conduire à des vols, pertes de données, une suppression ou une manipulation des données stockées.
+# Vulnérabilités :     
+* **HTTP**²
+Ne pas utiliser le protocole https signifie que les échanges entre le navigateur de l’internaute et le site web ne sont pas chiffrées.
+Il faut donc utiliser le protocole https afin que les données échangées soient chiffrées et ne peuvent en aucun cas être espionnées ou modifiées.
+Il faut donc créer des certificats SSL pour utiliser https.
+* Version obsolète :   
+Il est important de garder les services dans leurs versions qui sont connues comme étant stable et sécurisée. Pour cela, il faut s'informer en lisant la documentation des services concernés et puis aller faire les changement nécessaire dans le Dockerfile.
+* Gestion des utilisateurs DB :   
+Dans notre cas, seul l'administrateur a accès à la DB donc un seul utilisateur avec tous les droits pourraient être suffisant. Mais il est préférable de créer un 2ème utilisateur qui ne possède pas les droits de suppression afin de s'assurer que même l'administrateur ne puissent pas supprimer par erreur. Si dans le futur, d'autres accès à la DB sont créés, il faudra créer d'autres utilisateurs DB avec moins d'autorisations.
+
 
 # Résumé sous forme de tableau :   
 ![secu web](https://github.com/thePFLy/EPHEC-Admin-2/assets/56149268/0cab0556-733c-4970-b31a-f92fbb089e38)
@@ -29,15 +39,6 @@ Dans le cas où cela devient un risque, il est nécessaire de suivre des règles
 Les sites web de notre projet ne sont pas conçus pour accepter des entrées utilisateur. Dans le cas où cela devient un risque, il est important d'utiliser des techniques de validation et de filtrage des données d'entrée, ainsi que de paramétriser les requêtes SQL.
 * **DDOS**     
 Nos sites web sont hébergés chez Azure qui possèdent des systèmes de protection contre les attaques DDOS.
-
-# Autres éléments de sécurité : 
-* **HTTPS**²    
-Le protocole HTTPS est une extension sécurisée du protocole HTTP, le « S » pour « Secured » signifie que les données échangées entre le navigateur de l’internaute et le site web sont chiffrées et ne peuvent en aucun cas être espionnées ou modifiées.
-Il faut donc créer des certificats SSL pour utiliser https.
-* Mettre à jour
-Il est important de garder les services dans leurs versions qui sont connues comme étant stable et sécurisée. Pour cela, il faut s'informer en lisant la documentation des services concernés et puis aller faire les changement nécessaire dans le Dockerfile.
-* Gestion des utilisateurs DB :   
-Dans notre cas, seul l'administrateur a accès à la DB donc un seul utilisateur avec tous les droits pourraient être suffisant. Mais il est préférable de créer un 2ème utilisateur qui ne possède pas les droits de suppression afin de s'assurer que même l'administrateur ne puissent pas supprimer par erreur. Si dans le futur, d'autres accès à la DB sont créés, il faudra créer d'autres utilisateurs DB avec moins d'autorisations.
 
 
 ## Création des certificats SSL³ :  
