@@ -1,5 +1,6 @@
 # Quels sont les biens à protéger ?   
-Les données de la DB et les sites web sont à protéger.
+Ce qui est à protéger est l'intégrité, la confidentialité et la disponibilité de la base de données et des sites web.
+
 # Menaces :  
 Les serveurs web public peuvent être l'objet de nombreux types d'attaques différentes. Voici quelques exemples¹ :    
 * **Attaques par force brute**  
@@ -17,7 +18,7 @@ Les failles d’injection SQL permettent d’interagir avec la base de données 
 Ne pas utiliser le protocole https signifie que les échanges entre le navigateur de l’internaute et le site web ne sont pas chiffrées.
 Il faut donc utiliser le protocole https afin que les données échangées soient chiffrées et ne peuvent en aucun cas être espionnées ou modifiées.
 Il faut donc créer des certificats SSL pour utiliser https.
-* Version obsolète :   
+* Version obsolète :   ->dans maintenance
 Il est important de garder les services dans leurs versions qui sont connues comme étant stable et sécurisée. Pour cela, il faut s'informer en lisant la documentation des services concernés et puis aller faire les changement nécessaire dans le Dockerfile.
 * Gestion des utilisateurs DB :   
 Dans notre cas, seul l'administrateur a accès à la DB donc un seul utilisateur avec tous les droits pourraient être suffisant. Mais il est préférable de créer un 2ème utilisateur qui ne possède pas les droits de suppression afin de s'assurer que même l'administrateur ne puissent pas supprimer par erreur. Si dans le futur, d'autres accès à la DB sont créés, il faudra créer d'autres utilisateurs DB avec moins d'autorisations.
@@ -74,6 +75,10 @@ AES256-GCM-SHA384:AES128-SHA256:AES256-SHA256:AES128-SHA:AES256-SHA:DES-
 CBC3-SHA:!DSS';
 ssl_prefer_server_ciphers on;
 ```
+
+# Maintenance 
+* Mise à jour
+* logs?
 
 # Sources : 
 1. * Vaadata, [Comment renforcer la sécurité de vos applications web pour contrer les attaques les plus courantes ?](https://www.vaadata.com/blog/fr/comment-renforcer-la-securite-de-vos-applications-web-pour-contrer-les-attaques-les-plus-courantes/), consulté le 9/05/2023
