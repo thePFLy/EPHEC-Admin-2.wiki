@@ -16,12 +16,11 @@ Les failles d’injection SQL permettent d’interagir avec la base de données 
 # Vulnérabilités :     
 * **HTTP**²
 Ne pas utiliser le protocole https signifie que les échanges entre le navigateur de l’internaute et le site web ne sont pas chiffrées.
-Il faut donc utiliser le protocole https afin que les données échangées soient chiffrées et ne peuvent en aucun cas être espionnées ou modifiées.
-Il faut donc créer des certificats SSL pour utiliser https.
-* Version obsolète :   ->dans maintenance
-Il est important de garder les services dans leurs versions qui sont connues comme étant stable et sécurisée. Pour cela, il faut s'informer en lisant la documentation des services concernés et puis aller faire les changement nécessaire dans le Dockerfile.
-* Gestion des utilisateurs DB :   
-Dans notre cas, seul l'administrateur a accès à la DB donc un seul utilisateur avec tous les droits pourraient être suffisant. Mais il est préférable de créer un 2ème utilisateur qui ne possède pas les droits de suppression afin de s'assurer que même l'administrateur ne puissent pas supprimer par erreur. Si dans le futur, d'autres accès à la DB sont créés, il faudra créer d'autres utilisateurs DB avec moins d'autorisations.
+
+* Utilisateurs DB :   
+Par défaut, l'utilisateur DB 'root' sera utilisé par l'administrateur et par les sites web, ce qui constitue une vulnérabilité importante.
+
+Dans notre cas, seul l'administrateur a accès à la DB donc un seul utilisateur avec tous les droits pourraient être suffisant. Mais il est préférable de créer un 2ème utilisateur qui ne possède pas les droits de suppression afin de s'assurer que même l'administrateur ne puissent pas supprimer par erreur. De plus, l'accès à la DB par le site web
 
 
 # Résumé sous forme de tableau :   
@@ -40,6 +39,14 @@ Dans le cas où cela devient un risque, il est nécessaire de suivre des règles
 Les sites web de notre projet ne sont pas conçus pour accepter des entrées utilisateur. Dans le cas où cela devient un risque, il est important d'utiliser des techniques de validation et de filtrage des données d'entrée, ainsi que de paramétriser les requêtes SQL.
 * **DDOS**     
 Nos sites web sont hébergés chez Azure qui possèdent des systèmes de protection contre les attaques DDOS.
+* **HTTP**
+Il faut utiliser le protocole https afin que les données échangées entre le navigateur de l’internaute et le site web soient chiffrées et ne peuvent  être espionnées ou modifiées.
+Pour pouvoir avoir accès à HTTPS, il faut donc créer des certificats SSL.
+
+* Utilisateurs DB :   
+Dans notre cas, le seul humain qui a directement accès à la DB est l'administrateur donc un seul utilisateur ('root') avec tous les droits pourraient être suffisant. Mais il est préférable de créer un 2ème utilisateur ('admin') qui ne possède pas les droits de suppression afin de s'assurer que même l'administrateur ne puissent pas supprimer par erreur.    
+De plus, les sites web ont aussi un accès à la DB donc il est nécessaire de leur attribuer un utilisateur DB approprié. Cet utilisateur ('user') n'a besoin que des droits de lecture.
+
 
 
 ## Création des certificats SSL³ :  
@@ -78,6 +85,8 @@ ssl_prefer_server_ciphers on;
 
 # Maintenance 
 * Mise à jour
+Version obsolète :    
+Il est important de garder les services dans leurs versions qui sont connues comme étant stable et sécurisée. Pour cela, il faut s'informer en lisant la documentation des services concernés et puis aller faire les changement nécessaire dans le Dockerfile.
 * logs?
 
 # Sources : 
