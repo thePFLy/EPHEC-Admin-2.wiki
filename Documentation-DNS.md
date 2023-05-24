@@ -118,7 +118,10 @@ La première ligne consiste à empêcher quiconque de copier les informations de
 
 La deuxième ligne permet de désactiver la récursion. En activant cette option, on permet aux individus externes d'utiliser notre DNS pour leur requête. Notre résolveur décide alors que pour gagner du temps, il enregistre l'adresse de la requête et le sauvegarde dans sa cache pour ne pas devoir calculer de nouveau le chemin emprunté. Cette pratique est dangereuse car elle nous expose à des attaques par déni de service ou de cache poisoning. 
 
-Pour garantir l'authenticité de nos zones, il faut les faire signer. 
+## Sécurité
+
+Pour garantir l'authenticité de nos zones, il faut les faire signer. Nous allons utiliser DNSSEC pour parvenir à cela. 
+DNSSEC permet de garantir au destinataire que la réponse est authentique.
 
 D'abord, il faut activer DNSSEC. Ajouter ces deux lignes pour faire cela.
 
