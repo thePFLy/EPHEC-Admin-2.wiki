@@ -99,3 +99,55 @@ La preuve avec cette deuxième capture.
 
 
 ![Wireshark3](https://user-images.githubusercontent.com/71373002/231163141-f4c64980-79db-4c88-9d94-96469bedfba4.png)
+
+
+# Partie publique
+
+## Changement de configuration
+
+![query](https://github.com/thePFLy/EPHEC-Admin-2/assets/71373002/68d78f4b-4322-4c5b-b1d6-ca6d60863e5a)
+
+Cette ligne autorise n'importe qui à joindre notre DNS. Etant publique, n'importe qui peut vouloir nous joindre. Si l'on souhaite empêcher certaines personnes de nous contacter, on peut configurer des listes regroupant les adresses interdites. Il est plus simple d'accepter tout le monde et de faire des whitelists plutôt que l'inverse.  
+
+Il est important pour la sécurité du DNS de posséder ces deux lignes.
+
+
+![query](https://github.com/thePFLy/EPHEC-Admin-2/assets/71373002/9369e683-338f-4150-be84-1e6b7ea6c0c9)
+
+La première ligne consiste à empêcher quiconque de copier les informations de zone. Malgré que les informations DNS soient publiques, on peut ne pas vouloir partager ses fichiers de zone avec n'importe qui. Surtout qu'en connaissant nos informations aussi facilement, le risque d'attaque DoS grandit.
+
+La deuxième ligne permet de désactiver la récursion. En activant cette option, on permet aux individus externes d'utiliser notre DNS pour leur requête. Notre résolveur décide alors que pour gagner du temps, il enregistre l'adresse de la requête et le sauvegarde dans sa cache pour ne pas devoir calculer de nouveau le chemin emprunté. Cette pratique est dangereuse car elle nous expose à des attaques par déni de service ou de cache poisoning. 
+
+Pour garantir l'authenticité de nos zones, il faut les faire signer. 
+
+D'abord, il faut activer DNSSEC. Ajouter ces deux lignes pour faire cela.
+
+![aa](https://github.com/thePFLy/EPHEC-Admin-2/assets/71373002/175e661d-965c-4b59-98cc-5ca4164ed898)
+
+Ensuite, il faut générer ses paires de clés. Au total, nous disposerons des deux clés nous permettant de signer nos zones et deux clés qui signent les autres clés. Une publique et une privé pour chaque paire. 
+
+Pour les clé ZSK,
+
+![aa](https://github.com/thePFLy/EPHEC-Admin-2/assets/71373002/9dc0054d-bd24-44b7-8f79-19dab97aee04)
+
+Pour les clé KSK,
+
+![aa](https://github.com/thePFLy/EPHEC-Admin-2/assets/71373002/872904b0-1146-45ef-bb3e-b8ce65d0115b)
+
+Par après, il faudra ajouter les clés publiques qui contiennent l' enregistrement DNSKEY au fichier de zone. Créer un script qui se chargera de cette opération.
+
+for key in `ls Kexample.com*.key`
+do
+echo "\$INCLUDE $key">> example.com.zone
+done
+
+Signez la zone cette commande.
+
+"dnssec-signzone -A -3 $(head -c 1000 /dev/random | sha1sum | cut -b 1-16) -N INCREMENT -o example.com -t example.com.zone"
+
+Un nouveau fichier verra le jour sous le nom de "example.com.zone.signed". Il faudra renseigner ce nouveau fichier dans le named.conf lors de la déclaration des zones.
+
+
+![aa](https://github.com/thePFLy/EPHEC-Admin-2/assets/71373002/a7319c1f-32e8-4a0e-a46f-56654caf649f)
+
+Vous pouvez valider le bon fonctionnement de votre DNS publique ainsi que votre sécurité DNSSEC grâce à ce site : "https://dnssec-analyzer.verisignlabs.com/"
