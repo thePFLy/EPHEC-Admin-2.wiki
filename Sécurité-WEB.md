@@ -6,11 +6,12 @@ server_tokens: Cette directive contrôle l'affichage des informations de version
 ### https :
 Accédez au shell du conteneur Nginx
 sudo docker exec -it nginx-server-blocks_nginx_1 /bin/bash
-Installez le plugin Certbot pour Nginx
-apt-get update
+Installez le plugin Certbot pour Nginx             
+apt-get update       
 apt-get install certbot python3-certbot-nginx
 
-certbot --nginx -d l2-4.ephec-ti.be
+certbot --nginx -d www.l2-4.ephec-ti.be    
+certbot --nginx -d b2b.l2-4.ephec-ti.be          
 Suivez les instructions de Certbot pour effectuer les vérifications nécessaires et configurer le certificat SSL. Lorsque vous êtes invité à choisir une option pour la configuration de Nginx, sélectionnez celle correspondant à votre configuration actuelle du serveur Nginx.      
 
 Une fois que Certbot a terminé avec succès, il mettra à jour automatiquement la configuration de Nginx à l'intérieur du conteneur pour activer HTTPS.
