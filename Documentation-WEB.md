@@ -1,3 +1,8 @@
+L'inclusion du fichier mime.types permet à Nginx de connaître les types MIME standard et de configurer correctement les en-têtes de réponse pour les fichiers servis. Cela garantit que les navigateurs et autres clients interprètent correctement le contenu de la réponse.
+
+En résumé, la directive include /etc/nginx/mime.types; permet d'inclure la liste des types MIME standard dans la configuration de Nginx, ce qui assure une gestion appropriée des types de fichiers lors de la réponse aux requêtes des clients.
+
+
 Le web public n'est pas implémenté, pas même sous forme de test donc ce document n'est pas complet.
 # Arborescence
 /EPHEC-Admin-2    
