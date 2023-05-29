@@ -1,6 +1,6 @@
-X-Content-Type-Options: Cette directive indique aux navigateurs de ne pas deviner le type de contenu en se basant sur le contenu du fichier. Cela aide à prévenir les attaques MIME-sniffing.
-X-Frame-Options: Cette directive limite l'inclusion de votre site dans des frames ou des iframes provenant d'autres domaines, ce qui protège contre les attaques de clickjacking.
-Content-Security-Policy: Cette directive définit une politique de sécurité pour les ressources chargées sur votre site. Dans l'exemple donné, seule l'origine du site lui-même est autorisée à charger des ressources.
+X-Content-Type-Options: Cette directive indique aux navigateurs de ne pas deviner le type de contenu en se basant sur le contenu du fichier. Cela aide à prévenir les attaques MIME-sniffing.         
+X-Frame-Options: Cette directive limite l'inclusion de votre site dans des frames ou des iframes provenant d'autres domaines, ce qui protège contre les attaques de clickjacking.                 
+Content-Security-Policy: Cette directive définit une politique de sécurité pour les ressources chargées sur votre site. Dans l'exemple donné, seule l'origine du site lui-même est autorisée à charger des ressources.                
 server_tokens: Cette directive contrôle l'affichage des informations de version de votre serveur Nginx dans les en-têtes de réponse. Pour des raisons de sécurité, il est recommandé de désactiver l'affichage de ces informations en utilisant server_tokens off;.
 
 
