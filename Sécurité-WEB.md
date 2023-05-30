@@ -18,8 +18,15 @@ Une fois que Certbot a terminé avec succès, il mettra à jour automatiquement 
 
 ### user db :    
 se co à la db : sudo docker exec -it nginx-server-blocks_db_1 /bin/bash             
-puis accerder au user root : mysql -u root -p          
+puis accerder au user root : mysql -u root -p    
+creer user localhost:       
+CREATE USER 'woodytoys_user'@'localhost' IDENTIFIED BY 'mdp-user'; (cf .env)
+donner acces qu'au select :      
+GRANT SELECT ON woodytoys.* TO 'woodytoys_user'@'localhost';       
 
+### autre :     
+error_log /var/log/nginx/error.log warn; : Cette directive indique à Nginx d'écrire les erreurs dans le fichier /var/log/nginx/error.log avec le niveau de gravité "warn" (avertissement) ou supérieur.
+access_log /var/log/nginx/access.log combined; : Cette directive indique à Nginx d'écrire les journaux d'accès dans le fichier /var/log/nginx/access.log en utilisant le format de journal "combined".
 
 
 # Quels sont les biens à protéger ?   
