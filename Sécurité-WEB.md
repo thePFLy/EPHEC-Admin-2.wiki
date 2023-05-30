@@ -16,6 +16,9 @@ Suivez les instructions de Certbot pour effectuer les vérifications nécessaire
 
 Une fois que Certbot a terminé avec succès, il mettra à jour automatiquement la configuration de Nginx à l'intérieur du conteneur pour activer HTTPS.
 
+### user db :    
+se co à la db : sudo docker exec -it nginx-server-blocks_db_1 /bin/bash             
+puis accerder au user root : mysql -u root -p          
 
 
 
