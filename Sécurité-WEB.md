@@ -25,8 +25,9 @@ donner acces qu'au select :
 GRANT SELECT ON woodytoys.* TO 'woodytoys_user'@'localhost';       
 
 ### autre :     
-error_log /var/log/nginx/error.log warn; : Cette directive indique à Nginx d'écrire les erreurs dans le fichier /var/log/nginx/error.log avec le niveau de gravité "warn" (avertissement) ou supérieur.
-access_log /var/log/nginx/access.log combined; : Cette directive indique à Nginx d'écrire les journaux d'accès dans le fichier /var/log/nginx/access.log en utilisant le format de journal "combined".
+error_log /var/log/nginx/error.log warn; : Cette directive indique à Nginx d'écrire les erreurs dans le fichier /var/log/nginx/error.log avec le niveau de gravité "warn" (avertissement) ou supérieur.          
+access_log /var/log/nginx/access.log combined; : Cette directive indique à Nginx d'écrire les journaux d'accès dans le fichier /var/log/nginx/access.log en utilisant le format de journal "combined".                   
+(Le format "combined" est généralement utilisé car il fournit un ensemble complet d'informations sur chaque requête, ce qui peut être utile pour l'analyse des journaux, le suivi des erreurs, la détection des attaques ou les audits de sécurité.)
 
 
 # Quels sont les biens à protéger ?   
