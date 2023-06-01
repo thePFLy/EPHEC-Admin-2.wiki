@@ -184,6 +184,8 @@ Ceux-ci sont séparés par une virgule afin que le script puisse les récupérer
 * Pour envoyer un mail à un autre utilisateur du réseau, taper `mutt -s "Subject of the Email" destinataire@woodytoys.lab`
 * Ensuite appuyer sur `y` pour envoyer le message,`t` pour modifier le destinataire, `a` pour joindre des fichiers, `s` pour modifier le sujet ou encore `q` pour quitter mutt
 
+# Partie publique
+
 
 ## Maintenance
 ### commandes utiles
