@@ -194,6 +194,114 @@ La configuration du service de messagerie en public diffère de la configuration
 * Ports: Il va en effet falloir ouvrir des ports sur le VPS afin d'assurer l'envoi des mails sortant et la réception des mails entrants.
 
 ## Changement au niveau de la configuration 
+* Appliquer des changements au Dockerfile: Nous allons ajouter plusieurs lignes pour gérer nottamment la sécurité:
+```
+FROM ubuntu:latest
+# installation des dépendances postfix & dovecot
+RUN apt update && \
+    DEBIAN_FRONTEND=noninteractive\
+    apt install -y --no-install-recommends \
+        postfix\
+        dovecot-core \
+        dovecot-imapd \
+        dovecot-pop3d \
+        openssl\
+        ca-certificates\
+        net-tools\
+        spamassassin\
+        opendkim\
+        opendkim-tools\
+        postfix-policyd-spf-python\
+        opendmarc\
+        spamc
+
+
+VOLUME ["/ssl_private", "/ssl_certs"]
+
+# dkim
+RUN gpasswd -a postfix opendkim
+RUN mkdir -p /etc/opendkim/
+RUN mv /etc/opendkim.conf /etc/opendkim/
+RUN ln -s /etc/opendkim/opendkim.conf /etc/opendkim.conf
+
+#RUN openssl genrsa -out /etc/opendkim/opendkim.key 1024
+#RUN openssl rsa -in /etc/opendkim/opendkim.key -pubout -out /etc/opendkim/opendkim.pub.key
+COPY /opendkim/opendkim.key /etc/opendkim/opendkim.key
+COPY /opendkim/opendkim.pub.key /etc/opendkim/opendkim.pub.key
+RUN chmod "u=rw,o=,g=" /etc/opendkim/opendkim.key
+RUN chown opendkim:opendkim /etc/opendkim/opendkim.key
+
+COPY /opendkim/opendkim.conf /etc/opendkim/opendkim.conf
+
+COPY /opendkim/SigningTable /etc/opendkim/SigningTable
+COPY /opendkim/TrustedHosts /etc/opendkim/TrustedHosts
+COPY /opendkim/KeyTable /etc/opendkim/KeyTable
+
+#dmarc
+COPY /opendmarc/opendmarc.conf /etc/opendmarc.conf
+
+# spf
+COPY /spf/policyd-spf.conf /etc/postfix-policyd-spf-python/policyd-spf.conf
+
+# ssl script
+COPY ssl/init_ssl.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/init_ssl.sh
+
+# spamassassin
+COPY spamassassin/local.cf /etc/spamassassin/local.cf
+COPY spamassassin/spamassassin /etc/default/spamassassin
+RUN adduser spamd --disabled-login
+```
+Dans le Dockerfile de la partie publique du mail, nous ajoutons les packages `openssl et ca-certificates` afin de générer des certificats TLS. `opendkim et opendkim-tools` vont quant à eu servir à l'ajout de signature sur le courrier sortant. Dernièrement nous avons `opendmarc` et `postfix-policyd-spf-python` à installer.
+
+La copie des différents fichiers de configuration de sécurité font aussi partie des ajouts pour la partie publique.
+
+* Appliquer des changements au fichier main.cf:
+```
+mydestination = $myhostname localhost.$mydomain localhost $mydomain
+inet_interfaces = all
+
+home_mailbox = Maildir/
+smtpd_banner = $myhostname ESMTP $mail_name
+
+mynetworks = 0.0.0.0/0
+smtpd_relay_restrictions = permit_mynetworks, reject
+
+smtpd_tls_cert_file=/etc/ssl/certs/server.crt
+smtpd_tls_key_file=/etc/ssl/private/server.key
+smtpd_use_tls=yes
+smtpd_tls_session_cache_database = btree:${data_directory}/smtpd_scache
+smtp_tls_session_cache_database = btree:${data_directory}/smtp_scache
+smtpd_tls_cert_file=/etc/ssl/certs/server.crt
+smtpd_tls_key_file=/etc/ssl/private/server.key
+smtpd_tls_auth_only = yes
+smtp_tls_security_level = may
+smtpd_tls_security_level = may
+
+milter_default_action = accept
+milter_protocol = 6
+smtpd_milters = inet:localhost:12345
+non_smtpd_milters = inet:localhost:12345
+
+smtpd_recipient_restrictions =
+        permit_mynetworks
+        reject_unauth_destination
+        reject_unknown_sender_domain
+        reject_unknown_recipient_domain
+        check_policy_service unix:private/policy-spf
+```
+
+Le bout de code ou sont défini tout les paramètres de configuration avec smtp et smtpd servent à définir le chemin des certificats ssl `smtpd_tls_cert_file=/etc/ssl/certs/server.crt et smtpd_tls_key_file=/etc/ssl/private/server.key`, on définit aussi l'utilisation de tls/ssl "obligatoire". Les autres paramètre de ce code ne sont pas à modifier.
+
+Nous avons ensuite les lignes "milter":
+`milter_default_action = accept` spécifie l'action par défaut pour le filtre Milter. Ici je l'ai définie sur "accept", ce qui signifie que le courrier électronique est accepté si aucune autre action n'est spécifiée par les filtres Milter.
+
+`milter_protocol = 6` spécifie la version du protocole utilisée par le filtre Milter.
+
+`smtpd_milters et non_smtpd_milters` spécifient les adresses des filtres utilisés respectivement pour les connexions SMTPD. Ici le filtre Milter est configuré pour écouter en local sur le port 12345.
+
+la dernière partie est la configuration de spf. La ligne définit les restrictions lors du traitement des destinataires par le serveur de messagerie
+
 
 ## Sécurisation pour la partie publique
 
