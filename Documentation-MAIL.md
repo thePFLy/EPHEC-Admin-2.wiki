@@ -185,7 +185,17 @@ Ceux-ci sont séparés par une virgule afin que le script puisse les récupérer
 * Ensuite appuyer sur `y` pour envoyer le message,`t` pour modifier le destinataire, `a` pour joindre des fichiers, `s` pour modifier le sujet ou encore `q` pour quitter mutt
 
 # Partie publique
+La configuration du service de messagerie en public diffère de la configuration interne, mais elle nécessite également des mesures de sécurité supplémentaires et des modifications de fichiers de configuration pour assurer son bon fonctionnement.
 
+* Sécurité : Il va falloir mettre en place des mesures de sécurité robustes pour protéger les données sensibles et prévenir les attaques.Ca inclu l'utilisation de Tls, SPF et autre...
+
+* Fichiers de configuration : Différents fichiers de configuration doivent être modifiés pour configurer le service mail public. De plus certains fichiers et dossier pour la configuration  de la sécurité vont être ajoutés.
+
+* Ports: Il va en effet falloir ouvrir des ports sur le VPS afin d'assurer l'envoi des mails sortant et la réception des mails entrants.
+
+## Changement au niveau de la configuration 
+
+## Sécurisation pour la partie publique
 
 ## Maintenance
 ### commandes utiles
