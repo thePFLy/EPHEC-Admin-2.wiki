@@ -12,4 +12,5 @@
 * [[Analyse MAIL]]
 * [[Configuration MAIL]]
 * [[Documentation MAIL]]
+* [[Documentation MAIL public]]
 * [[Doc securité mail]]
