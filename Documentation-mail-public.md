@@ -196,3 +196,60 @@ Mail_From_softfail = SoftFail
 
 Le reste ne doit pas être modifié.
 
+* DKIM:
+Le fichier `KeyTable`
+```
+# nom de domaine        nom de domaine  selector   fichier clef priv
+l2-4.ephec-ti.be        l2-4.ephec-ti.be:dkim:/etc/opendkim/opendkim.key
+```
+on définit la clé secrète utilisée pour signer les mails sortants.
+
+La configuration des fichiers `SigningTable` et `TrustedHosts ne doivent pas être modifier mis à part pour le changement de nom de domaine.
+
+les fichiers `opendkim.key` et `opendkim.pub.key` sont les clés privé et publiques créer la première fois du lancement du Dockerfile. Il faut donc les copier une seule fois dans ces fichiers.
+
+Configuration du fichier `opendkim.conf`:
+```
+# Log to syslog
+Syslog                  yes
+SyslogSuccess           yes
+LogWhy                  yes
+UMask                   002
+
+Domain                  l2-4.ephec-ti.be
+KeyFile                 /etc/opendkim/opendkim.key
+Selector                dkim
+
+Canonicalization        simple
+Mode                    sv
+
+X-Header                yes
+
+OversignHeaders         From
+
+Socket                  inet:12345@localhost
+
+KeyTable refile:/etc/opendkim/KeyTable
+SigningTable refile:/etc/opendkim/SigningTable
+
+ExternalIgnoreList /etc/opendkim/TrustedHosts
+InternalHosts /etc/opendkim/TrustedHosts
+```
+Si les étapes précédentes on bien été respectées, ne rien changer dans ce fichier.
+
+* Ajout de la sécurité mail à la zone .signed:
+```
+
+@ IN TXT "v=spf1 mx ~all"
+
+mail._domainkey  IN    TXT     ( "v=DKIM1; h=sha256; k=rsa; "
+          "p=MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAlzQ0lw4POzyCvi8NynVXurgMCzTNb1TBXjxo2xKIwum1QkmGChLVkTzSKkz9fo7kmKK7FLQlxlZK22R5P9XXno0tWm5+gyvmmI7WV1GFQfQCsrTkWFHOSU2ubR7YZVUqIeSJ7/yfWT7nMSS8YMkhbKMmoSeB8zxdvcNv07hVVk2oJFkT2o1AQAZDWUnAgDHY26osWvVbCuxSSe"
+          "gH3v1Seudm54dC0t38wiQ3e5KHPO0ud9PFn/Jc8JoQzSCKPNT++9madYH4Pa/RaVH2d1+z4uxmoE+CI8R9b6wA0jTPXR5s9EFE0v7801UUkUQe5NJhnJSWXTIGiJpVoiP7ldG6mj8gTJ9Ulys6T3g5oVxm45izleXEZjH6bLzlANu7FIJhTXPcgdfDPLEC13sLjLWbd4wZ2kUWGXe7KV9Zk6zozaurEbcBnJzd5cgnKaqk9yZCgGb3ffN5"
+          "QLw+4iYwM0Q6EkX/oGUsRGVByzTj3JgRRbS2caNIaHVic5/RuGUlfmC5t4T3GJxUzRZaAYC1e7pVxidW1Sm2v52g0baicdhHWSsXE+44IIPKZ3eP73ABHBcd7alKI0YyhNSyjhrOOXYqrh1vTgxwiA5V7dRE0nV5Pj6gAEojRKR1nz7lg2tQid+fqvkFEG1m4fDRbeoF/3YImFhu+Xz48iefCsPCxk9whicCAwEAAQ==" )
+
+_dmarc IN TXT "v=DMARC1; p=quarantine; sp=quarantine; rua=mailto:tmpmail@l2-4.ephec-ti.be.; ruf=mailto:tmpmail@l2-4.ephec-ti.be.; fo=1"
+```
+Ces ressources record permettent de mettre en place spf, dkim et dmarc.
+La ligne à modifiée est `mail._domainkey  IN    TXT     ( "v=DKIM1; h=sha256; k=rsa; "votre clé publique")`. Allez simplement chercher cette clé dans le fichier `opendkim.key`
+
+
