@@ -254,6 +254,8 @@ RUN adduser spamd --disabled-login
 ```
 Dans le Dockerfile de la partie publique du mail, nous ajoutons les packages `openssl et ca-certificates` afin de générer des certificats TLS. `opendkim et opendkim-tools` vont quant à eu servir à l'ajout de signature sur le courrier sortant. Dernièrement nous avons `opendmarc` et `postfix-policyd-spf-python` à installer.
 
+Les lignes `RUN openssl genrsa -out /etc/opendkim/opendkim.key 1024 et RUN openssl rsa -in /etc/opendkim/opendkim.key -pubout -out /etc/opendkim/opendkim.pub.key` doivent être uncomment la première fois que vous lancer le Dockerfile, lorsque vous l'avez lancé copiez les ces clés dans le dossier ssl.
+
 La copie des différents fichiers de configuration de sécurité font aussi partie des ajouts pour la partie publique.
 
 * Appliquer des changements au fichier main.cf:
@@ -302,8 +304,82 @@ Nous avons ensuite les lignes "milter":
 
 la dernière partie est la configuration de spf. La ligne définit les restrictions lors du traitement des destinataires par le serveur de messagerie
 
+* Ajout de configuration au niveau du fichier postfix `master.cf`:
+```
+submission inet n       -       -       -       -       smtpd
+  -o content_filter=spamassassin
+  -o syslog_name=postfix/submission
+  -o smtpd_tls_wrappermode=no
+  -o smtpd_tls_security_level=encrypt
+  -o smtpd_sasl_auth_enable=yes
+  -o smtpd_recipient_restrictions = permit_mynetworks,permit_sasl_authenticated,reject
+  -o milter_macro_daemon_name=ORIGINATING
+  -o smtpd_sasl_type=dovecot
+  -o smtpd_sasl_path=private/auth
+
+spamassassin unix -     n       n       -       -       pipe
+user=spamd argv=/usr/bin/spamc -f -e
+/usr/sbin/sendmail -oi -f ${sender} ${recipient}
+
+policyd-spf  unix  -       n       n       -       0       spawn
+    user=policyd-spf argv=/usr/bin/policyd-spf
+```
+Ces lignes de configuration définissent les paramètres pour SMTP dans Postfix. Il y'a les fonctionnalités comme le filtrage des courriels avec SpamAssassin, l'authentification SASL, les restrictions des destinataires et l'intégration avec Dovecot pour l'authentification des utilisateurs. Il est recommandé de ne pas modifier cette configuration.
+
+* Ajout du fichier opendmarc.conf dans le dossier `opendmarc` 
+`Socket  inet:8893@localhost`
+Nous définissons ici seulement le socker utilisé par dmarc.
 
 ## Sécurisation pour la partie publique
+* COnfiguration Spamassassin:
+1. `local.cf`:
+```
+rewrite_header Subject ***** SPAM _SCORE_ *****
+report_safe             0
+required_score          5.0
+use_bayes               1
+use_bayes_rules         1
+bayes_auto_learn        1
+skip_rbl_checks         0
+use_razor2              0
+use_dcc                 0
+use_pyzor               0
+
+logfile /var/log/spamassassin/spamd.log
+logformat raw
+```
+Il n'y a rien a changer mis à part si vous voulez modifier le seuil de score nécessaire pour qu'un courrier soit considéré comme spam: `required_score 5.0`.
+
+2. spamassassin
+```
+ENABLED=1
+SPAMD_HOME="/home/spamd/"
+OPTIONS="--create-prefs --max-children 5 --username spamd --helper-home-dir ${SPAMD_HOME} -s ${SPAMD_HOME}spamd.log"
+PIDFILE="${SPAMD_HOME}spamd.pid"
+CRON=1spamc -t < /home/user/message.txt 
+```
+Ce fichier de configuration permet de définir les paramètres et chemins nécessaires pour lancer le service spamd avec les options souhaités.
+
+* SPF
+`policyd-spf.conf`: vérification pour le connexions entrantes
+```
+debug_level = 1
+TestOnly = 1
+skip_addresses = 127.0.0.0/8, ::1, ::ffff:127.0.0.0/104
+HELO_reject = Fail
+Mail_From_reject = Fail
+PermError_Defer = False
+TempError_Defer = False
+PermError_reject = False
+TempError_reject = False
+HELO_softfail = SoftFail
+Mail_From_softfail = SoftFail
+```
+
+`debug_level = 1` active le niveau de débogage pour les logs du service SPF. et `TestOnly = 1` active le mode de test, ce qui signifie que les actions SPF ne seront pas bloquantes.
+`skip_addresses = 127.0.0.0/8, ::1, ::ffff:127.0.0.0/104` spécifie les adresses IP qui seront ignorées lors de la vérification SPF, notamment les adresses locales.
+
+Le reste ne doit pas être modifié.
 
 ## Maintenance
 ### commandes utiles
