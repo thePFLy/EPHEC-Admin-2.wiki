@@ -175,7 +175,63 @@ server {
 `include fastcgi_params;` : Cette directive inclut le fichier de configuration "fastcgi_params" qui contient des paramètres FastCGI standard pour le traitement des requêtes PHP. Cela assure la transmission correcte des informations entre Nginx et le serveur FastCGI.
     
 ->Tous ce qui suit est généré automatiquement par certbot et est expliqué dans la partie sécurité web.
+--------------------------------
+`docker-compose.yml`
+```
+version: '3'
+services:
+  nginx:
+    image: nginx:latest
+    ports:
+      - 80:80
+      - 443:443
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./sites-available:/etc/nginx/sites-available
+      - ./sites-enabled:/etc/nginx/sites-enabled
+      - ./html:/var/www/html
+    networks:
+      - mon_reseau
+      
+  db:
+    image: mysql:5.7
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+    - mon_reseau
 
+  php:
+    build:
+      context: ./html/backend
+      dockerfile: Dockerfile
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - ./html/backend/index.php:/var/www/html/index.php
+    networks:
+      - mon_reseau
+
+networks:
+  mon_reseau:
+   driver: bridge
+
+volumes:
+  db_data:
+```
+Ce fichier docker-compose.yml définit une configuration pour exécuter les services Nginx, MySQL et PHP dans des conteneurs Docker, en les connectant au même réseau "mon_reseau".        
+Les **volumes **du service nginx lui permettent de stocker les fichiers concernant les sites webs.(.conf, .html, etc)             
+Le **volume **du service php lui permet de stocker les fichiers concernant le code php.            
+Le **volume **du service db lui permet de stocker les données de la base de données.              
+La variable **environment** est utilisée pour donner au service php et db les données de connexion à la DB qui sont cachés dans un fichier .env.
 
 
 
