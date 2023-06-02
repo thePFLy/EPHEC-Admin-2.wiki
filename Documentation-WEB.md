@@ -247,7 +247,9 @@ Le **volume **du service php lui permet de stocker les fichiers concernant le co
 Le **volume **du service db lui permet de stocker les données de la base de données.              
 La variable **environment** est utilisée pour donner au service php et db les données de connexion à la DB qui sont cachés dans un fichier .env.
 
-
+----------------------
+`.env`
+Contient les données de connexion à la DB.
 
 
 # CRUD
