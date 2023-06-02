@@ -5,6 +5,9 @@ Afin de ne pas montrer le mot de passe de la DB dans une vidéo publique, unique
 ->mysql -u root -p              
 ->copier/coller mot de passe root user DB              
 ->use woodytoys                
-->insert into products (nom, quantité) values ('toys', 999);                  
+->insert into products (nom, quantité) values ('toys', 999);     
+
+Sécurité mail (Moers Simon):
+[sécu mail démo spf dkim dmarc](https://ephec-my.sharepoint.com/:v:/g/personal/he202071_students_ephec_be/EQO5_6Ia9NNFj6h6e_M4ubkByQmeHo5VeTXk9zhCLBLjOQ?e=I6Ga8x)             
 
 
