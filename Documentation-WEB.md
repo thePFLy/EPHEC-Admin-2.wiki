@@ -188,6 +188,7 @@ server {
 `include fastcgi_params;` : Cette directive inclut le fichier de configuration "fastcgi_params" qui contient des paramètres FastCGI standard pour le traitement des requêtes PHP. Cela assure la transmission correcte des informations entre Nginx et le serveur FastCGI.
     
 ->Tous ce qui suit est généré automatiquement par certbot et est expliqué dans la partie sécurité web.
+
 --------------------------------
 `docker-compose.yml`
 ```
