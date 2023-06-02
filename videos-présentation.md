@@ -1,5 +1,5 @@
 Présentation des sites publics en https et ajout en direct d'1 élément dans la DB. (Par Fantuzzi Sébastien) :       
-https://drive.google.com/file/d/1k5J76ff911eDamyTHKq-S8ZhNfpwGID3/view?usp=sharing
+https://drive.google.com/file/d/1k5J76ff911eDamyTHKq-S8ZhNfpwGID3/view?usp=sharing        
 Afin de ne pas montrer le mot de passe de la DB dans une vidéo publique, uniquement le navigateur est visible. Mais voici un bref résumé de ce qu'il se passe en arrière-plan :      
 ->sudo docker exec -it nginx-server-blocks_db_1 /bin/bash                  
 ->mysql -u root -p              
