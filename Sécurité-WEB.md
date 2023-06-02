@@ -3,18 +3,6 @@ X-Frame-Options: Cette directive limite l'inclusion de votre site dans des frame
 Content-Security-Policy: Cette directive définit une politique de sécurité pour les ressources chargées sur votre site. Dans l'exemple donné, seule l'origine du site lui-même est autorisée à charger des ressources.                
 server_tokens: Cette directive contrôle l'affichage des informations de version de votre serveur Nginx dans les en-têtes de réponse. Pour des raisons de sécurité, il est recommandé de désactiver l'affichage de ces informations en utilisant server_tokens off;.
 
-### https :
-Accédez au shell du conteneur Nginx
-sudo docker exec -it nginx-server-blocks_nginx_1 /bin/bash
-Installez le plugin Certbot pour Nginx             
-apt-get update       
-apt-get install certbot python3-certbot-nginx
-
-certbot --nginx -d www.l2-4.ephec-ti.be    
-certbot --nginx -d b2b.l2-4.ephec-ti.be          
-Suivez les instructions de Certbot pour effectuer les vérifications nécessaires et configurer le certificat SSL. Lorsque vous êtes invité à choisir une option pour la configuration de Nginx, sélectionnez celle correspondant à votre configuration actuelle du serveur Nginx.      
-
-Une fois que Certbot a terminé avec succès, il mettra à jour automatiquement la configuration de Nginx à l'intérieur du conteneur pour activer HTTPS.
 
 ### user db :    
 se co à la db : sudo docker exec -it nginx-server-blocks_db_1 /bin/bash             
@@ -70,59 +58,73 @@ Dans le cas où cela devient un risque, il est nécessaire de suivre des règles
 * **Injection SQL**     
 Les sites web de notre projet ne sont pas conçus pour accepter des entrées utilisateur. Dans le cas où cela devient un risque, il est important d'utiliser des techniques de validation et de filtrage des données d'entrée, ainsi que de paramétriser les requêtes SQL.
 * **DDOS**     
-Nos sites web sont hébergés chez Azure qui possèdent des systèmes de protection contre les attaques DDOS.
+Nos sites web sont hébergés chez OVH qui possèdent des systèmes de protection contre les attaques DDOS.
 * **HTTP**
 Il faut utiliser le protocole https afin que les données échangées entre le navigateur de l’internaute et le site web soient chiffrées et ne peuvent  être espionnées ou modifiées.
 Pour pouvoir avoir accès à HTTPS, il faut donc créer des certificats SSL.
+* Configuration réalisées dans les fichiers .conf :               
+`add_header X-Content-Type-Options nosniff;` : Cette directive ajoute un en-tête HTTP X-Content-Type-Options à la réponse du serveur. L'option nosniff indique aux navigateurs de ne pas tenter de deviner le type de contenu en se basant sur le contenu réel du fichier. Cela renforce la sécurité en empêchant les attaques basées sur la mauvaise interprétation du type de contenu.
+
+`add_header X-Frame-Options "SAMEORIGIN";` : Cette directive ajoute un en-tête HTTP X-Frame-Options à la réponse du serveur. La valeur "SAMEORIGIN" indique aux navigateurs que le site peut être inclus dans une frame ou un iframe uniquement si l'URL d'origine est du même domaine. Cela aide à prévenir les attaques de détournement de clic et de framing.
+
+`add_header Content-Security-Policy "default-src 'self'";` : Cette directive ajoute un en-tête HTTP Content-Security-Policy à la réponse du serveur. La valeur "default-src 'self'" définit la politique de sécurité par défaut pour les ressources chargées sur la page. Dans cet exemple, il autorise uniquement les ressources à être chargées à partir du même domaine ('self'). Cela limite les risques liés à l'inclusion de ressources provenant de domaines tiers potentiellement non sécurisés.
+
+`server_tokens off;` : Cette directive désactive l'envoi des informations de version du serveur Nginx dans les en-têtes de réponse HTTP. Cela limite la divulgation d'informations sur la configuration du serveur et renforce la sécurité en évitant de fournir des informations potentiellement exploitables aux attaquants.
 
 * Utilisateurs DB :   
-Dans notre cas, le seul humain qui a directement accès à la DB est l'administrateur donc un seul utilisateur ('root') avec tous les droits pourraient être suffisant. Mais il est préférable de créer un 2ème utilisateur ('admin') qui ne possède pas les droits de suppression afin de s'assurer que même l'administrateur ne puissent pas supprimer par erreur.    
-De plus, les sites web ont aussi un accès à la DB donc il est nécessaire de leur attribuer un utilisateur DB approprié. Cet utilisateur ('user') n'a besoin que des droits de lecture.
+Dans notre cas, le seul humain qui a directement accès à la DB est l'administrateur donc un seul utilisateur ('root') avec tous les droits pourraient être suffisant. Mais il est préférable de créer un 2ème utilisateur ('admin') qui ne possède pas les droits de suppression afin de s'assurer que même l'administrateur ne puissent pas supprimer par erreur mais il ne sera pas créer dans le cadre de ce prototype.    
+De plus, les sites web ont aussi un accès à la DB donc il est nécessaire de leur attribuer un utilisateur DB approprié. Cet utilisateur ('woodytoys_user') n'a, comme expliqué dans la documention web, que le droit de SELECT.
 
 
 
-## Création des certificats SSL³ :  
-Ouvrir OpenSSL et générer les clés et les certificats :  
-`sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout nom-service-web.key -out nom-service-web.crt`     
-Créer un dossier qui contiendra 'proxy.conf' et 'ssl.conf' :     
-`proxy.conf` :  
-```
-proxy_set_header Host $host;
-proxy_set_header X-Real-IP $remote_addr;
-proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-proxy_set_header X-Forwarded-Proto $scheme;
-proxy_buffering off;
-proxy_request_buffering off;
-proxy_http_version 1.1;
-proxy_intercept_errors on;
-```
-`ssl.conf` :   
-```
-ssl_session_timeout 1d;
-ssl_session_cache shared:SSL:50m;
-ssl_session_tickets off;
-ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
-ssl_ciphers 'ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-
-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-
-SHA384:ECDHE-RSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-
-GCM-SHA384:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA256:ECDHE-ECDSA-
-AES128-SHAECDHE-RSA-AES256-SHA384:ECDHE-RSA-AES128-SHA:ECDHE-ECDSA-AES256-
-SHA384:ECDHE-ECDSA-AES256-SHA:ECDHE-RSA-AES256-SHA:DHE-RSA-AES128-SHA256:
-DHE-RSA-AES128-SHA:DHE-RSA-AES256-SHA256:DHE-RSA-AES256-SHA:ECDHE-ECDSA-
-DES-CBC3-SHA:ECDHE-RSA-DES-CBC3-SHA:EDH-RSA-DES-CBC3-SHA:AES128-GCM-SHA256:
-AES256-GCM-SHA384:AES128-SHA256:AES256-SHA256:AES128-SHA:AES256-SHA:DES-
-CBC3-SHA:!DSS';
-ssl_prefer_server_ciphers on;
-```
+## Création des certificats SSL :  
+Accédez au shell du conteneur Nginx :             
+`sudo docker exec -it nginx-server-blocks_nginx_1 /bin/bash`              
+Installez le plugin Certbot pour Nginx                
+apt-get update       
+apt-get install certbot python3-certbot-nginx       
+
+certbot --nginx -d www.l2-4.ephec-ti.be       
+certbot --nginx -d b2b.l2-4.ephec-ti.be           
+Suivez les instructions de Certbot pour effectuer les vérifications nécessaires et configurer le certificat SSL. Lorsque vous êtes invité à choisir une option pour la configuration de Nginx, sélectionnez celle correspondant à votre configuration actuelle du serveur Nginx.       
+Une fois que Certbot a terminé avec succès, il mettra à jour automatiquement la configuration de Nginx à l'intérieur du conteneur pour activer HTTPS.
+Explication des ajouts certbot dans www.l2-4.ephec-ti.be.conf :                        
+
+`listen 443 ssl;` : Cette directive spécifie que le serveur écoute sur le port 443 pour les connexions HTTPS. Le mot-clé ssl indique que les connexions doivent être sécurisées via SSL/TLS.
+
+`ssl_certificate` : Cette directive spécifie le chemin vers le certificat SSL utilisé pour ce site. Dans cet exemple, il est situé dans /etc/letsencrypt/live/www.l2-4.ephec-ti.be/fullchain.pem.
+
+`ssl_certificate_key` : Cette directive spécifie le chemin vers la clé privée correspondante au certificat SSL. Dans cet exemple, elle est située dans /etc/letsencrypt/live/www.l2-4.ephec-ti.be/privkey.pem.
+
+`include /etc/letsencrypt/options-ssl-nginx.conf;` : Cette directive inclut les options de configuration SSL spécifiques à Nginx qui ont été générées par Certbot lors de l'installation du certificat SSL.
+
+`ssl_dhparam` : Cette directive spécifie le chemin vers les paramètres DH utilisés pour l'échange de clés lors de la négociation de la connexion SSL/TLS.
+
+`server` (deuxième bloc) : Cette directive est un bloc de redirection pour forcer l'utilisation du protocole HTTPS.
+
+`if ($host = www.l2-4.ephec-ti.be)` : Cette condition vérifie si la requête reçue correspond au nom de domaine www.l2-4.ephec-ti.be.
+
+`return 301 https://$host$request_uri;` : Si la condition est remplie, cette directive renvoie une redirection permanente (code HTTP 301) vers la version HTTPS du site.
+
+`server` (troisième bloc) : Cette directive est un bloc de configuration pour les requêtes HTTP non sécurisées (port 80).
+
+`listen 80;` : Cette directive spécifie que le serveur écoute sur le port 80 pour les connexions HTTP non sécurisées.
+
+`server_name www.l2-4.ephec-ti.be;` : Cette directive spécifie le nom de domaine associé à ce bloc de serveur virtuel.
+
+`return 404;` : Cette directive renvoie une réponse 404 (non trouvé) pour toutes les requêtes qui atteignent ce bloc de configuration. Cela signifie que le serveur Nginx ne servira pas de contenu pour les requêtes HTTP non sécurisées.
+
 
 # Maintenance 
 * Mise à jour
 Version obsolète :    
 Il est important de garder les services dans leurs versions qui sont connues comme étant stable et sécurisée. Pour cela, il faut s'informer en lisant la documentation des services concernés et puis aller faire les changement nécessaire dans le Dockerfile.
-* logs?
+* logs : 
+1.  `sudo docker logs --tail=100 <nom_container>`
+2.  Rentrer dans le container nginx et accéder au répertoire /etc/log/nginx.
+
 
 # Sources : 
 1. * Vaadata, [Comment renforcer la sécurité de vos applications web pour contrer les attaques les plus courantes ?](https://www.vaadata.com/blog/fr/comment-renforcer-la-securite-de-vos-applications-web-pour-contrer-les-attaques-les-plus-courantes/), consulté le 9/05/2023
    * Akamai, [Signification d'une attaque DDoS](https://www.akamai.com/fr/our-thinking/ddos#:~:text=Signification%20d'une%20attaque%20DDoS,de%20l'emp%C3%AAcher%20de%20fonctionner.), consulté le 9/05/2023
 2. * Nameshield, [ Qu’est-ce que le protocole HTTPS ?](https://www.nameshield.com/ressources/lexique/protocole-https/), consulté le 10/05/2023
-3. * Phoenixnap, [How to Deploy NGINX Reverse Proxy on Docker](https://phoenixnap.com/kb/docker-nginx-reverse-proxy), consulté le 10/05/2023
