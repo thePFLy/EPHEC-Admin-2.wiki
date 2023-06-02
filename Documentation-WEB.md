@@ -61,6 +61,7 @@ d. `server`: Cette directive définit la configuration pour un serveur virtuel.
 `location /` : Cette directive définit la configuration pour l'emplacement racine ("/") du serveur virtuel. Dans cet exemple, elle renvoie simplement une réponse 404 (non trouvé) pour toutes les requêtes qui atteignent cet emplacement.
 
 e. `include /etc/nginx/sites-available/*.conf;` : Cette directive inclut tous les fichiers de configuration des sites disponibles situés dans le répertoire /etc/nginx/sites-available/. Chaque fichier de configuration correspond à un site spécifique et contient les directives spécifiques pour ce site.
+
 ----------------------------
 `www.l2-4.ephec-ti.be.conf`
 ```
@@ -109,7 +110,8 @@ server {
 `location /` : Cette directive définit la configuration pour l'emplacement racine ("/") du site.
 
 `try_files $uri $uri/ /site-vitrine.html;` : Cette directive indique à Nginx de rechercher les fichiers correspondant à l'URI demandée. S'il trouve un fichier correspondant, il sera renvoyé. Sinon, il renverra le fichier site-vitrine.html. Cela permet de gérer les routes et de renvoyer la page d'accueil pour toutes les autres URL.           
-->Tous ce qui suit est généré automatiquement par certbot et est expliqué dans la partie sécurité web.
+->Tous ce qui suit est généré automatiquement par certbot et est expliqué dans la partie sécurité web.      
+
 --------------------------
 `b2b.l2-4.ephec-ti.be.conf`
 ```
