@@ -10,4 +10,6 @@ Afin de ne pas montrer le mot de passe de la DB dans une vidéo publique, unique
 Sécurité mail (Moers Simon):
 [sécu mail démo spf dkim dmarc](https://ephec-my.sharepoint.com/:v:/g/personal/he202071_students_ephec_be/EQO5_6Ia9NNFj6h6e_M4ubkByQmeHo5VeTXk9zhCLBLjOQ?e=I6Ga8x)             
 
+Sécurité vps (Meire Julien):
+https://ephec-my.sharepoint.com/:v:/g/personal/he124902_students_ephec_be/EUSM16K83zFJqu6m1jzxbG8BNnwUwqOLS-jHENpUNjcgcw?e=S519q8
 
