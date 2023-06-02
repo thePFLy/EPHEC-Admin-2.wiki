@@ -1,6 +1,3 @@
-L'inclusion du fichier mime.types permet à Nginx de connaître les types MIME standard et de configurer correctement les en-têtes de réponse pour les fichiers servis. Cela garantit que les navigateurs et autres clients interprètent correctement le contenu de la réponse.
-
-En résumé, la directive include /etc/nginx/mime.types; permet d'inclure la liste des types MIME standard dans la configuration de Nginx, ce qui assure une gestion appropriée des types de fichiers lors de la réponse aux requêtes des clients.
 
 
 # Arborescence
@@ -240,32 +237,47 @@ La variable **environment** est utilisée pour donner au service php et db les d
 
 # CRUD
 ### Ajouter et/ou modifier les tables de la DB : 
-* Rentrer dans le container 'mysql-1' en cours d'exécution. <br>
--Option 1: via Docker Desktop->Containers->mysql-1->Terminal<br>
--Option 2: via Visual studio->onglet 'Docker'->mysql-1->click droit 'attach shell' <br>
-* Se connecter à la DB<br>
-mysql -u root -p  (PS:root=user)  <br>
+sudo docker exec -it nginx-server-blocks_db_1 /bin/bash<br>
+mysql -u root -p<br>
+introduire mdp<br>
+use woodytoys<br>
 * Commencer modification :  
 exp:        
-use demo; <br>
-CREATE TABLE jouets ( id int NOT NULL AUTO_INCREMENT PRIMARY KEY, nom varchar(255) NOT NULL, quantité int NOT NULL ); <br>
-insert into jouets (nom, quantité) values ('robot', 100);<br>
+CREATE TABLE products ( id int NOT NULL AUTO_INCREMENT PRIMARY KEY, nom varchar(255) NOT NULL, quantité int NOT NULL ); <br>
+insert into products (nom, quantité) values ('robot', 100);<br>
 etc;
 ### Modifier les données récupérées et affichées sur la page web :
 Ouvrir le fichier index.php et modifier le contenu de la balise 'body' <br>
-### Ajouter un site web
-* Créer un container nginx et php
-* Aller dans le fichier de configuration du reverse-proxy pour ajouter les nouveautés
-* Aller dans le fichier de configuration du DNS pour ajouter les nouveautés
+### Ajouter un site web public
+* Créer les fichiers pour le nouveau site dans le dossier html
+* Aller dans le dossier sites-available et créer un nouveau fichier .conf avec le nom du nouveau site 
+* Compléter le fichier de configuration en http
+* Aller dans les fichier de configuration du DNS pour ajouter le nouveau nom de domaine utilisé par le nouveau site
+* Relancer le docker-compose (`sudo docker-compose down` suivi de `sudo docker-compose up -d`)
+* Une fois le site accessible en ligne, configurer certbot pour le https (cf sécurité web)
+
 ### Mise à jour 
-Vous m'avez dit que cet aspect est manquant mais je ne comprends pas quelle partie est concernée.      
-Sinon de manière générale : aller dans la partie "explication des fichiers", trouver le document de configuration de l'élément à mettre à jour et appliquer les nouveautés.
+* Ouvrir `docker-compose.yml` et mettre à jour les services en utilisant des images plus récentes.     
+* Ouvrir les fichiers .conf, ajouter les modifications, sauvegarder et redémarrer nginx avec `sudo docker-compose restart nginx`.
+* Aller dans le dossier html et modifier le code du site à mettre à jour.
+
 # Configuration du SGBD : 
-Si il n'y a qu'une personne qualifiée qui gère la DB, Un utilisateur 'admin' qui a tous les droits est suffisant. Mais si le gérant ne veux pas prendre de risque ou délègue son travail à une personne non qualifiée, il est recommandé de créer et d'utiliser un 2ème utilisateur qui n'a pas les droits de suppression.
+Un compte root est créer par défaut et est utilisé par l'administrateur.         
+Un autre compte est crée et est utilisé par le site web :     
+`CREATE USER 'woodytoys_user'@'localhost' IDENTIFIED BY 'mdp';`             
+`GRANT SELECT ON woodytoys.* TO 'woodytoys_user'@'localhost';`            
+Le vrai mot de passe est stocké dans le fichier .env.      
+Cet utilisateur n'obtient que le droit de SELECT.
+
 # Troubleshooting        
-### Afficher les logs d'une VM azure: 
-On peut voir les 'Activity log' sur le portail azure ou utiliser un [Azure Monitor agent](https://learn.microsoft.com/en-us/azure/virtual-machines/monitor-vm).
+### Afficher les logs du vps :       
+Il faut se connecter au vps et aller voir dans le dossier /var/log           
+Il y a une option "logs data plateform" sur le site d'OVH mais qui est payante et on n'y a pas accès. 
 ### Vérification par commande : 
-Sur le terminal de la VM, utiliser des commandes tels que curl, dig, nmap.   
+* S'assurer que les containers sont allumés : `sudo docker-compose ps` 
+* Vérifier que l'accès aux sites est possible avec curl : `curl https://b2b.l2-4.ephec-ti.be/`
+* Si il y a besoin de voir en détails les erreurs d'un container : `sudo docker logs nginx-server-blocks_nginx_1`
 ### Erreur fréquentes : 
-à venir.
+* J'ai essayé d'obtenir le résultat final dès le début sans vraiment comprendre ce que je faisais et j'ai fini par être bloqué par une erreur générale qui ne me permettait pas de comprendre où était le problème exactement. J'ai donc recommencé en me concentrant sur l'objectif d'afficher qu'1 seul site en ligne(http) pour commencer. Cela m'a permis de mieux comprendre et de supprimer le code inutile. Mais il me reste des problèmes non résolus.
+* J'ai vu que c'était une bonne pratique de faire des liens symboliques des fichiers du dossier sites-available vers le dossier sites-enabled et de ne charger que le dossier sites-enabled dans nginx.conf (include /etc/nginx/sites-enabled/*.conf;). Cela permet de retirer un site en ligne sans devoir réellement supprimer son fichier de configuration. Mais même après avoir créer les liens symboliques (`sudo ln -s sites-available/b2b.l2-4.ephec-ti.be.conf sites-enabled/b2b.l2-4.ephec-ti.be.conf`) et avoir confirmer leur création avec `ls -l`(résultat : lrwxrwxrwx 1 root root 41 May 29 14:38 b2b.l2-4.ephec-ti.be.conf -> sites-available/b2b.l2-4.ephec-ti.be.conf), j'ai une erreur me disant que ces fichiers n'existent pas si je mets `include /etc/nginx/sites-enabled/*.conf;`.
+* Lorsque je fais `sudo docker-compose down` pour pouvoir prendre en compte mes modifications, j'ai des erreurs avec ssl. Je suis donc obligé de supprimer les parties ajoutées automatiquement par certbot dans mes fichiers .conf puis de redémarrer le container nginx et de refaire les certificats ssl.
