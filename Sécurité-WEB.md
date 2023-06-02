@@ -96,12 +96,25 @@ Explication des ajouts certbot dans www.l2-4.ephec-ti.be.conf :
 
 
 # Maintenance 
-* Mise à jour
-Version obsolète :    
-Il est important de garder les services dans leurs versions qui sont connues comme étant stable et sécurisée. Pour cela, il faut s'informer en lisant la documentation des services concernés et puis aller faire les changement nécessaire dans le Dockerfile.
-* logs : 
-1.  `sudo docker logs --tail=100 <nom_container>`
-2.  Rentrer dans le container nginx et accéder au répertoire /etc/log/nginx.
+
+Voilà ce qui peut être mis en place pour le suivi à long terme de la sécurité :          
+
+* Surveillance continue : Mettre en place un système de surveillance continu pour détecter les activités suspectes, les tentatives d'intrusion et les vulnérabilités. Cela peut inclure l'utilisation de solutions de surveillance réseau, de journaux d'activité, de systèmes de détection d'intrusion (IDS) ou de sécurité, etc.
+
+* Mises à jour régulières : Maintenir le VPS à jour en appliquant régulièrement les correctifs de sécurité, les mises à jour du système d'exploitation, les mises à jour du logiciel serveur (comme Nginx, MySQL, etc.) et les mises à jour des applications web. Cela permet de bénéficier des dernières fonctionnalités de sécurité et de corriger les éventuelles vulnérabilités connues.
+
+* Gestion des correctifs de sécurité : Indiquez que vous avez un processus établi pour évaluer et appliquer les correctifs de sécurité de manière rapide et efficace. Cela peut inclure la surveillance des annonces de sécurité, la vérification de la pertinence des correctifs pour votre environnement, les tests de compatibilité et la planification de la mise en production des correctifs.
+
+* Gestion des vulnérabilités : Gérer les vulnérabilités potentielles en effectuant régulièrement des analyses de vulnérabilité sur nos services web, en utilisant des outils automatisés ou en effectuant des audits manuels. Evaluer les vulnérabilités identifiées, définissez des priorités en fonction du niveau de risque et mettre en place des mesures correctives pour les résoudre.
+
+* Politiques de sécurité : Mettre en place des politiques de sécurité claires pour l'accès, l'authentification, la gestion des mots de passe, la sauvegarde des données, etc. Appliquer ces politiques de manière cohérente et sensibiliser l'entreprise et les utilisateurs sur l'importance de la sécurité.
+
+* Sauvegardes régulières : Réaliser régulièrement des sauvegardes des données critiques et stocker ces sauvegardes en lieu sûr, en dehors du serveur principal. Pour avoir une reprise rapide après incident et avoir une protection des données en cas de perte ou de corruption.
+
+* Gestion des journaux : Collecter et analyser régulièrement les journaux d'accès et d'erreurs de vos services web            
+(Rentrer dans le container nginx et accéder au répertoire '/etc/log/nginx')et prendre des mesures appropriées pour résoudre les problèmes identifiés.
+
+
 
 
 # Sources : 
