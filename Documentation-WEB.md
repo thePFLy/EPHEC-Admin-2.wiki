@@ -2,7 +2,7 @@
 
 # Arborescence
 /EPHEC-Admin-2    
-&nbsp;├──/web        
+&nbsp;├──/web-interne        
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├──/.docker       
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├──/mysql    
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└──my.cnf <br>
@@ -12,13 +12,27 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└──Dockerfile<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├──/src   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└──index.php    
+&nbsp;├──/web-externe       
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├──/html                
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├──site-vitrine.html        
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├──backend             
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└──Dockerfile                              
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└──index.php               
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├──/.env              
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├──/docker-compose.yml                
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├──/sites-available                    
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├──b2b.l2-4.ephec-ti.be.conf              
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├──www.l2-4.ephec-ti.be.conf                   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├──/sites-enabled             
 
-### Explication des fichiers (à refaire-------)        
+
+
+### Explication des fichiers        
 * `my.cnf` est le fichier de configuration de la base de données     
 * `php.conf` est le fichier de configuration de php        
 * Le `Dockerfile` dans le dossier php permet l'utilisation de la commande `RUN docker-php-ext-install pdo_mysql`           
 * `index.php` contient le code php qui crée une connection à la DB et affiche toutes les tables et leurs contenus
-* à continuer
+
 
 # Fichiers de configuration
 ### Partie publique
