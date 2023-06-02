@@ -94,7 +94,7 @@ Explication des ajouts certbot dans www.l2-4.ephec-ti.be.conf :
 
 # Maintenance 
 
-Voilà ce qui peut être mis en place pour le suivi à long terme de la sécurité :          
+Voilà ce qui est prévu pour le suivi à long terme de la sécurité :          
 
 * Surveillance continue : Mettre en place un système de surveillance continu pour détecter les activités suspectes, les tentatives d'intrusion et les vulnérabilités. Cela peut inclure l'utilisation de solutions de surveillance réseau, de journaux d'activité, de systèmes de détection d'intrusion (IDS) ou de sécurité, etc.
 
