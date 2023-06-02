@@ -1,23 +1,3 @@
-X-Content-Type-Options: Cette directive indique aux navigateurs de ne pas deviner le type de contenu en se basant sur le contenu du fichier. Cela aide à prévenir les attaques MIME-sniffing.         
-X-Frame-Options: Cette directive limite l'inclusion de votre site dans des frames ou des iframes provenant d'autres domaines, ce qui protège contre les attaques de clickjacking.                 
-Content-Security-Policy: Cette directive définit une politique de sécurité pour les ressources chargées sur votre site. Dans l'exemple donné, seule l'origine du site lui-même est autorisée à charger des ressources.                
-server_tokens: Cette directive contrôle l'affichage des informations de version de votre serveur Nginx dans les en-têtes de réponse. Pour des raisons de sécurité, il est recommandé de désactiver l'affichage de ces informations en utilisant server_tokens off;.
-
-
-### user db :    
-se co à la db : sudo docker exec -it nginx-server-blocks_db_1 /bin/bash             
-puis accerder au user root : mysql -u root -p    
-creer user localhost:       
-CREATE USER 'woodytoys_user'@'localhost' IDENTIFIED BY 'mdp-user'; (cf .env)
-donner acces qu'au select :      
-GRANT SELECT ON woodytoys.* TO 'woodytoys_user'@'localhost';       
-
-### autre :     
-error_log /var/log/nginx/error.log warn; : Cette directive indique à Nginx d'écrire les erreurs dans le fichier /var/log/nginx/error.log avec le niveau de gravité "warn" (avertissement) ou supérieur.          
-access_log /var/log/nginx/access.log combined; : Cette directive indique à Nginx d'écrire les journaux d'accès dans le fichier /var/log/nginx/access.log en utilisant le format de journal "combined".                   
-(Le format "combined" est généralement utilisé car il fournit un ensemble complet d'informations sur chaque requête, ce qui peut être utile pour l'analyse des journaux, le suivi des erreurs, la détection des attaques ou les audits de sécurité.)
-
-
 # Quels sont les biens à protéger ?   
 Ce qui est à protéger est l'intégrité, la confidentialité et la disponibilité de la base de données et des sites web.
 
@@ -41,7 +21,7 @@ Ne pas utiliser le protocole https signifie que les échanges entre le navigateu
 Par défaut, l'utilisateur DB 'root' sera utilisé par l'administrateur et par les sites web, ce qui constitue une vulnérabilité importante.
 
 * Disponibilité :    
-
+Les serveurs peuvent tomber en panne ou être victimes d'attaques DDOS trop importante.
 
 # Résumé sous forme de tableau :   
 ![secu web](https://github.com/thePFLy/EPHEC-Admin-2/assets/56149268/0cab0556-733c-4970-b31a-f92fbb089e38)
