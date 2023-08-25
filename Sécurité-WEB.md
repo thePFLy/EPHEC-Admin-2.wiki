@@ -13,7 +13,7 @@ Une attaque DDoS, ou par déni de service distribué, est un type de cyberattaqu
 La DB est susceptible de subir des attaques du type :   
 * **Injection SQL**           
 Les failles d’injection SQL permettent d’interagir avec la base de données d’une application par le biais de requêtes non-prévues. Ces failles peuvent conduire à des vols, pertes de données, une suppression ou une manipulation des données stockées.
-## Vulnérabilités :     
+### Vulnérabilités :     
 * **HTTP**²
 Ne pas utiliser le protocole https signifie que les échanges entre le navigateur de l’internaute et le site web ne sont pas chiffrées.
 
@@ -21,7 +21,7 @@ Ne pas utiliser le protocole https signifie que les échanges entre le navigateu
 Par défaut, l'utilisateur DB 'root' sera utilisé par l'administrateur et par les sites web, ce qui constitue une vulnérabilité importante.
 
 * Disponibilité :    
-Les serveurs peuvent tomber en panne, soit naturellement, soit dû à une destruction physique externe.
+Les serveurs/BDD peuvent tomber en panne, soit naturellement, soit dû à une destruction physique externe.
 
 # Résumé sous forme de tableau :   
 ![secu web](https://github.com/thePFLy/EPHEC-Admin-2/assets/56149268/0cab0556-733c-4970-b31a-f92fbb089e38)
