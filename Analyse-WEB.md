@@ -1,10 +1,3 @@
-Ajouts demandés : expliquer plus l'architecture(un serv en trusted, autre en dmz); dire pq en dmz y a 1 ou 2 containers avec nginx-reverse proxy
-•	J'aurais bien voulu lire une justification de votre architecture à deux serveurs web.
-•	Mentionner Cloudfare comme candidat n'est pas opportun, il ne s'agit pas d'un logiciel serveur web comme tu l'indiques toi même.
-•	Ta démarche argumentaire est conforme à ce qui est demandé, mais j'aurais souhaité plus de critères (et notamment des critères concernant la sécurité!), qui me paraissent plus importants que les performances (WoodyToys n'a pas l'ambition de rigaliser avec Neflix...)
-•	Les étapes de configuration sont trop peu précises, tu ne parles même pas de la DB, ou des restrictions d'accès.
-
-
 ## Fonctionnalités :
 L'entreprise souhaite disposer de 3 sites web distincts.<br>
 -1 site de vente en ligne réservé aux revendeurs<br>
@@ -63,9 +56,12 @@ Nous avons donc choisi le serveur web Nginx.<br>
 En effet, Nginx répond mieux aux besoins du client en raison de sa capacité à croître et à augmenter le trafic, tout en étant facile à faire évoluer sur un matériel minimal, ce qui le rend durable et plus performant qu’Apache en termes d’évolutivité. De plus, il a été crée pour permettre de traiter de nombreuses requêtes simultanément et le rend donc optimale pour créer des sites web d'entreprises qui peuvent être visités par un nombre croissant d'utilisateurs. En plus, il n'y a pas besoin de FastCGI(Lighttpd) et il n'y a pas un grand nombre de modules qui peuvent rendre l'implémentation complexe. Enfin, il est compatible avec les technologies requises, à savoir PhP et MySql, gère aussi bien des pages statiques que dynamiques et possède suffisamment de fonctionnalité de sécurité.
 
 ## Étapes de configuration : 
-* Créer les dockerfile (nginx,php,mysql)
-* Configurer les fichiers de configuration
-* Créer le docker-compose
+* Créer les dockerfile (nginx,php,mysql) séparément(et les appeler après dans le docker-compose) ou directement dans le docker-compose
+* Créer les fichiers du site (site-vitrine.html, index.php)
+* Configurer les fichiers de configuration de nginx (nginx.conf, site.conf)
+* Rentrer dans le container de la DB et créer les tables et users
+* Créer un fichier .env qui contient les identifiants à la DB
+* Créer un lien symbolique entre 'sites-available' et 'sites-enabled'
 
 ## Sources : 
 1. * Apache, [site officiel d'Apache HTTP Server ](https://httpd.apache.org/), consulté le 15/03/2023
