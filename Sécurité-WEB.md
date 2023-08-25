@@ -49,17 +49,19 @@ Les serveurs/BDD peuvent tomber en panne, soit naturellement, soit dû à une de
 * **Attaques par force brute**      
 Il n'y a pas de page web public contenant une page d’authentification dans notre projet donc ce n'est pas un risque potentiel. Dans le cas où cela devient un risque, il est nécessaire de :    
   - Limiter le nombre de connexions non valides et augmenter le délai après et entre chaque tentative de login
-  - Mettre en place un système d’authentification multi-facteurs
+  - Mettre en place un système d’authentification multi-facteurs                                
 Pour le vps : retirer l'identification par mot de passe et passer par une identification par clés et suivre les mesures prescrites par OVH.
 * **Exploitation de failles XSS**       
-Les sites web de notre projet ne reçoivent pas de données venant de l'extérieur, ce ne sont que des sites d'affichage. 
-Dans le cas où cela devient un risque, il est nécessaire de suivre des règles strictes pour traiter les données venant de l’extérieur. Tout contenu doit être nettoyé, validé et/ou encodé avant d’être utilisé par l’application.
+Il est nécessaire de suivre des règles strictes pour traiter les données venant de l’extérieur. Tout contenu doit être nettoyé, validé et/ou encodé avant d’être utilisé par l’application.
 * **Injection SQL**     
 Il est important d'utiliser des techniques de validation et de filtrage des données d'entrée, ainsi que de paramétriser les requêtes SQL. Restreindre les droits de l'utilisateur DB qui est utilisé par le site web.
 * **DDOS**     
 Nos sites web sont hébergés chez OVH qui possèdent des systèmes de protection contre les attaques DDOS.
 * **HTTP**
 Il faut utiliser le protocole https afin que les données échangées entre le navigateur de l’internaute et le site web soient chiffrées et ne peuvent  être espionnées ou modifiées.
+
+# Mettre en place les contre-mesures
+
 Pour pouvoir avoir accès à HTTPS, il faut donc créer des certificats SSL.
 * Configuration réalisées dans les fichiers .conf :               
 `add_header X-Content-Type-Options nosniff;` : Cette directive ajoute un en-tête HTTP X-Content-Type-Options à la réponse du serveur. L'option nosniff indique aux navigateurs de ne pas tenter de deviner le type de contenu en se basant sur le contenu réel du fichier. Cela renforce la sécurité en empêchant les attaques basées sur la mauvaise interprétation du type de contenu.                
@@ -71,7 +73,15 @@ Pour pouvoir avoir accès à HTTPS, il faut donc créer des certificats SSL.
 Dans notre cas, le seul humain qui a directement accès à la DB est l'administrateur donc un seul utilisateur ('root') avec tous les droits pourraient être suffisant. Mais il est préférable de créer un 2ème utilisateur ('admin') qui ne possède pas les droits de suppression afin de s'assurer que même l'administrateur ne puissent pas supprimer par erreur mais il ne sera pas créer dans le cadre de ce prototype.    
 De plus, les sites web ont aussi un accès à la DB donc il est nécessaire de leur attribuer un utilisateur DB approprié. Cet utilisateur ('woodytoys_user') n'a, comme expliqué dans la documention web, que le droit de SELECT.
 
+* Attaques par force brute du vps
+On a retiré l'identification par mot de passe et créer des clés pour se connecter au vps.
 
+* Injection SQL
+Le site utilise un utilisateur DB qui n'a que les droits de lecture. Aucune donnée présente en DB n'est confidentielle dans ce projet.
+
+* Exploitation de failles XSS
+Ne pas mettre de paramètres d'entrée côté client dans nos sites web, ce qui est le cas pour ce projet.
+ 
 
 ## Création des certificats SSL :  
 Accédez au shell du conteneur Nginx :             
@@ -110,6 +120,11 @@ Explication des ajouts certbot dans www.l2-4.ephec-ti.be.conf :
 
 `return 404;` : Cette directive renvoie une réponse 404 (non trouvé) pour toutes les requêtes qui atteignent ce bloc de configuration. Cela signifie que le serveur Nginx ne servira pas de contenu pour les requêtes HTTP non sécurisées.
 
+
+# Documenter les risques résiduels
+
+-Les serveurs/DB peuvent tomber en panne pour plusieurs raisons donc il faudrait dupliquer les données et les stockées à des endroits différents.
+-L'admin pourrait supprimer par erreur les données de la DB donc il devrait se créer un autre utilisateur qui ne possède pas les droits de suppression.
 
 # Maintenance 
 
