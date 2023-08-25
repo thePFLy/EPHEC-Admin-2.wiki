@@ -134,8 +134,6 @@ Voilà ce qui est prévu pour le suivi à long terme de la sécurité :
 
 * Mises à jour régulières : Maintenir le VPS à jour en appliquant régulièrement les correctifs de sécurité, les mises à jour du système d'exploitation, les mises à jour du logiciel serveur (comme Nginx, MySQL, etc.) et les mises à jour des applications web. Cela permet de bénéficier des dernières fonctionnalités de sécurité et de corriger les éventuelles vulnérabilités connues.
 
-* Gestion des correctifs de sécurité : Indiquez que vous avez un processus établi pour évaluer et appliquer les correctifs de sécurité de manière rapide et efficace. Cela peut inclure la surveillance des annonces de sécurité, la vérification de la pertinence des correctifs pour votre environnement, les tests de compatibilité et la planification de la mise en production des correctifs.
-
 * Gestion des vulnérabilités : Gérer les vulnérabilités potentielles en effectuant régulièrement des analyses de vulnérabilité sur nos services web, en utilisant des outils automatisés ou en effectuant des audits manuels. Evaluer les vulnérabilités identifiées, définissez des priorités en fonction du niveau de risque et mettre en place des mesures correctives pour les résoudre.
 
 * Politiques de sécurité : Mettre en place des politiques de sécurité claires pour l'accès, l'authentification, la gestion des mots de passe, la sauvegarde des données, etc. Appliquer ces politiques de manière cohérente et sensibiliser l'entreprise et les utilisateurs sur l'importance de la sécurité.
