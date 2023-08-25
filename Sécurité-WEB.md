@@ -23,6 +23,24 @@ Par défaut, l'utilisateur DB 'root' sera utilisé par l'administrateur et par l
 * Disponibilité :    
 Les serveurs/BDD peuvent tomber en panne, soit naturellement, soit dû à une destruction physique externe.
 
+# Pour chaque menace, quels sont les risques associés ?
+* DDOS serveur OVH
+ La disponibilité du site web est en danger.
+* Panne serveur/DB naturel
+ La disponibilité du site web est en danger.
+* Attaques par force brute du vps
+ L'intégrité, la confidentialité et la disponibilité du site web est en danger.
+* Injection SQL
+  L'intégrité(si modification des données), la confidentialité(si les données ont été lues) et la disponibilité(si les données ont été supprimées) du site web est en danger.
+* Panne serveur/DB intentionnelle
+ La disponibilité du site web est en danger.
+* admin(root DB user) qui supprime par erreur
+ La disponibilité du site web est en danger.
+* HTTP
+ Diminution de la crédibilité de l'entreprise et donc diminution des clients.
+* Exploitation de failles XSS
+ L'intégrité du site web est en danger.
+
 # Classement sous forme de tableau :   
 ![image](https://github.com/thePFLy/EPHEC-Admin-2/assets/56149268/390c2324-447f-483c-877d-719953c2c624)
 
@@ -32,11 +50,12 @@ Les serveurs/BDD peuvent tomber en panne, soit naturellement, soit dû à une de
 Il n'y a pas de page web public contenant une page d’authentification dans notre projet donc ce n'est pas un risque potentiel. Dans le cas où cela devient un risque, il est nécessaire de :    
   - Limiter le nombre de connexions non valides et augmenter le délai après et entre chaque tentative de login
   - Mettre en place un système d’authentification multi-facteurs
+Pour le vps : retirer l'identification par mot de passe et passer par une identification par clés et suivre les mesures prescrites par OVH.
 * **Exploitation de failles XSS**       
 Les sites web de notre projet ne reçoivent pas de données venant de l'extérieur, ce ne sont que des sites d'affichage. 
 Dans le cas où cela devient un risque, il est nécessaire de suivre des règles strictes pour traiter les données venant de l’extérieur. Tout contenu doit être nettoyé, validé et/ou encodé avant d’être utilisé par l’application.
 * **Injection SQL**     
-Les sites web de notre projet ne sont pas conçus pour accepter des entrées utilisateur. Dans le cas où cela devient un risque, il est important d'utiliser des techniques de validation et de filtrage des données d'entrée, ainsi que de paramétriser les requêtes SQL.
+Il est important d'utiliser des techniques de validation et de filtrage des données d'entrée, ainsi que de paramétriser les requêtes SQL. Restreindre les droits de l'utilisateur DB qui est utilisé par le site web.
 * **DDOS**     
 Nos sites web sont hébergés chez OVH qui possèdent des systèmes de protection contre les attaques DDOS.
 * **HTTP**
