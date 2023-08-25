@@ -23,8 +23,8 @@ Par défaut, l'utilisateur DB 'root' sera utilisé par l'administrateur et par l
 * Disponibilité :    
 Les serveurs/BDD peuvent tomber en panne, soit naturellement, soit dû à une destruction physique externe.
 
-# Résumé sous forme de tableau :   
-![secu web](https://github.com/thePFLy/EPHEC-Admin-2/assets/56149268/0cab0556-733c-4970-b31a-f92fbb089e38)
+# Classement sous forme de tableau :   
+![image](https://github.com/thePFLy/EPHEC-Admin-2/assets/56149268/390c2324-447f-483c-877d-719953c2c624)
 
 
 # Contrer les risques potentiels :  
