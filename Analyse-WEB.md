@@ -62,6 +62,7 @@ En effet, Nginx répond mieux aux besoins du client en raison de sa capacité à
 * Rentrer dans le container de la DB et créer les tables et users
 * Créer un fichier .env qui contient les identifiants à la DB
 * Créer un lien symbolique entre 'sites-available' et 'sites-enabled'
+* Créer les certificats SSL avec certbot
 
 ## Sources : 
 1. * Apache, [site officiel d'Apache HTTP Server ](https://httpd.apache.org/), consulté le 15/03/2023
