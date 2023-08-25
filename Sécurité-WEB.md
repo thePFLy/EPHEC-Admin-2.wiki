@@ -1,7 +1,7 @@
 # Quels sont les biens à protéger ?   
-Ce qui est à protéger est l'intégrité, la confidentialité et la disponibilité de la base de données et des sites web.
+Ce qui est à protéger est l'intégrité, la confidentialité et la disponibilité de la base de données et des sites web. En effet, si ces aspects ne sont pas protégés, cela peut entrainer des pertes de revenus pour l'entreprise dans le meilleur des cas, et de forts coût de réparation pouvant amener la faillite de l'entreprise dans le pire des cas.
 
-# Menaces :  
+# Quelles sont leurs vulnérabilités et les menaces qui en découlent?  
 Les serveurs web public peuvent être l'objet de nombreux types d'attaques différentes. Voici quelques exemples¹ :    
 * **Attaques par force brute**  
 Dans ce cas de figure, un attaquant, via l’utilisation d’outils spécifiques, bombarde une page d’authentification avec des valeurs d’identifiant et de mots de passe jusqu’à ce qu’il obtienne un accès à une application web.
@@ -21,7 +21,7 @@ Ne pas utiliser le protocole https signifie que les échanges entre le navigateu
 Par défaut, l'utilisateur DB 'root' sera utilisé par l'administrateur et par les sites web, ce qui constitue une vulnérabilité importante.
 
 * Disponibilité :    
-Les serveurs peuvent tomber en panne ou être victimes d'attaques DDOS trop importante.
+Les serveurs peuvent tomber en panne, soit naturellement, soit dû à une destruction physique externe.
 
 # Résumé sous forme de tableau :   
 ![secu web](https://github.com/thePFLy/EPHEC-Admin-2/assets/56149268/0cab0556-733c-4970-b31a-f92fbb089e38)
