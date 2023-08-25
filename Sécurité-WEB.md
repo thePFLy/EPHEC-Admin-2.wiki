@@ -18,7 +18,7 @@ Les failles d’injection SQL permettent d’interagir avec la base de données 
 Ne pas utiliser le protocole https signifie que les échanges entre le navigateur de l’internaute et le site web ne sont pas chiffrées.
 
 * Utilisateurs DB :   
-Par défaut, l'utilisateur DB 'root' sera utilisé par l'administrateur et par les sites web, ce qui constitue une vulnérabilité importante.
+Par défaut, l'utilisateur DB 'root' sera utilisé par l'administrateur et par les sites web, ce qui peut constituer une vulnérabilité importante.
 
 * Disponibilité :    
 Les serveurs/BDD peuvent tomber en panne, soit naturellement, soit dû à une destruction physique externe.
