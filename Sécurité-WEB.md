@@ -49,7 +49,7 @@ Les serveurs/BDD peuvent tomber en panne, soit naturellement, soit dû à une de
 * **Attaques par force brute**      
 Il n'y a pas de page web public contenant une page d’authentification dans notre projet donc ce n'est pas un risque potentiel. Dans le cas où cela devient un risque, il est nécessaire de :    
   - Limiter le nombre de connexions non valides et augmenter le délai après et entre chaque tentative de login
-  - Mettre en place un système d’authentification multi-facteurs                                
+  - Mettre en place un système d’authentification multi-facteurs                                             
 Pour le vps : retirer l'identification par mot de passe et passer par une identification par clés et suivre les mesures prescrites par OVH.
 * **Exploitation de failles XSS**       
 Il est nécessaire de suivre des règles strictes pour traiter les données venant de l’extérieur. Tout contenu doit être nettoyé, validé et/ou encodé avant d’être utilisé par l’application.
@@ -123,7 +123,7 @@ Explication des ajouts certbot dans www.l2-4.ephec-ti.be.conf :
 
 # Documenter les risques résiduels
 
--Les serveurs/DB peuvent tomber en panne pour plusieurs raisons donc il faudrait dupliquer les données et les stockées à des endroits différents.
+-Les serveurs/DB peuvent tomber en panne pour plusieurs raisons donc il faudrait dupliquer les données et les stockées à des endroits différents.            
 -L'admin pourrait supprimer par erreur les données de la DB donc il devrait se créer un autre utilisateur qui ne possède pas les droits de suppression.
 
 # Maintenance 
