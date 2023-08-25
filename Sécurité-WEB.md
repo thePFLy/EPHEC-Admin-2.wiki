@@ -14,7 +14,7 @@ La DB est susceptible de subir des attaques du type :
 * **Injection SQL**           
 Les failles d’injection SQL permettent d’interagir avec la base de données d’une application par le biais de requêtes non-prévues. Ces failles peuvent conduire à des vols, pertes de données, une suppression ou une manipulation des données stockées.
 ### Vulnérabilités :     
-* **HTTP**
+* **HTTP**                 
 Ne pas utiliser le protocole https signifie que les échanges entre le navigateur de l’internaute et le site web ne sont pas chiffrées.
 
 * Utilisateurs DB :   
@@ -24,21 +24,21 @@ Par défaut, l'utilisateur DB 'root' sera utilisé par l'administrateur et par l
 Les serveurs/BDD peuvent tomber en panne, soit naturellement, soit dû à une destruction physique externe.
 
 # Pour chaque menace, quels sont les risques associés ?
-* DDOS serveur OVH
+* DDOS serveur OVH                        
  La disponibilité du site web est en danger.
-* Panne serveur/DB naturel
+* Panne serveur/DB naturel                               
  La disponibilité du site web est en danger.
-* Attaques par force brute du vps
+* Attaques par force brute du vps                           
  L'intégrité, la confidentialité et la disponibilité du site web est en danger.
-* Injection SQL
+* Injection SQL                              
   L'intégrité(si modification des données), la confidentialité(si les données ont été lues) et la disponibilité(si les données ont été supprimées) du site web est en danger.
-* Panne serveur/DB intentionnelle
+* Panne serveur/DB intentionnelle                      
  La disponibilité du site web est en danger.
-* admin(root DB user) qui supprime par erreur
+* admin(root DB user) qui supprime par erreur                   
  La disponibilité du site web est en danger.
-* HTTP
+* HTTP                                
  Diminution de la crédibilité de l'entreprise et donc diminution des clients.
-* Exploitation de failles XSS
+* Exploitation de failles XSS                      
  L'intégrité du site web est en danger.
 
 # Classement sous forme de tableau :   
@@ -57,7 +57,7 @@ Il est nécessaire de suivre des règles strictes pour traiter les données vena
 Il est important d'utiliser des techniques de validation et de filtrage des données d'entrée, ainsi que de paramétriser les requêtes SQL. Restreindre les droits de l'utilisateur DB qui est utilisé par le site web.
 * **DDOS**     
 Nos sites web sont hébergés chez OVH qui possèdent des systèmes de protection contre les attaques DDOS.
-* **HTTP**
+* **HTTP**      
 Il faut utiliser le protocole https afin que les données échangées entre le navigateur de l’internaute et le site web soient chiffrées et ne peuvent  être espionnées ou modifiées.
 
 # Mettre en place les contre-mesures
