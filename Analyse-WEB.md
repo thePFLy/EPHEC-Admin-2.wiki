@@ -7,7 +7,7 @@ L'entreprise souhaite disposer de 3 sites web distincts.<br>
 ## Besoins techniques : 
 Un serveur web pour les 2 sites accessibles en ligne et 1 serveur web pour le site de gestion interne.
 Le serveur web qui contiendra les 2 sites accessibles en ligne sera en DMZ et le serveur web qui contiendra le site de gestion interne sera dans la Trusted zone. En effet, les sites accessibles en ligne constituent des risques potentiels (cf securité web) et doivent donc être placés dans la dmz.
-Le site de gestion interne ne présente pas ces risques et peut être placé dans la trusted zone.
+Le site de gestion interne n'est pas accessible en ligne et peut être placé dans la trusted zone.
 
 ### Site interne (ERP)
 * PHP
