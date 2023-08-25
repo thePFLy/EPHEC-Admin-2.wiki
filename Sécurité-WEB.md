@@ -2,7 +2,7 @@
 Ce qui est à protéger est l'intégrité, la confidentialité et la disponibilité de la base de données et des sites web. En effet, si ces aspects ne sont pas protégés, cela peut entrainer des pertes de revenus pour l'entreprise dans le meilleur des cas, et de forts coût de réparation pouvant amener la faillite de l'entreprise dans le pire des cas.
 
 # Quelles sont leurs vulnérabilités et les menaces qui en découlent?  
-Les serveurs web public peuvent être l'objet de nombreux types d'attaques différentes. Voici quelques exemples¹ :    
+Les serveurs web public peuvent être l'objet de nombreux types d'attaques différentes. Voici quelques exemples :    
 * **Attaques par force brute**  
 Dans ce cas de figure, un attaquant, via l’utilisation d’outils spécifiques, bombarde une page d’authentification avec des valeurs d’identifiant et de mots de passe jusqu’à ce qu’il obtienne un accès à une application web.
 * **Exploitation de failles XSS**         
@@ -14,7 +14,7 @@ La DB est susceptible de subir des attaques du type :
 * **Injection SQL**           
 Les failles d’injection SQL permettent d’interagir avec la base de données d’une application par le biais de requêtes non-prévues. Ces failles peuvent conduire à des vols, pertes de données, une suppression ou une manipulation des données stockées.
 ### Vulnérabilités :     
-* **HTTP**²
+* **HTTP**
 Ne pas utiliser le protocole https signifie que les échanges entre le navigateur de l’internaute et le site web ne sont pas chiffrées.
 
 * Utilisateurs DB :   
@@ -145,10 +145,3 @@ Voilà ce qui est prévu pour le suivi à long terme de la sécurité :
 * Gestion des journaux : Collecter et analyser régulièrement les journaux d'accès et d'erreurs de vos services web            
 (Rentrer dans le container nginx et accéder au répertoire '/etc/log/nginx')et prendre des mesures appropriées pour résoudre les problèmes identifiés.
 
-
-
-
-# Sources : 
-1. * Vaadata, [Comment renforcer la sécurité de vos applications web pour contrer les attaques les plus courantes ?](https://www.vaadata.com/blog/fr/comment-renforcer-la-securite-de-vos-applications-web-pour-contrer-les-attaques-les-plus-courantes/), consulté le 9/05/2023
-   * Akamai, [Signification d'une attaque DDoS](https://www.akamai.com/fr/our-thinking/ddos#:~:text=Signification%20d'une%20attaque%20DDoS,de%20l'emp%C3%AAcher%20de%20fonctionner.), consulté le 9/05/2023
-2. * Nameshield, [ Qu’est-ce que le protocole HTTPS ?](https://www.nameshield.com/ressources/lexique/protocole-https/), consulté le 10/05/2023
